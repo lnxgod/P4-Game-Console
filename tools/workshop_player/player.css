@@ -1,0 +1,49 @@
+.hand-actions,.hand-tools,.hand-header,.hand-host,.hand-footer,#hand-ports>div,#hand-controls,#hand-controls>div {
+  display:flex;align-items:center;gap:8px
+}
+.hand-actions {flex:none;justify-content:center}
+.hand-actions button {padding:6px 11px;min-height:34px;font-size:13px;font-weight:600;white-space:nowrap}
+button.hand-play {background:#30294e;color:#ded6ff;border-color:#645595}
+button.hand-play:hover:not(:disabled) {background:#493c79;border-color:#9180ec}
+button.hand-play:before {content:"";border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+#handheld {max-height:96dvh;width:min(858px,96vw);padding:20px 24px;overscroll-behavior:contain}
+#handheld:has(#hand-send:not([hidden])) {width:min(566px,94vw)}
+.hand-header,.hand-host,#hand-ports>div,#hand-controls {justify-content:space-between}
+.hand-header {flex-wrap:wrap;margin-bottom:16px}
+.hand-header>div {min-width:0;overflow-wrap:anywhere}
+#hand-system {color:#b4a6ff;letter-spacing:.055em;text-transform:uppercase;font-weight:620;font-size:11px}
+#hand-title {margin-top:3px}
+.hand-tools button {font-size:13px;padding:6px 12px;min-height:35px}
+.hand-tools #hand-close {font-size:24px;line-height:1;padding:2px 9px}
+#hand-stage {display:grid;place-items:center;background:#08090e;border-radius:12px;border:1px solid #35384a;overflow:hidden;padding:6px}
+#hand-display {width:100%;height:auto;max-height:calc(96dvh - 235px);object-fit:contain;image-rendering:pixelated;outline:none;touch-action:none}
+#hand-stage:has(#hand-display[width="320"]) #hand-display {width:min(100%,640px,calc((96dvh - 235px)*4/3))}
+#hand-stage:has(#hand-display[width="768"]) #hand-display {width:min(100%,calc((96dvh - 235px)*1.6))}
+#hand-state {color:#ccd1e2;padding:20px;display:grid;place-items:center;min-height:200px;text-align:center}
+#hand-controls {margin:14px auto 0;max-width:622px;touch-action:none;user-select:none}
+#hand-controls button {min-width:42px;min-height:36px;padding:4px 11px;border-radius:10px}
+#hand-controls .hand-dpad {display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.hand-dpad button {font-size:17px}
+.hand-dpad button:first-child {grid-column:2;grid-row:1}
+.hand-dpad button:not(:first-child) {grid-row:2}
+#hand-controls .hand-ab button {border-radius:50%;font-size:17px;background:#4b3d82;border-color:#7262b9;width:49px;height:49px}
+#hand-controls .hand-ab button:last-child {margin-top:-20px;background:#7156d8;border-color:#9378fa}
+#hand-controls button.held {background:#e3dbff;color:#241959;box-shadow:0 0 0 2px #ab95ff}
+#hand-keys {font-size:12px;color:#aab3cb;text-align:center;margin-top:12px;white-space:pre-wrap}
+#hand-send label {display:block;margin:20px 0 6px;font-weight:600}
+#hand-target {flex:auto;min-width:0;background:#111520;border:1px solid #454b62;border-radius:8px;padding:10px}
+#hand-scan {white-space:nowrap}
+#hand-result {color:#bab8ec;min-height:44px}
+#hand-ports>div {overflow-wrap:anywhere;border:1px solid #34394a;background:#11141e;border-radius:10px;padding:12px;margin-top:10px}
+#hand-ports button {flex:none}
+.hand-footer {justify-content:flex-end;border-top:1px solid #35394b;margin-top:18px;padding-top:16px}
+@media(max-width:600px) {
+  #handheld {padding:14px}
+  #hand-controls .hand-middle {display:grid;gap:3px}
+  #hand-controls button {min-width:31px;padding:5px 8px}
+  #hand-controls .hand-ab button {width:38px;height:38px}
+  #hand-controls>div {gap:4px}
+  #hand-keys {font-size:11px}
+  .hand-tools {gap:5px}
+  .hand-tools button {padding:5px 8px}
+}

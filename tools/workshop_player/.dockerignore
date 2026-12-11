@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!tab5.c
+!include/
+!include/p4/*.h
+!run.py
+!core2.cpp
+!core2_game.hpp

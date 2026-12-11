@@ -5,6 +5,7 @@
 | Tool | Purpose | How to start |
 | --- | --- | --- |
 | [`p4-game-host/`](p4-game-host/) | SDL3 runner compiling the selected native game's actual sources; smoke, input and performance tools | `make play-game GAME=frog_hop`; [local testing skill](../.agents/skills/esp32-test-game/SKILL.md) |
+| [`workshop_player/`](workshop_player/) | Isolated playback of Tab5 cartridges and checked Core2 FACES games, with Laptop Manager controls for game-only USB delivery | [Build and test](workshop_player/README.md#build-and-test) |
 | [`p4-console-host/`](p4-console-host/) | Desktop preview and test harness for the console shell | `make play-console-os`; [OS guide](../apps/console_os/README.md) |
 | [`p4_realm_hub/`](p4_realm_hub/) | Red Dragon's companion realm service, protocol/storage helpers and multi-client tests | [Realm Hub guide](../docs/LORD_REALM_HUB.md), [Red Dragon README](../games/lord/README.md) |
 

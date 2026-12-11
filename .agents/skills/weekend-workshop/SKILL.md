@@ -44,3 +44,9 @@ Compare the same scene at rest, on input, at the game event and after recovery. 
 Name the event that makes this game feel distinctive. Agree on its trigger, its visible pose or effect, its sound or quiet alternative and its reset condition before splitting work. Record the input and checked frames immediately before, at and after it. Trace cue times through a held input, a second trigger and a retry. Check that success and a near miss read differently even when muted. For music, describe the original phrase, variation, cadence and loop seam. Distinguish a scheduling trace from a real listening check.
 
 For Weekend, use its supplied codingSettings throughout. On Add Features or Remix, note the source version, the requested difference, a path through the new behavior and an unchanged case. Verify the parent's source is intact on Remix. Leave installation and play credit to Workshop.
+
+## Instructor play and delivery
+
+For an instructor testing another laptop’s saved work, open **Student games** in Laptop Manager. Choose **Play** on the checked project. For a shared Tab5 release use **Game store** and pick the exact version. The [Workshop player](../../../tools/workshop_player/README.md) runs the checked Core2 sources or actual Tab5 cartridge in isolation. Instructor playback leaves learner progress unchanged. Verify physical performance separately.
+
+When the instructor requests delivery, choose **Flash…**, select the Mac or enrolled laptop holding the USB cable, and match the device and port. Use the Core2 Games menu or a running Tab5 with its microSD card inserted. Leave a conflicting slot intact, avoid concurrent transfers, and report a successful install only after checksum verification.
