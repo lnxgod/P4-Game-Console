@@ -48,6 +48,10 @@ P for Start, and Escape, Backspace, or Q for Back. Use mouse clicks to exercise
 the standard tablet touch regions. Quit the window before rebuilding, then
 repeat after each meaningful gameplay change.
 
+## Compare a revision
+
+Replay a case that distinguishes the requested change from the parent, plus a case that should stay the same. Inspect real frames before, during and after the changed action. Include a held control, a miss, pause, retry and reentry when applicable. Listen through the music loop with competing effects and check the muted version for the same essential cues. Record the version, inputs, expected and observed results and any missing device or audio evidence. For a [Weekend remix](../weekend-workshop/SKILL.md), verify the parent is still playable and unchanged.
+
 ## Tune from observed behavior
 
 Ask what feels wrong only after the user has a playable build. Translate the

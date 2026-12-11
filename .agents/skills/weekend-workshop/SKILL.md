@@ -1,0 +1,38 @@
+---
+name: weekend-workshop
+description: Build, review, update, remix or deliver an original Weekend Arcade game on a Game Changers Workshop laptop. Use when Cody hands off a confirmed game, or when checking a Weekend project for Core2 FACES, Tab5 or a laptop keyboard.
+---
+
+# Weekend Arcade
+
+Use the saved Weekend project on a provisioned Workshop laptop. A standalone console checkout has no learner database or delivery service. There, use the normal [Make Game](../esp32-make-game/SKILL.md), [Game Art](../esp32-game-art/SKILL.md), [Test Game](../esp32-test-game/SKILL.md) and [Add Game](../esp32-add-game/SKILL.md) workflows for native Tab5 games. Never copy a private learner interview into a public test game.
+
+## Choose the runtime
+
+- **Core2 with FACES** uses the separate [Core2 Workshop SDK](references/core2.md) and a prepared Games menu.
+- **Tab5** uses the native P4 Game API, original C source and a cartridge with its own title, icon and required resources. Follow the repository's art and audio constraints. Workshop owns its target path, checks and transfer.
+- **Keyboard** uses the isolated [designer](references/keyboard-designer.md) and [reviewer](references/keyboard-reviewer.md) contracts. Run the actual winning input replay in the Workshop simulator and review the result. Do not install a keyboard game on a handheld.
+
+For handheld work use the handoff below. The keyboard worker receives a separate request with the same confirmed design and revision intent.
+
+## Handheld handoff
+
+Use this route only for Weekend. Its codingSettings apply to the coordinator, workers and repairs. They override all course model defaults in this skill and its references.
+
+- **Interview.** Cody already knows the selected hardware. Ask three short creative questions about the fantasy, what the player does and what makes it tricky. Ask one more question grounded in those answers, then ask separately for a game title. Never ask for a child's name. For an existing game, start from its checked behavior and ask what should change. Respect an explicit early build. The writer receives the saved answers and does not restart the interview.
+- **Start once.** Check `workshop-mission status` for the saved intent, owner, selected target and project. Call `workshop-mission begin-build` once after confirmation. Resume an active build in place after a disconnect. Preserve its title and decisions. Plain `workshop-mission scaffold` is for a missing new game only. Author original mechanics. Do not select a foundation or paste a catalog game.
+- **Add Features** changes the current project's source. **Remix** starts with Workshop's independent copy of the checked version, with its own identity and destination. Verify which folder you own. Stop on stale source, a missing copy or a changed target. Never edit the parent or reinstall it over the remix. Keep unrequested behavior, artwork, music and controls intact. Record a before/after test that distinguishes the child's change.
+- **Build and verify.** Use the shared worker, art and sound contracts. After integrating all work, check the game, exercise the defining rule, retry and new behavior, and inspect current replay frames at device size. Repair the same source on failure. Weekend preview runs offscreen. Keep the page visible. A muted preview leaves listening unverified.
+- **Delivery.** Workshop handles automatic delivery to one eligible prepared console. Let its status identify a missing, full, ambiguous or changed device. Keep the checked game and use the existing retry when the problem clears. Never pick a random port, delete another title, run a second transfer, or flash firmware from the writer. Claim installation only for a verified receipt tied to this version. A saved game, a checked game, a verified install and a real playtest are separate results.
+
+## Build and check the integrated version
+
+Give independent workers the same design and observable input/result cases. When available, run gameplay, animation and sound concurrently with separate files and a shared event contract. Use an independent reviewer to compare the integrated version to the interview. The coordinator owns shared files, mission commands and final evidence. Never let a worker install, complete learner play credit or edit another project.
+
+Run `workshop-mission check` after integrating the work. Verify the state just before the goal and the exact action that reaches it. Try a miss, retry and a held input. Inspect `workshop-mission capture --replay <file>` at device size using a bounded input file. Fix any mismatch, repeat the checks and run `workshop-mission preview` on that source version. Keep hardware and listening checks pending when unavailable.
+
+## Feedback and revision evidence
+
+Name the event that makes this game feel distinctive. Agree on its trigger, its visible pose or effect, its sound or quiet alternative and its reset condition before splitting work. Record the input and checked frames immediately before, at and after it. Trace cue times through a held input, a second trigger and a retry. Check that success and a near miss read differently even when muted. For music, describe the original phrase, variation, cadence and loop seam. Distinguish a scheduling trace from a real listening check.
+
+For Weekend, use its supplied codingSettings throughout. On Add Features or Remix, note the source version, the requested difference, a path through the new behavior and an unchanged case. Verify the parent's source is intact on Remix. Leave installation and play credit to Workshop.

@@ -23,6 +23,14 @@ verify the runtime surface and preserve exact package, OS and Tab5 evidence.
 Blast Circuit 0.2.9 has a recorded owner exception accepting approximately
 19 FPS on its measured OS 0.77/unit candidate; the general floor stays 30 FPS.
 
+## Contribute a test game
+
+Start from a fresh branch. From the repository root, try `make play-game GAME=av_test` to check the simulator with Sound & Motion. See [Test Game](../.agents/skills/esp32-test-game/SKILL.md) for the headless checks and controller mapping.
+
+For an original test game, run `python3 scripts/new-game.py "Star Hop" --folder GAMES/PLATFORM --dry-run` with your own title and folder. Check the proposed identity before removing `--dry-run`. Leave drafts disabled while you work. Use the same simulator with the new folder slug. For a remix, give the copy a fresh identity and replay the parent to check it still works.
+
+Commit the game's source, manifest, original or licensed assets, focused tests and README together. Update both game inventories and open a pull request with the controls, expected result, test steps and any checks still needed on the device. Keep generated build directories, signing material, account data and learner sessions out of the commit.
+
 ## Games
 
 | Game | Category | What you do | Players / mode | Availability |

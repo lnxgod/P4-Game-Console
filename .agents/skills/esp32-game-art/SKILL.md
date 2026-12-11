@@ -9,6 +9,8 @@ Read `AGENTS.md`, `docs/GAME_ART.md`, `docs/GAME_PERFORMANCE.md` and
 `docs/LAUNCH_QUALITY.md`. Inspect the current game and its asset converter before
 choosing new art. Preserve gameplay, saves, hitboxes and normalized controls.
 
+Give the defining action its own timing. Sketch a readable intent pose, contact and recovery. Respond on the input frame and use elapsed time for follow-through. Keep the hitbox and ground contact consistent. A quiet game might show a landing ghost, a settling piece and a matching highlight. Compare before, contact and settled captures at actual size. Verify the result still reads with audio muted. Preserve established silhouettes, palettes and timing in a remix unless a change was requested.
+
 Design the complete native 768×480 scene for every maintained Tab5 game:
 launcher, opening, active play, menus/pause and results. Establish the actual
 runtime surface first; a 320×200 framebuffer or per-title OS downgrade is a

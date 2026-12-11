@@ -22,6 +22,8 @@ already established in the conversation; users do not need to name a skill.
 | Build, diagnose or change the shared OS/hardware | [ESP32 - Fix Console](../esp32-fix-console/SKILL.md) |
 | Change shared USB/Bluetooth controller support | [ESP32 - Controllers](../esp32-controllers/SKILL.md) |
 
+On a provisioned Workshop laptop, route Weekend interviews, revisions and automatic game transfers to [Weekend Arcade](../weekend-workshop/SKILL.md). Its saved device choice determines the SDK.
+
 Game changes use **Make Game**, then **Test Game**. Add **Game Art** for asset
 work, **Multiplayer** for linked consoles and **Add Game** for packaging or
 installation. Same-device pass-and-play and ordinary button mappings remain

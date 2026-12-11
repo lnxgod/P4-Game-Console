@@ -23,6 +23,12 @@ Build against stable platform APIs, make the launcher category explicit and
 keep hardware ownership in platform components. Keep state and work bounded
 for the ESP32-P4 runtime.
 
+## Original games and revisions
+
+For a [Weekend Arcade](../weekend-workshop/SKILL.md) handoff, honor the confirmed brief and the device already chosen. Skip the starter catalog. Use the owned source for Add Features and the independent checked copy for Remix. Preserve the original and compare the same input sequence before and after the change.
+
+Name a defining event and agree on its trigger, contact frame, visible result, cue and reset. Build the mechanic first. Give the art and sound workers disjoint paths so they can work together. For music or effects, follow [audio and optional services](references/audio-and-services.md). Test the event, its near miss and retry in the integrated game.
+
 ## Load the contracts
 
 Read `AGENTS.md`, `docs/GAME_SDK.md`, `docs/CONSOLE_OS.md`, and the target

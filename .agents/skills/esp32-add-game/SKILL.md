@@ -28,6 +28,8 @@ C is the supported creation path. The old Lua games, tools and skill are
 removed. Follow `docs/GAME_SDK.md` for custom engine freedom and current C
 source/toolchain limits.
 
+For [Weekend Arcade](../weekend-workshop/SKILL.md) on a Workshop laptop, its checked delivery service owns USB. Verify the selected project, device, version and installed checksum. Never run a second installer in parallel. An update retains the selected identity. A remix needs its own identity and storage. If device selection changes, storage is full or the receipt is missing, keep the original and the checked build available for retry.
+
 ## Load the game contract
 
 Use the canonical [ESP32-P4 performance contract](../../../docs/GAME_PERFORMANCE.md)

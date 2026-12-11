@@ -1,0 +1,6 @@
+interface:
+  display_name: "Weekend Arcade"
+  short_description: "Build, remix and verify original Weekend games"
+  default_prompt: "Use $weekend-workshop to check the selected Weekend Arcade creation and deliver the verified game."
+policy:
+  allow_implicit_invocation: true

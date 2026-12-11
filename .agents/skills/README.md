@@ -20,6 +20,8 @@ space-free identifiers.
 | [ESP32 - Fix Console](esp32-fix-console/SKILL.md) | `$esp32-fix-console` | Build, fix and test the Tab5 console OS |
 | [ESP32 - Controllers](esp32-controllers/SKILL.md) | `$esp32-controllers` | Connect and fix USB or Bluetooth controllers |
 
+For the laptop event use [Weekend Arcade](weekend-workshop/SKILL.md) (`$weekend-workshop`) for Cody’s handoff, Add Features, Remix and verified delivery.
+
 Say “make a racing game,” “draw its cover,” “let four friends play,” or
 “put it on my Tab5.” The agent follows the matching workflow and combines
 skills when needed. Multiplayer, art and testing supplement the game idea.
