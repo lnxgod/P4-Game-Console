@@ -25,6 +25,10 @@ Use this route only for Weekend. Its codingSettings apply to the coordinator, wo
 - **Build and verify.** Use the shared worker, art and sound contracts. After integrating all work, check the game, exercise the defining rule, retry and new behavior, and inspect current replay frames at device size. Repair the same source on failure. Weekend preview runs offscreen. Keep the page visible. A muted preview leaves listening unverified.
 - **Delivery.** Workshop handles automatic delivery to one eligible prepared console. Let its status identify a missing, full, ambiguous or changed device. Keep the checked game and use the existing retry when the problem clears. Never pick a random port, delete another title, run a second transfer, or flash firmware from the writer. Claim installation only for a verified receipt tied to this version. A saved game, a checked game, a verified install and a real playtest are separate results.
 
+## Review the laptop handoff
+
+Confirm one interview creates one project. Acknowledging a message only puts it in the queue. Once the writer runs `begin-build`, the saved workflow identifies the current project, chat and intent. Use that match to distinguish work in progress from a pending request. A partial check can fail and be repaired during the same turn. Wait for the writer to finish and match the final checked source before treating delivery as complete.
+
 ## Build and check the integrated version
 
 Give independent workers the same design and observable input/result cases. When available, run gameplay, animation and sound concurrently with separate files and a shared event contract. Use an independent reviewer to compare the integrated version to the interview. The coordinator owns shared files, mission commands and final evidence. Never let a worker install, complete learner play credit or edit another project.
