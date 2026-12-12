@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "format": "p4-native-elf-v1",
+  "api_version": 1,
+  "version": "0.1.0",
+  "package_file": "SUNBREAK.P4G",
+  "component": "sunbreak",
+  "entry_symbol": "p4_sunbreak_game",
+  "launcher_id": 121,
+  "id": "org.p4console.sunbreak",
+  "title": "Sunbreak",
+  "subtitle": "Arcade platformer preview",
+  "folder": "GAMES/WIP",
+  "accent_rgb565": "0x5fea",
+  "required_capabilities": [
+    "video",
+    "controls",
+    "video-highres"
+  ],
+  "optional_capabilities": [
+    "audio-tone"
+  ],
+  "license": "NOASSERTION",
+  "assets": "Original geometric graphics and shared Console OS fonts; no imported game media",
+  "enabled": false,
+  "sources": [
+    "sunbreak.c",
+    "simulation.c"
+  ]
+}

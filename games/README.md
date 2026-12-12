@@ -54,6 +54,7 @@ Held-back games are available only through an explicit developer install:
 | [Byte Buddy](byte_buddy/README.md) | WIP | Raise a dragon, explore Signal City and play activities. | Solo | Developer install only; requires resource sidecar |
 | [Red Dragon](lord/README.md) | WIP | A text-and-ANSI fantasy adventure with saved progression. | Solo; 2-player linked profile / realm features | Developer install only; protected OS pairing |
 | [Skyline Leap](skyline_leap/README.md) | WIP | A rooftop platformer retained for further development. | Solo | Developer install only; unfinished |
+| [Sunbreak](sunbreak/README.md) | WIP | Cross a station, clear hazards and take cover from the core. | Solo | Developer preview only; no Tab5 qualification |
 | [Tide Maze](tide_maze/README.md) | Arcade | Tilt a flooded marble maze and collect pearls. | Solo; 2 linked co-op | Removed from product library; development only; lag acceptance failed |
 
 ## Utilities
