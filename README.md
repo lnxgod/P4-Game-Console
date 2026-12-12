@@ -39,8 +39,8 @@ and failed device acceptance records remain available.
 
 ## Native game inventory
 
-There are **15 native game source directories**: 11 standard-install games
-and 4 hidden development games. Three additional native
+There are **16 native game source directories**: 11 standard-install games
+and 5 hidden development games. Three additional native
 packages are system utilities. These counts describe the checked-in manifests,
 not a claim that every title is release-qualified or installed on your unit.
 Each title links to its own controls, rules, assets and test notes.
@@ -66,6 +66,7 @@ Held-back games are available only through an explicit developer install:
 | [Byte Buddy](games/byte_buddy/README.md) | WIP | Raise a dragon, explore Signal City and play activities. | Solo | Developer install only; requires resource sidecar |
 | [Red Dragon](games/lord/README.md) | WIP | A text-and-ANSI fantasy adventure with saved progression. | Solo; 2-player linked profile / realm features | Developer install only; protected OS pairing |
 | [Skyline Leap](games/skyline_leap/README.md) | WIP | A rooftop platformer retained for further development. | Solo | Developer install only; unfinished |
+| [Sunbreak](games/sunbreak/README.md) | WIP | A scrolling arcade platformer with an original geometric presentation. | Solo | Developer preview only; no Tab5 qualification |
 | [Tide Maze](games/tide_maze/README.md) | Arcade | Tilt a flooded marble maze and collect pearls. | Solo; 2 linked co-op | Removed from product library; development only; lag acceptance failed |
 
 Linked player counts describe the implemented game profiles. Tab5 Local Wi-Fi
