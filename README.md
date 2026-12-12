@@ -23,6 +23,7 @@ by that mode. Each has its own documentation below.
 | Engine games and ports | Doom, optional Chex Quest, the arena mode, experimental Wacky Wheels and retained Quake work | [Ports and engine games](#engine-games-and-ports) |
 | Shared services | Game API, rendering, input, audio/MIDI, storage, P4MP multiplayer and board adapters | [Components guide](components/README.md), [SDK](docs/GAME_SDK.md) |
 | Tools and diagnostics | SDL3 local runners, build/package/upload tools, hardware diagnostics and the Core2 dice accessory | [Apps guide](apps/README.md), [tools guide](tools/README.md), [dice accessory](apps/dice_core2/README.md) |
+| Workshop and Weekend Builder | Desktop runtime, game-writing prompts, Core2 motion checks and station integration | [Workshop guide](workshop/README.md), [Docker setup](workshop/docker/README.md) |
 | AI workflows | Automatically selected skills for making games, art, testing and console setup | [ESP32 - Start Here](.agents/skills/esp32-start/SKILL.md), [all skills](.agents/skills/README.md) |
 | Hardware and evidence | Board profiles, guarded installation records and exact-artifact test results | [Tab5 guide](docs/boards/M5STACK_TAB5.md), [architecture](docs/ARCHITECTURE.md) |
 
@@ -268,6 +269,7 @@ docs/           SDK, game/arena guides, Tab5 setup and design contracts
 hardware/       Board profiles, installation evidence and backup metadata
 scripts/        Setup, build, package, upload, verification and recovery tools
 tools/          Native game/console SDL3 runners and the Red Dragon realm hub
+workshop/       Workshop desktop, Docker, Weekend Builder skills and Core2 tests
 third_party/    Pinned source, licenses and external-data identities
 .agents/skills/ Friendly, automatically selected agent workflows
 ```

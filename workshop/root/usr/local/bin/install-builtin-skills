@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Install image-owned skills and track their versions without replacing user edits."""
+import hashlib
+import json
+import os
+import pwd
+from pathlib import Path
+import tempfile
+from datetime import datetime, timezone
+
+SOURCE = Path('/usr/share/codex-desktop')
+STATE = Path('/config/.local/state/codex-desktop/builtin-setup.json')
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def atomic_write(path, data, mode=0o600, owner=None):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix='.' + path.name + '.', dir=path.parent)
+    try:
+        with os.fdopen(fd, 'wb') as output:
+            os.fchmod(output.fileno(), mode)
+            if owner is not None:
+                os.fchown(output.fileno(), *owner)
+            output.write(data)
+            output.flush()
+            os.fsync(output.fileno())
+        os.replace(temporary, path)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def install(source=SOURCE, state_path=STATE, home=Path('/config'), project=Path('/workspace/P4-Game-Console'), owner=(99, 100)):
+    previous = json.loads(state_path.read_text()) if state_path.exists() else {}
+    migrations = source / 'legacy-skill-hashes.json'
+    legacy = json.loads(migrations.read_text()) if migrations.exists() else {}
+    entries = {}
+    for subtree, destination in [('skills', home / '.codex/skills'), ('project-skills', project / '.agents/skills')]:
+        for entrypoint in sorted((source / subtree).glob('*/SKILL.md')):
+            skill_root = entrypoint.parent
+            # Package the skill and its supporting references. Never follow a
+            # linked source/destination directory into unrelated user files.
+            origins = [entrypoint, *sorted((skill_root / 'references').rglob('*'))]
+            if subtree == 'project-skills' and skill_root.name == 'core2-faces-game':
+                # Clean images need the same two offline helpers as station updates.
+                origins.extend(skill_root/'tools'/name for name in ('new_scroller.py', 'review_motion.py'))
+            for origin in origins:
+                source_parents = [origin, *origin.parents[:len(origin.parts) - len((source / subtree).parts)]]
+                if any(folder.is_symlink() for folder in source_parents) or not origin.is_file():
+                    continue
+                target = destination / skill_root.name / origin.relative_to(skill_root)
+                parents = []
+                folder = target.parent
+                while folder != destination.parent.parent:
+                    parents.append(folder)
+                    folder = folder.parent
+                blocked_parent = any(folder.is_symlink() or (folder.exists() and not folder.is_dir()) for folder in parents)
+                data = origin.read_bytes()
+                expected = digest(data)
+                prior = previous.get('files', {}).get(str(target), {})
+                current = digest(target.read_bytes()) if not blocked_parent and not target.is_symlink() and target.is_file() else None
+                known = [expected, prior.get('installedSha256'), *legacy.get(str(origin.relative_to(source)), [])]
+                safe = not blocked_parent and ((not target.exists() and not target.is_symlink()) or (current is not None and current in known))
+                entry = {'name': skill_root.name, 'scope': 'project' if subtree == 'project-skills' else 'user',
+                         'packagedSha256': expected, 'status': 'installed' if safe else 'preserved-user-file'}
+                if safe:
+                    if current != expected:
+                        atomic_write(target, data, 0o644, owner)
+                    entry['installedSha256'] = expected
+                    if owner is not None:
+                        for folder in parents:
+                            os.chown(folder, *owner)
+                elif prior.get('installedSha256'):
+                    entry['installedSha256'] = prior['installedSha256']
+                entries[str(target)] = entry
+    record = {'schema': 1, 'project': {'name': 'P4-Game-Console', 'path': str(project)}, 'files': entries}
+    tooling = source / 'esp-toolchain.json'
+    if tooling.exists():
+        record['toolchain'] = json.loads(tooling.read_text())
+    before = {key: value for key, value in previous.items() if key != 'updatedAt'}
+    if record != before:
+        record['updatedAt'] = datetime.now(timezone.utc).isoformat()
+        atomic_write(state_path, (json.dumps(record, indent=2) + '\n').encode(), owner=owner)
+    print('Built-in skill setup recorded; user-modified files preserved.')
+
+
+if __name__ == '__main__':
+    account = pwd.getpwnam('abc')
+    install(owner=(account.pw_uid, account.pw_gid))

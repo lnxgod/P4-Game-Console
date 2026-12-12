@@ -1,0 +1,23 @@
+{
+  "arcade_companion.py": "10425cd48660a5b85b26b8bebe647c618d35f360ba68360f161c9c8a26b0a153",
+  "gamechangers-weekend-arcade_1.4.16_amd64.deb": "7438d103a59f1023d4dbf358f4a1011921e2afbe5e7d2ff5ee24ae8e6a58be07",
+  "install_weekend_call.py": "cb869e4cca7d9440833100241c160346e5db0ae2081ddc989118f225f0fc20b3",
+  "usr/local/lib/codex-tools/browser-player/original.js": "deae499f07252b7cb1b39a3fe25c8759862d9d67fd061c6f5bf3af57faca1d6d",
+  "usr/share/codex-desktop/core2-faces/support/board.cpp": "74be36ba50ae8ae071778563f56d3f14954bb97e997779535daf9214c18602e4",
+  "usr/share/codex-desktop/core2-switcher/game/main/board.cpp": "e7db647e8fa6d250ec3ccd34f2bb0697ec3e3f844ac46ff25ee94595334ff147",
+  "usr/share/gamechangers-station/quality-skills/core2-faces-game/SKILL.md": "696881beaa1ad4f73ac98ac7f38b53317f8883f1ad4182cd70b08cf1eaa18113",
+  "usr/share/gamechangers-station/quality-skills/esp32-make-game/SKILL.md": "e242b0a752cd21a88f9a4e72f3c8f6932230538fcb778c3af0f254b730657b78",
+  "usr/share/gamechangers-station/quality-skills/tutorial-studio/SKILL.md": "1aedb310aaa29e29cc6d62500839493967b5928f4e020cf051321ae428b6212b",
+  "usr/share/gamechangers-station/quality-skills/tutorial-studio/references/production-plan.md": "63e4d78a06ff4eab6968a548eb21eb89beab0cdf8e88f1d3908e7a75a4a10b96",
+  "usr/share/gamechangers-station/quality-skills/tutorial-studio/references/workflow.md": "a81b829a5b07ae76a8b6fe54ed71b19d587fd48d791d1959e9b5d69fb1a38b68",
+  "weekend_codex_call.py": "509f9c0e6673bbf7742dffa99157be4d8b07279d2a4747d50ea43c616f7ac5f3",
+  "weekend_delivery.py": "1da08823e3cb0700f5d77acd677a23d8315164e01fe4ea0169d2faab4c07f26d",
+  "weekend_game_builder.py": "035969103d2e8ab22a0623b08dde3ef3f299326e46423f4b267f97675190338f",
+  "weekend_native_game.py": "e56fb43d9cffa93959ce59987bbb81c542930c371a4a0087ed54fc0c18191b49",
+  "weekend_original.py": "7631cf98c6ca10165173a434ed06ffc8ac26f10cf577a7124ebafc3cc5d7dcae",
+  "weekend_preview.py": "4d19418183da784c910319963fca05953481d2a62577727993b38a8409b3bc11",
+  "weekend_projects.py": "736cf53cd9d4da44b2b0a9ed5b91bc607943a747aeac5c9c3b707fce8f7faa94",
+  "weekend_revisions.py": "34421b924b12ea3c031392f589db72b001026ecc7a1dd02fb05172a0ce4cf070",
+  "weekend_workshop.py": "8a57195ba7049d156bc68eae79f0eba1c31562c42f3fede36dd8d27b0ec4437b",
+  "workshop_game_quality.py": "e3f5cb63abf1e09b20f7f3db500da371c4b9c94d3021c5cfd36b8df430e53097"
+}

@@ -1,0 +1,5 @@
+#!/bin/bash
+set -euo pipefail
+if [[ "${CODEX_WORKSHOP_LAB:-false}" == "true" ]]; then
+  python3 /usr/local/lib/codex-tools/preview_fit.py
+fi

@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101525"><title>Weekend Arcade · GameChangers</title><link rel="stylesheet" href="/style.css"></head><body>
+<header><a href="http://127.0.0.1:3001/" class="brand" aria-label="Back to GameChangers Workshop">← Workshop</a><strong>Weekend Arcade</strong></header>
+<main><section class="poster" data-view="studio" aria-label="Game artwork"><img id="art" src="/arcade-star.webp" alt=""><div class="poster-foot"><span id="poster-title">Weekend Arcade</span></div></section>
+<section class="workspace" aria-label="Make your game"><div id="intro"><div class="step">5-minute AI workshop</div><h1>Make your<br> arcade game.</h1><p>Tell Cody your game idea. Choose what players do, imagine a world and give your game a title.</p><label for="target">Your console</label><select id="target" disabled><option value="p4">Big handheld · Tab5 touchscreen</option><option value="core2">Little handheld · Core2 FACES gamepad</option><option value="s3">CoreS3 · save a plan only</option></select><button type="button" class="primary" id="start" disabled>Talk to my agent</button><section id="handheld-library" class="version-list" hidden><h3>Your games</h3><p id="library-status" class="status" role="status"></p><div id="handheld-games"></div><button type="button" id="refresh-games" hidden>Check again</button></section><div id="saved-ideas" class="version-list" hidden><h3>Saved game plans</h3><div id="saved-idea-buttons"></div></div></div>
+<div id="calling" hidden><div class="step">Live voice</div><h2 id="call-title" tabindex="-1">Your game helper</h2><p id="call-state" role="status" aria-live="polite"></p><audio id="voice-output" autoplay></audio><div class="tools"><button type="button" id="play-voice" hidden>Turn on helper sound</button><button type="button" id="mute" aria-pressed="false">Mute mic</button><button type="button" id="finish-plan" class="primary" disabled>Build It Now</button><button type="button" id="end">End call</button></div></div>
+<section id="open-idea" aria-labelledby="open-title" hidden>
+  <h2 id="open-title" tabindex="-1">Your game idea</h2>
+  <p id="open-brief" class="idea-brief"></p><p id="open-tip"></p>
+  <div class="tools">
+    <button id="workshop-build" class="primary" type="button" hidden>Build It Now</button>
+    <a id="workshop-link" class="idea-action" hidden>Open Workshop</a>
+    <button id="return-to-interview" type="button">Talk about my idea</button>
+    <a id="save-idea" class="idea-action" download="my-game-idea.txt">Save my idea</a>
+    <button id="leave-open" type="button">New Game</button>
+  </div><p id="open-status" class="status" role="status"></p>
+</section>
+<section id="handheld-result" aria-labelledby="result-title" hidden>
+  <div class="result-meta">
+    <div class="step" id="result-device"></div>
+    <span id="build-clock" role="timer" aria-live="off" aria-label="Elapsed build time" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 1v3m6 2 2-2m-8 8 3-4"/></svg>
+      <span>Build time</span><strong id="build-elapsed"></strong>
+    </span>
+  </div>
+  <h2 id="result-title" tabindex="-1">Your game</h2>
+  <p id="result-creator"></p>
+  <p id="result-status" role="status" aria-live="polite"></p>
+  <div id="build-activity" hidden>
+    <span aria-hidden="true"></span>
+    <p>New Game will be available when this game is finished.</p>
+  </div>
+  <div id="automatic-delivery" hidden>
+    <p id="delivery-status" role="status"></p>
+    <progress id="delivery-progress" max="100" aria-label="Automatic installation progress" hidden></progress>
+  </div>
+  <p id="result-notice" class="status" role="status"></p>
+  <div id="result-actions">
+    <button type="button" class="primary" id="result-install" hidden>Install game</button>
+    <button type="button" id="result-features" hidden>Add Features</button>
+    <button type="button" id="result-remix" hidden>Remix</button>
+    <p id="result-iteration-tip" hidden>Add Features changes this game. Remix starts a separate copy.</p>
+    <button type="button" id="result-open" hidden>Open this saved game</button>
+  </div>
+  <section id="transfer-panel" class="transfer-panel" aria-labelledby="transfer-title" hidden>
+    <h3 id="transfer-title" tabindex="-1">Install your game</h3>
+    <p id="transfer-status" role="status" aria-live="polite"></p>
+    <label for="transfer-port" id="transfer-label" hidden>Connected handheld</label>
+    <select id="transfer-port" hidden></select>
+    <progress id="transfer-progress" max="100" aria-label="Game installation progress" hidden></progress>
+    <div class="tools">
+      <button type="button" class="primary" id="transfer-confirm" hidden>Install game</button>
+      <button type="button" id="transfer-retry" hidden>Find my handheld</button>
+      <button type="button" id="transfer-cancel">Close</button>
+    </div>
+  </section>
+  <div class="tools result-nav">
+    <button id="result-new" type="button">New Game</button>
+    <button id="result-library" type="button" hidden>Your games</button>
+    <button id="result-check" type="button">Check status</button>
+    <a class="idea-action" href="http://127.0.0.1:3001/#full-workshop">Open Workshop</a>
+  </div>
+</section>
+<div id="retry-build" hidden><h2>We saved your idea.</h2><p>Try building your game again.</p><button type="button" class="primary" id="retry">Try build again</button><button type="button" id="new-interview">Talk about my idea</button><button type="button" id="back-to-game" hidden>Back to my game</button></div>
+<div id="making" hidden><div class="step">Building your game</div><h2 tabindex="-1">One moment…</h2><p>Putting your world and power into a playable game.</p><progress aria-label="Building your game"></progress></div>
+<div id="ready" hidden><div class="step">Ready to play</div><h2 tabindex="-1" id="title"></h2><p id="summary"></p><p id="hint"></p><button type="button" id="install" class="primary"></button><a id="download" class="secondary" download>Save game file</a><p id="playtest-question"></p><button type="button" id="change-game">Change my game</button><nav id="versions" class="version-list" aria-label="Versions of this game" hidden><h3>Other versions</h3><div id="version-buttons"></div></nav><button id="again" type="button" class="new">New Game</button></div>
+<p class="status" id="status" role="status" aria-live="polite"></p></section></main></body><script type="module" src="/app.js"></script></html>

@@ -1,0 +1,58 @@
+name: ${COMPOSE_PROJECT_NAME:-codex-desktop}
+services:
+  desktop:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        WEBTOP_IMAGE: ${WEBTOP_IMAGE:-lscr.io/linuxserver/webtop:debian-xfce}
+        CHATGPT_DEB_URL: ${CHATGPT_DEB_URL:-}
+        CHATGPT_DEB_SHA256: ${CHATGPT_DEB_SHA256:-}
+    image: codex-desktop:local
+    container_name: ${CONTAINER_NAME:-codex-desktop}
+    environment:
+      P4_MAKER_AUTH_MANAGED: ${P4_MAKER_AUTH_MANAGED:-}
+      P4_STORE_SOCKET: ${P4_STORE_SOCKET:-}
+      P4_CLASSROOM_TOKEN_SHA256: ${P4_CLASSROOM_TOKEN_SHA256:-}
+      P4_TAB5_UPDATE_DIR: /opt/p4-os-updates
+      P4_COACH_MODEL: ${P4_COACH_MODEL:-}
+      P4_COACH_EFFORT: ${P4_COACH_EFFORT:-}
+      P4_MAKER_EFFORT: ${P4_MAKER_EFFORT:-xhigh}
+      P4_MAKER_SPEED: ${P4_MAKER_SPEED:-fast}
+      P4_MAKER_MODEL: ${P4_MAKER_MODEL:-gpt-6.2-sol}
+      P4_WORKSHOP_LESSON: ${P4_WORKSHOP_LESSON:-}
+      P4_LIVE_VOICE_MODE: ${P4_LIVE_VOICE_MODE:-codex-local}
+      P4_DIRECT_WEBRTC: ${P4_DIRECT_WEBRTC:-0}
+      P4_LIVE_VOICE_URL: ${P4_LIVE_VOICE_URL:-}
+      P4_ASR_URL: ${P4_ASR_URL:-}
+      P4_MAKER_TOKEN_SHA256: ${P4_MAKER_TOKEN_SHA256:-}
+      P4_MAKER_ADDITIONAL_TOKENS_FILE: ${P4_MAKER_ADDITIONAL_TOKENS_FILE:-}
+      CODEX_LAN_TEST_MODE: ${CODEX_LAN_TEST_MODE:-false}
+      WORKSHOP_NAME: ${WORKSHOP_NAME:-Game workshop}
+      PUID: ${PUID:-99}
+      PGID: ${PGID:-100}
+      TZ: ${TZ:-America/Los_Angeles}
+      CUSTOM_USER: ${CUSTOM_USER:-codex}
+      PASSWORD: ${PASSWORD:?Run scripts/setup.sh to create credentials first}
+      CODEX_AUTOSTART: ${CODEX_AUTOSTART:-true}
+      CODEX_SINGLE_APP: ${CODEX_SINGLE_APP:-true}
+      SUBFOLDER: /desktop/
+      CODEX_MIC_LATENCY_MS: ${CODEX_MIC_LATENCY_MS:-20}
+      CODEX_MIC_MAX_QUEUE_MS: ${CODEX_MIC_MAX_QUEUE_MS:-120}
+      SELKIES_SCALING_DPI: ${SELKIES_SCALING_DPI:-144}
+      CODEX_UI_SCALE: ${CODEX_UI_SCALE:-1.5}
+      SELKIES_UI_SHOW_SIDEBAR: ${SELKIES_UI_SHOW_SIDEBAR:-false}
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${HTTPS_PORT:-3001}:3001"
+    volumes:
+      - ${APPDATA_PATH:-./data/config}:/config
+      - ${WORKSPACE_PATH:-./data/workspace}:/workspace
+      - ${P4_STORE_PEER_PATH:-./data/store-peers/local}:/run/p4-store:ro
+      - ${P4_OS_RELEASE_PATH:-./data/os-updates}:/opt/p4-os-updates:ro
+      - ${P4_PAIRING_PATH:-./data/p4-pairing}:/run/p4-pairing:ro
+    tmpfs:
+      - /config/.codex/ipc:mode=0700,size=16m
+    security_opt:
+      - seccomp=./security/codex-bubblewrap.json
+    shm_size: "1gb"
+    restart: unless-stopped

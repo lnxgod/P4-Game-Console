@@ -1,0 +1,27 @@
+:is(#kid-device-panel,#kid-test-panel){max-width:min(680px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow:auto;border:2px solid #56705c;border-radius:22px;padding:24px;background:var(--kid-bg,#f8f5ec);color:var(--kid-ink,#24362d);box-sizing:border-box}
+:is(#kid-device-panel,#kid-test-panel)::backdrop{background:#14251ccc}
+:is(#kid-device-panel,#kid-test-panel) .device-heading{position:sticky;top:-24px;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--kid-panel,#f8f5ec);padding:12px 0}
+:is(#kid-device-panel,#kid-test-panel) h2{font-size:1.7rem;margin:0}
+:is(#kid-device-panel,#kid-test-panel) h3{font-size:1.2rem}
+:is(#kid-device-panel,#kid-test-panel) p{line-height:1.5}
+:is(#kid-device-panel,#kid-test-panel) .device-heading button{font-size:1.8rem;min-width:44px}
+:is(#kid-device-panel,#kid-test-panel) select{display:block;width:100%;margin:12px 0;padding:12px;font:inherit;border-radius:10px;background:Canvas;color:CanvasText}
+:is(#kid-device-panel,#kid-test-panel) button{font:inherit;padding:10px 16px;border-radius:12px;cursor:pointer;min-height:44px}
+:is(#kid-device-panel,#kid-test-panel) button:disabled{cursor:default;opacity:.55}
+:is(#kid-device-panel,#kid-test-panel) .device-actions{display:flex;flex-wrap:wrap;gap:10px}
+:is(#kid-device-panel,#kid-test-panel) progress{width:100%;height:18px}
+:is(#kid-device-panel,#kid-test-panel) [hidden]{display:none!important}
+#kid-device-status{border-left:4px solid #64866b;padding:12px;background:#64866b15}
+#kid-device-status[data-phase=failed]{border-color:#b54738}
+#kid-device-install{margin-top:12px}
+#kid-device-setup{white-space:normal}
+@media(prefers-reduced-motion:reduce){:is(#kid-device-panel,#kid-test-panel) *{animation:none!important;transition:none!important}}
+
+#kid-test-game{font:inherit;padding:.65rem 1rem;margin-top:.75rem;cursor:pointer}
+#kid-test-game:disabled{opacity:.6;cursor:default}
+
+#kid-conversation-panel{inline-size:min(32rem,90vw);max-block-size:85vh;padding:1.5rem;border:2px solid #31645d;border-radius:1rem;background:#fffefa;color:#203c37}
+#kid-conversation-panel::backdrop{background:rgba(15,30,33,.55)}
+#kid-conversation-reply{font-size:1.3rem;line-height:1.45;white-space:pre-wrap}
+#kid-conversation-panel button,#kid-conversation-answer{font:inherit;padding:.6em .9em;margin:.2em}
+#kid-conversation-form label{display:block}#kid-conversation-answer{max-width:75%}

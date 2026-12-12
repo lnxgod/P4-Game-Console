@@ -1,0 +1,36 @@
+{
+  "upstream": "GameChangers AI ESP32-P4 Console / Space Invaders",
+  "license": "Original AI-generated project artwork, distributed under the project MIT license. No third-party game art.",
+  "sources": [
+    {
+      "file": "patrol-atlas.png",
+      "upstream": "games/space_invaders/assets/hires_atlas_v2.png",
+      "sha256": "6fad8858843565a2fbdcac4c839ca3b2bf80622607b6e16fbcff6341d0e5ee87",
+      "prompt": "Use case: stylized-concept. Asset type: original arcade space-shooter transparent sprite sheet. Exact regular 4x4 grid of 16 isolated sprites, equal cells, large transparent gutters, no cell borders. Camera strict orthographic top view. Row 1: four frames of a small angular purple alien drone with two curved swept wings, orange cockpit/eyes and silver armor panels, shape animates wings open and closed. Row 2: four frames of a smaller teal enemy fighter with twin forward claws, gold central core and charcoal plating. Row 3: four frames of a friendly white/cobalt starfighter pointed UP, two blue engines, narrow orange cockpit, engine exhaust goes down; slight thrust animation. Row 4: compact intact green-metal bunker shield (side-on arcade shield silhouette), same bunker with battle wear, round coral explosion spark, blue-white energy burst. Richly shaded crisp hand-painted pixel-art sprites designed for a 768x480 native game, approximately 48x32 pixels each on screen. Bold silhouettes, careful reflective panel detail, original designs, no famous game designs. No text, no gridlines, no logo, no background, genuine transparent pixels, nothing cut off at a cell boundary."
+    },
+    {
+      "file": "nebula.png",
+      "upstream": "games/space_invaders/assets/space_backdrop_v3.png",
+      "sha256": "ee65eae862523aeef797b885b8585f812e6fcc3b492374fe6499791d32bd8d4a",
+      "prompt": "Create an ORIGINAL premium 1990s 2D horizontal-space arcade background painting for a small-screen fixed-screen space shooter, late TurboGrafx-16 / PlayStation 2D painted pixel-art craft, substantially richer than early Atari graphics. Asset type: opaque raster BACKGROUND ONLY; no UI, text, logos, ships, enemies, weapons, shield bunkers or recognizable copyrighted designs. Wide landscape 2:1 composition. Deep ink-navy space with layered smoky teal/cobalt nebula wisps at far left and far right; a beautifully shaded small dusty-violet crescent planet toward the lower right, distant orange stellar rim glow near bottom left, a subtle asteroid dust arc across lower third. The central 80 percent remains mostly dark, calm and low contrast so bright enemy sprites and shots read clearly. Fine sparse stars of varied luminance, never a grid, not dense visual noise. Controlled dark-blue/purple/teal palette, refined atmospheric depth, crisp deliberate pixel-art clusters and rich hand-painted shading. No border, no vignette frame, no gradients that band into large horizontal stripes. Designed to be downsampled offline to 384x192 RGB565 and drawn behind a native768x480 game. Produce the finished background art filling the entire image."
+    },
+    {
+      "file": "launcher-source.png",
+      "upstream": "games/space_invaders/assets/launcher-source.png",
+      "sha256": "5406ab06bf8a06d0bcd4169dc183174774be1fa25af37f532f8db1da52ca3101",
+      "prompt": "Use case: stylized-concept. Asset type: finished landscape 16:9 launcher cover illustration for a console game, optimized for a tiny 128x72 thumbnail. Create ONE cohesive edge-to-edge scene, not a sprite atlas. Clear large silhouettes, center-safe subject, premium polished game illustration with restrained dark background and luminous material detail. Absolutely no title, letters, logos, interface, numbers, watermarks or border. Opaque background. Game: Space Invaders. Reference defines original silver-blue twin-engine defender ship with orange canopy and purple/teal alien spacecraft. Compose one large silver-blue defender in foreground flying upward into a small wave of three purple and teal alien craft, in deep navy space with cyan engine plumes and a restrained orange blast. Preserve reference ship silhouettes; energetic polished arcade science-fiction cover. No familiar film or commercial franchise spacecraft. Large foreground ship takes half image height."
+    },
+    {
+      "file": "src/patrol_sprites.h",
+      "upstream": "games/space_invaders/src/generated/hires_art.inc",
+      "sha256": "b4852cef23d3db7635137adfe78e0bc36ceeb185981e82902df53fdbdd7456fd"
+    },
+    {
+      "file": "src/patrol_backdrop.h",
+      "upstream": "games/space_invaders/src/generated/space_backdrop.inc",
+      "sha256": "ae92639b38eaf0799c647ffd461b7f014f58442cb106a0286c6de69597b4bab5"
+    }
+  ],
+  "packing": "Native 80-by-44 RGB565 atlas with 16 frames, 384-by-192 RGB565 backdrop, and original 128-by-72 P4 launcher icon.",
+  "converter": "tools/pack_patrol_art.py. Sprite rows hold purple scouts, teal robots, the player ship and effects. The original launcher icon uses the SDK pack-game-icon.py."
+}

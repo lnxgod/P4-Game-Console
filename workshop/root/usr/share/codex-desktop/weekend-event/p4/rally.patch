@@ -1,0 +1,150 @@
+--- starter.c
++++ weekend-starter.c
+@@ -12,8 +12,8 @@
+ #define CRUISE_SPEED 200
+ #define FAST_SPEED 264
+ #define BRAKE_SPEED 95
+-#define BOOST_SPEED 350
+-#define BOOST_MS 1600U
++#define BOOST_SPEED (WEEKEND_BOOST ? 396 : 350)
++#define BOOST_MS (WEEKEND_BOOST ? 2350U : 1600U)
+ #define FIXED_STEP_MS 8U
+ enum { LAP = 7200, SECTION = 480, HORIZON = 149, DEPTH = 39000, CAMERA = 155 };
+ 
+@@ -45,7 +45,7 @@
+     int distance_milli, lane_milli, steer_rate, speed_milli, input_axis;
+     unsigned gate, stars_taken, star_mask;
+     uint32_t elapsed_ms, accumulator, boost_ms, bump_ms, banner_ms, pass_ms, best_ms;
+-    bool touching, fire_held;
++    bool touching, fire_held, shield;
+     item_kind_t held_item, last_fired;
+     attack_t attack, previous_attack;
+     unsigned box_mask, last_hit;
+@@ -75,7 +75,7 @@
+ static int road_x(int distance) {
+     int wrapped = distance % (SECTION * SECTIONS);
+     if (wrapped < 0) wrapped += SECTION * SECTIONS;
+-    int i = wrapped / SECTION;
++    int i = (wrapped / SECTION + (int)(weekend_profile.seed % SECTIONS)) % SECTIONS;
+     int t = (wrapped % SECTION) * 256 / SECTION;
+     int a = road_offset[i], b = road_offset[(i+1) % SECTIONS];
+     int m = (b-road_offset[(i+SECTIONS-1) % SECTIONS])/2;
+@@ -108,6 +108,7 @@
+     uint32_t best = phase==READY ? 0U : s->best_ms;
+     memset(s, 0, sizeof(*s));
+     s->best_ms = best;
++    s->shield = !WEEKEND_BOOST;
+     s->phase = phase;
+     s->speed_milli = CRUISE_SPEED * 1000;
+     s->touching = touching;
+@@ -219,6 +220,7 @@
+             absolute(s->lane_milli/1000-stars[i].lane) < 23 && (s->star_mask & (1U<<i)) == 0U) {
+             s->star_mask |= 1U<<i;
+             s->stars_taken++;
++            if (!WEEKEND_BOOST) s->shield = true;
+             s->boost_ms = BOOST_MS;
+             rally_audio_play(ctx,&s->audio,SFX_BOOST);
+         }
+@@ -239,6 +241,12 @@
+     for (unsigned i = 0; i < PACERS; i++) {
+         if (before_milli < previous_rivals[i] && s->distance_milli >= pacer_progress(s,i)) {
+             if (s->rival_slow_ms[i]==0U && absolute(s->lane_milli/1000-pacer_lane(i,s->elapsed_ms)) < 22) {
++                if (s->shield) {
++                    s->shield = false;
++                    s->pass_ms = 850U;
++                    rally_audio_play(ctx,&s->audio,SFX_PASS);
++                    continue;
++                }
+                 s->bump_ms = 650U;
+                 s->speed_milli = 118000;
+                 rally_audio_play(ctx,&s->audio,SFX_BUMP);
+@@ -424,7 +432,7 @@
+ 
+         uint16_t wall=stripe?RGB(239,176,119):RGB(212,149,107);
+         uint16_t verge=stripe?RGB(114,153,104):RGB(129,167,111);
+-        uint16_t curb=stripe?RGB(248,214,164):RGB(219,93,77);
++        uint16_t curb=stripe?RGB(248,214,164):WEEKEND_INK;
+         int sunlit=clamp(52-depth/3,0,40)+(stripe?0:3);
+         uint16_t asphalt=RGB(59+sunlit,71+sunlit,84+sunlit);
+         /* With an odd curb width its right half takes the extra pixel. */
+@@ -485,7 +493,34 @@
+     props[i]=(prop_t){z,lane,kind,index};
+     (*count)++;
+ }
+-static void palm(canvas_t *v,int x,int y,int h,int side) {
++static void roadside_landmark(canvas_t *v,int x,int y,int h,int side) {
++#if defined(WEEKEND_WORLD_SPACE)
++    /* A pair of faceted lunar signal crystals with a luminous core. */
++    int tip_x=x+side*h/11, tip_y=y-h*4/5;
++    int wide=clamp(h/7,2,30);
++    const point_t shard[]={{x-wide/2,y},{x-wide,y-h/3},{tip_x,tip_y},{x+wide,y-h/3},{x+wide/2,y}};
++    polygon(v,shard,5,RGB(84,71,151));
++    tri(v,x-wide,y-h/3,tip_x,tip_y,x,y-h/8,RGB(122,214,241));
++    tri(v,tip_x,tip_y,x+wide,y-h/3,x,y-h/8,RGB(103,131,199));
++    int small=x-side*wide;
++    tri(v,small,y,small-side*wide,y-h/3,small+side*wide/2,y-h/5,RGB(166,133,222));
++    glint(v,tip_x,tip_y,clamp(h/20,1,9),RGB(231,246,255));
++#elif defined(WEEKEND_WORLD_GARDEN)
++    /* Five petal clusters stay readable from the horizon to the foreground. */
++    int cx=x+side*h/10, cy=y-h*2/3;
++    int radius=clamp(h/10,2,25);
++    const point_t stem[]={{x-h/35,y},{cx-1,cy},{cx+2,cy},{x+h/32,y}};
++    polygon(v,stem,4,RGB(46,115,76));
++    tri(v,x,y-h/4,x-side*h/4,y-h/2,x-side*h/7,y-h/4,RGB(96,159,69));
++    tri(v,x,y-h/3,x+side*h/4,y-h/2,x+side*h/9,y-h/3,RGB(124,174,66));
++    static const int petals[][2]={{0,-10},{9,-3},{6,8},{-6,8},{-9,-3}};
++    for (unsigned i=0;i<ARRAY_LEN(petals);i++) {
++        int px=cx+petals[i][0]*radius/8, py=cy+petals[i][1]*radius/8;
++        const point_t petal[]={{cx,cy},{px-radius,py},{px,py-radius},{px+radius,py},{px,py+radius}};
++        polygon(v,petal,5,i%2?RGB(231,113,154):RGB(251,160,175));
++    }
++    glint(v,cx,cy,radius,RGB(255,224,112));
++#else
+     int tip=x+side*h/10, crown=y-h*3/4;
+     const point_t trunk[]={{x-h/21,y},{tip-h/37,crown},{tip+h/35,crown-1},{x+h/19,y}};
+     polygon(v,trunk,4,RGB(109,82,78));
+@@ -505,6 +540,7 @@
+         polygon(v,leaf,4,i%2==0?RGB(43,103,90):RGB(60,133,101));
+         tri(v,tip,crown,bx,by,ex,ey,i%2==0?RGB(81,148,104):RGB(126,169,101));
+     }
++#endif
+ }
+ static void flag(canvas_t *v,int x,int y,int h,int side) {
+     int w=clamp(h/19,1,10);
+@@ -565,7 +601,7 @@
+             tri(v,x-w,y,x-w/2,y-h,x+w,y,RGB(242,200,134));
+             tri(v,x-w/2,y-h,x+w/3,y-h-1,x+w,y,RGB(130,161,101));
+             box(v,x-w/3,y+h+1,w/2,1+d/100,RGB(161,209,187));
+-            palm(v,x,y-1,d*9/10,(p->index&2)?1:-1);
++            roadside_landmark(v,x,y-1,d*9/10,(p->index&2)?1:-1);
+         }
+         if (p->kind==FLAG) flag(v,x,y,d*2/5,p->lane<0?-1:1);
+         if (p->kind==ARCH) draw_arch(v,x,y,d,p->index==GATE_COUNT-1);
+@@ -645,6 +681,9 @@
+             int size=2+drift/3;
+             box(v,x+side*(57+drift*2),y-9+drift,size,size,smoke);
+         }
++    }
++    if (s->shield) {
++        weekend_shield(v, x, y - 22, 84);
+     }
+     rally_sprite(v,x+s->steer_rate/25,y-bounce,156,122,false,s->steer_rate< -20);
+ }
+@@ -688,7 +727,7 @@
+ static void dashboard(canvas_t *v,const racer_state_t *s) {
+     keycap(v,&home,false,true); keycap(v,&retry,false,true); keycap(v,&pause,false,true);
+     p4_ui_round_rect(v,104,15,280,36,9,INK);
+-    words(v,115,23,"CITRINE COAST",16U,WHITE);
++    words(v,115,23,WEEKEND_LOCATION,16U,WHITE);
+     char place[]="P4/4";
+     place[1]=(char)('0'+race_position(s));
+     place[3]=(char)('0'+GRID_SIZE);
+@@ -743,7 +782,7 @@
+     unsigned size=34U;
+     while (size>13U && p4_ui_text_width(name,size,64U)>382) size--;
+     words(v,196,y+22,name,size,WHITE);
+-    const char *hint="Gold stars boost. Crates give you items.";
++    const char *hint=(WEEKEND_BOOST ? "Pick up a star for a longer turbo dash!" : "Your shield blocks a bump. Stars refill it.");
+     char result[]="Lap 00:00.0    Best 00:00.0";
+     if (s->phase==FINISHED) {
+         char clock[8]; race_time(clock,s->elapsed_ms);

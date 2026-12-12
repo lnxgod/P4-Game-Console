@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Codex Desktop
+Comment=Official desktop app, streamed from Docker
+Exec=/usr/local/bin/codex-desktop %U
+Icon=chatgpt
+Terminal=false
+Categories=Development;

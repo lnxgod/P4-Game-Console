@@ -1,0 +1,11 @@
+#!/usr/bin/python3
+import os, sys
+sys.path.insert(0, '/usr/local/lib/codex-tools')
+import app_login
+if len(sys.argv) == 2:
+    try:
+        app_login.capture(sys.argv[1])
+        app_login.open_browser(sys.argv[1])
+        raise SystemExit(0)
+    except ValueError: pass
+os.execv('/usr/bin/xdg-open.original', ['/usr/bin/xdg-open.original', *sys.argv[1:]])

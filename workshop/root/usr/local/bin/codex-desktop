@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+if [[ "${1:-}" == "--autostart" ]]; then
+  [[ "${CODEX_AUTOSTART:-true}" == "true" ]] || exit 0
+  shift
+fi
+# Make SDK commands and all target compilers available to Codex child processes.
+unset VIRTUAL_ENV
+export PATH="/usr/bin:$PATH"
+export IDF_PATH_FORCE=1
+source "${IDF_PATH:-/opt/esp/esp-idf}/export.sh" >/dev/null
+mkdir -p "$HOME/.local/state/codex-desktop"
+cd /workspace/P4-Game-Console 2>/dev/null || cd /workspace
+exec /usr/bin/chatgpt --no-sandbox --ozone-platform=x11 --force-renderer-accessibility --force-device-scale-factor="${CODEX_UI_SCALE:-1.5}" "$@" >> "$HOME/.local/state/codex-desktop/app.log" 2>&1

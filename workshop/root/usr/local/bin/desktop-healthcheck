@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+import os
+import ssl
+import urllib.request
+import base64
+from pathlib import Path
+if not Path('/config/.codex/ipc/sandbox-ready').is_file():
+    raise SystemExit('Codex command sandbox is not ready')
+credentials = (os.environ['CUSTOM_USER'] + ':' + os.environ['PASSWORD']).encode()
+request = urllib.request.Request('https://127.0.0.1:3001/')
+request.add_header('Authorization', 'Basic ' + base64.b64encode(credentials).decode())
+# The local desktop endpoint intentionally uses Webtop's self-signed certificate.
+with urllib.request.urlopen(request, context=ssl._create_unverified_context(), timeout=4) as response:
+    if response.status != 200:
+        raise SystemExit(1)

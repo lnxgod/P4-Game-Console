@@ -1,0 +1,5 @@
+#!/usr/bin/with-contenv bash
+if [[ "${CODEX_WORKSHOP_LAB:-false}" == "true" ]]; then
+  exec s6-setuidgid abc python3 -u /usr/local/lib/codex-tools/workshop_lab.py
+fi
+exec s6-setuidgid abc python3 -u /usr/local/lib/codex-tools/server.py

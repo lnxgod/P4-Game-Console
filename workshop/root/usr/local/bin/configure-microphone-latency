@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Install one guarded settings hook into the shipped Selkies transports."""
+import ast
+import json
+from pathlib import Path
+import re
+import shutil
+
+MARKER = 'from .workshop_audio import tune_microphone  # GameChangers microphone latency'
+
+
+def patched(source):
+    if MARKER in source:
+        if source.count(MARKER) != 1 or source.count('tune_microphone(ps)') != 1:
+            raise ValueError('Unexpected existing microphone hook')
+        return source
+    pattern = r'(?m)^( +)ps\.latency_ms = 40$'
+    if len(re.findall(pattern, source)) != 1:
+        raise ValueError('Selkies microphone setup changed; review before patching')
+    result = re.sub(pattern, lambda m: m[1] + MARKER + '\n' + m[1] + 'tune_microphone(ps)', source)
+    ast.parse(result)
+    return result
+
+
+def install():
+    candidates = list(Path('/lsiopy/lib').glob('python*/site-packages/selkies'))
+    if len(candidates) != 1:
+        raise ValueError('Expected exactly one Selkies installation')
+    package = candidates[0]
+    targets = [package / name for name in ('websockets_mode.py', 'webrtc_engine.py')]
+    updates = [(p, patched(p.read_text())) for p in targets]  # Validate both before writing.
+    helper = Path('/usr/local/lib/codex-tools/workshop_audio.py')
+    ast.parse(helper.read_text())
+    shutil.copyfile(helper, package / helper.name)
+    for path, content in updates:
+        if path.read_text() != content:
+            backup = path.with_suffix('.py.gamechangers-original')
+            if not backup.exists():
+                shutil.copyfile(path, backup)
+            path.write_text(content)
+    print(json.dumps({'microphonePlaybackMs': 20, 'microphoneMaxQueueMs': 120, 'transports': ['websockets', 'webrtc']}))
+
+
+if __name__ == '__main__':
+    install()

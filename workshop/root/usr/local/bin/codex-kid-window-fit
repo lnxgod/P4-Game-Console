@@ -1,0 +1,52 @@
+#!/usr/bin/python3
+"""Fit new work windows and recover clipped ones using X11 events, not polling."""
+import gi
+gi.require_version('Gtk','3.0')
+gi.require_version('Wnck','3.0')
+from gi.repository import Gdk, GLib, Gtk, Wnck
+Gtk.init([])
+Wnck.set_client_type(Wnck.ClientType.PAGER)
+screen=Wnck.Screen.get_default()
+pending={}
+attached=set()
+first_pending=set()
+def fit(window):
+    try:
+        if window.get_window_type()!=Wnck.WindowType.NORMAL or window.is_minimized() or window.is_fullscreen(): return False
+        x,y,w,h=window.get_geometry()
+        sw,sh=screen.get_width(),screen.get_height()
+        clipped=x<0 or y<0 or x+w>sw+2 or y+h>sh+2
+        xid=window.get_xid()
+        if window.is_maximized(): first_pending.discard(xid)
+        elif xid in first_pending or clipped: window.maximize()
+    except (RuntimeError,TypeError): pass  # A closing window can disappear.
+    return False
+def schedule(window,first=False):
+    xid=window.get_xid()
+    if first:first_pending.add(xid)
+    if xid in pending: GLib.source_remove(pending.pop(xid))
+    def apply():
+        pending.pop(xid,None)
+        return fit(window)
+    pending[xid]=GLib.timeout_add(120,apply)
+def opened(_screen,window):
+    xid=window.get_xid()
+    if xid in attached:return
+    attached.add(xid)
+    window.connect('geometry-changed',lambda w:schedule(w))
+    window.connect('type-changed',lambda w:schedule(w,True))
+    window.connect('actions-changed',lambda w,*_:schedule(w))
+    window.connect('state-changed',lambda w,*_:schedule(w))
+    schedule(window,True)
+def closed(_screen,window):
+    xid=window.get_xid();attached.discard(xid);first_pending.discard(xid)
+    if xid in pending:GLib.source_remove(pending.pop(xid))
+def resized(*_):
+    for window in screen.get_windows():schedule(window)
+screen.connect('window-opened',opened)
+screen.connect('window-closed',closed)
+screen.connect('window-manager-changed',resized)
+Gdk.Screen.get_default().connect('size-changed',resized)
+screen.force_update()
+for window in screen.get_windows():opened(screen,window)
+GLib.MainLoop().run()

@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+app=/usr/lib/chatgpt/resources/codex
+real=/usr/lib/chatgpt/resources/codex.real
+# Keep the real binary beside its bundled code-mode host and other helpers.
+test -x /usr/lib/chatgpt/resources/codex-code-mode-host
+if [ ! -f "$real" ]; then
+    dpkg-divert --local --rename --add --divert "$real" "$app"
+fi
+install -m 755 /usr/local/bin/codex-voice-app-server "$app"

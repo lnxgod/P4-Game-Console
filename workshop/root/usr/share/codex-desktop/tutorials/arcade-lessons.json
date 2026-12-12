@@ -1,0 +1,2008 @@
+{
+  "schemaVersion": 1,
+  "starters": {
+    "arcade-shooter": {
+      "title": "Star Patrol",
+      "aliases": [
+        "Star Patrol",
+        "arcade shooter",
+        "formation shooter",
+        "shooter",
+        "robot wave",
+        "space ship",
+        "spaceship"
+      ],
+      "stages": [
+        {
+          "id": 1,
+          "question": "Would you design a shield for a careful pilot or a faster blaster for a pilot who likes to aim?",
+          "help": "Six robots arrive in pairs. You start with three hearts. A gold scout can earn a medal. You get to invent the shield.",
+          "choices": [
+            {
+              "id": "shield",
+              "label": "Design a one-hit shield",
+              "aliases": [
+                "shield",
+                "star pickup",
+                "protect",
+                "heart"
+              ],
+              "reply": "A one-hit shield gives the pilot a choice about chasing a pickup. Where should the star fall?",
+              "prompt": "Plan a falling star that gives my ship a shield for one hit. Add a ring while it is ready. Clear the six-robot wave to win and let me retry."
+            },
+            {
+              "id": "blaster",
+              "label": "Design a faster blaster",
+              "aliases": [
+                "blaster",
+                "fast shots",
+                "fire faster",
+                "rapid"
+              ],
+              "reply": "Your ship can already fire while you hold the button. When would quicker shots help a pilot?",
+              "prompt": "Plan a short wave where I can slide and aim quicker shots between the robots. Show each robot I clear and let me try the wave again."
+            }
+          ],
+          "test": "Tell another pilot how to move, how to fire and what ends one wave.",
+          "answers": [
+            {
+              "keys": [
+                "what is a wave",
+                "how many robots",
+                "how do i win",
+                "how do you win",
+                "where is the end",
+                "who do i clear",
+                "what is a robot wave"
+              ],
+              "reply": "Clear six robots to finish a sector. Choose Fly on to explore the next one. Three sectors complete the patrol."
+            },
+            {
+              "keys": [
+                "already a shield",
+                "where is the shield",
+                "already a power",
+                "get a shield",
+                "find a shield",
+                "collect the shield",
+                "how do i shield",
+                "how does the shield work",
+                "where is my shield",
+                "can i have a shield"
+              ],
+              "reply": "The starter has three hearts. The falling star and one-hit shield are ideas you can ask the helper to add."
+            },
+            {
+              "keys": [
+                "what is a medal",
+                "how do i get a medal",
+                "how do i get the stars",
+                "where are the stars",
+                "gold scout",
+                "what is a scout",
+                "how do i get all six medals"
+              ],
+              "reply": "Watch the gold mark above a scout. Tag it while it dives to earn one medal. Each sector has two."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "What did you notice first when you played, a robot leaving the wave or your ship losing a heart?",
+          "help": "Move left or right. Hold Space or Z to fire on a laptop. Drag on the Tab5 playfield to aim and fire.",
+          "choices": [
+            {
+              "id": "blaster",
+              "label": "I cleared a robot",
+              "aliases": [
+                "cleared",
+                "robot",
+                "aim",
+                "blast",
+                "shot"
+              ],
+              "reply": "Aim at one robot again. Where was your ship when the shot connected?",
+              "prompt": "Help me test aiming. I will try one shot from the side and one lined up under a robot. Ask me which shot reached it."
+            },
+            {
+              "id": "shield",
+              "label": "I lost a heart",
+              "aliases": [
+                "heart",
+                "hit",
+                "lost",
+                "dodge"
+              ],
+              "reply": "Watch the hearts and the ship after another hit. What changed, and how long did you get to move away?",
+              "prompt": "Help me test a hit in the starter. I will check my hearts before and after a robot shot reaches my ship and then try to dodge the next one."
+            }
+          ],
+          "test": "Try the same shot or dodge after a retry. Save one observation for the next change.",
+          "answers": [
+            {
+              "keys": [
+                "how to shoot",
+                "how do i fire",
+                "what button",
+                "controls",
+                "how do i play",
+                "how do i move",
+                "how do i aim",
+                "how can i shoot",
+                "how do you shoot",
+                "fire on tab5"
+              ],
+              "reply": "Hold Space or Z as you move left or right on the laptop. On the Tab5, drag on the playfield to move and auto-fire."
+            },
+            {
+              "keys": [
+                "why blinking",
+                "flashing",
+                "two hits",
+                "why one heart",
+                "if i get hit",
+                "when i get hit",
+                "when i lose a heart",
+                "why does my ship blink",
+                "why is my ship flashing",
+                "does a shot take a heart",
+                "why do i blink"
+              ],
+              "reply": "After a hit, the ship blinks and gets a short recovery period. Watch the heart count to see when a shot takes a heart."
+            },
+            {
+              "keys": [
+                "how do i dodge",
+                "what is the dotted line",
+                "what is the orange line",
+                "what does the warning mean",
+                "why did the spark follow me",
+                "how do i avoid the sparks"
+              ],
+              "reply": "The dotted line marks where a robot is aiming. Once it appears, move out of that lane and watch the spark cross your old spot."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Would you make a robot's last hit sparkle or give a new shield a clear on-and-off signal?",
+          "help": "Choose an event that is in your current build. If it has no shield yet, you can design a signal for a heart loss instead.",
+          "choices": [
+            {
+              "id": "blaster",
+              "label": "Sparkle on a robot hit",
+              "aliases": [
+                "sparkle",
+                "robot",
+                "shot",
+                "blaster"
+              ],
+              "reply": "A short burst can mark where your shot landed. What shape should the burst make?",
+              "prompt": "When a shot clears a robot, add a short burst of little stars at that spot. End the burst quickly so I can see the next robot. Keep the wave and shot timing the same."
+            },
+            {
+              "id": "shield",
+              "label": "Show protection changing",
+              "aliases": [
+                "shield",
+                "ring",
+                "heart",
+                "protect"
+              ],
+              "reply": "How should protection look while it lasts? If your build has hearts only, choose a cue on the heart that was lost.",
+              "prompt": "If my build has a shield, make its ring ripple when it blocks a shot and disappear when spent. If it has hearts only, ask me to choose a short heart-loss cue instead."
+            }
+          ],
+          "test": "Trigger your chosen event, then try a shot that misses. Point to the moment the signal appears.",
+          "answers": [
+            {
+              "keys": [
+                "when should it flash",
+                "why short",
+                "blocks view"
+              ],
+              "reply": "A quick signal marks the hit and clears before the next shot arrives. Try it once while moving to see whether you can still spot the robots."
+            },
+            {
+              "keys": [
+                "no shield",
+                "can't find shield",
+                "where is my ring",
+                "my ship has no shield",
+                "why no shield",
+                "why is there no shield"
+              ],
+              "reply": "Check the game you are playing. In the original wave you can see hearts and a blinking ship. A ring belongs to the shield idea once you build it."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "question": "Would you change the wait between your shots or the wait between robot shots?",
+          "help": "A shorter wait means more shots in the same time. The speed of each moving shot is a different rule.",
+          "choices": [
+            {
+              "id": "blaster",
+              "label": "Change my shot rhythm",
+              "aliases": [
+                "my shots",
+                "blaster",
+                "fire rate",
+                "faster fire"
+              ],
+              "reply": "What do you predict will happen if your blaster fires more often while the button stays down?",
+              "prompt": "Shorten only the wait between my shots a little. Keep the robots and shot speed the same. I will hold fire for the same count and compare the gaps."
+            },
+            {
+              "id": "shield",
+              "label": "Change the dodge rhythm",
+              "aliases": [
+                "robot shots",
+                "enemy shots",
+                "dodge",
+                "more time"
+              ],
+              "reply": "Would a longer gap give a new pilot enough time to try a dodge? Tell me what you predict.",
+              "prompt": "Make the robots wait a little longer between shots. Keep their shot speed and my hearts the same. I will try the same dodge in both waves."
+            }
+          ],
+          "test": "Hold the same position or repeat the same dodge. Count shots for the same length of time.",
+          "answers": [
+            {
+              "keys": [
+                "speed or wait",
+                "interval",
+                "fire interval",
+                "difference",
+                "what is fire rate",
+                "what makes shots faster",
+                "what is the gap"
+              ],
+              "reply": "Shot speed changes how quickly a single shot travels. The wait between shots changes how closely shots follow one another."
+            },
+            {
+              "keys": [
+                "make it fair",
+                "too hard",
+                "too easy"
+              ],
+              "reply": "Try changing the wait a little. Let the same pilot try one dodge in both waves and tell you whether there was time to react."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "question": "What will you hand to your test pilot, an aiming challenge or a dodging challenge?",
+          "help": "Let the other pilot try one move before explaining the result. Compare what they saw with what you predicted.",
+          "choices": [
+            {
+              "id": "blaster",
+              "label": "Compare two shots",
+              "aliases": [
+                "aim",
+                "blaster",
+                "two shots",
+                "hit"
+              ],
+              "reply": "Show where you lined up. Could your partner see or hear when a robot was cleared?",
+              "prompt": "Help me tell a partner which shot to try twice. Ask for our observed difference and which part of the blaster or hit signal I designed."
+            },
+            {
+              "id": "shield",
+              "label": "Compare two dodges",
+              "aliases": [
+                "dodge",
+                "shield",
+                "heart",
+                "protect"
+              ],
+              "reply": "Ask your partner to watch the hearts or shield as they dodge. What happened when the shot reached them?",
+              "prompt": "Help me explain the dodge test. I will say what I expected, let my partner try, and report what happened to our hearts or shield."
+            }
+          ],
+          "test": "Say what your team chose, what the helper changed, and what you saw in the wave.",
+          "answers": [
+            {
+              "keys": [
+                "we lost",
+                "i lost",
+                "does losing count",
+                "missed"
+              ],
+              "reply": "A missed shot or lost heart gives you evidence too. Describe where you were and what the shot did, then try the move once more."
+            },
+            {
+              "keys": [
+                "how to retry",
+                "how to restart",
+                "play again",
+                "how do i restart",
+                "how do i play again",
+                "where is retry"
+              ],
+              "reply": "Press Space or tap Retry to try again. Tap Fly on for the next sector. After the final patrol, Retry starts a new flight."
+            },
+            {
+              "keys": [
+                "how do i go to the next sector",
+                "how do i fly on",
+                "what comes next",
+                "how many sectors",
+                "how many levels",
+                "i cleared the wave"
+              ],
+              "reply": "After clearing a sector, tap Fly on or press X on the laptop. The next formation has a different shape and quicker sparks."
+            }
+          ]
+        }
+      ]
+    },
+    "side-scroller": {
+      "title": "Hop Home",
+      "aliases": [
+        "Hop Home",
+        "side scroller",
+        "side-scroller",
+        "platformer",
+        "run and jump",
+        "jumping game"
+      ],
+      "stages": [
+        {
+          "id": 1,
+          "question": "Would you design a windy rooftop shortcut or a practice jump for a new courier?",
+          "help": "Carry a letter through four neighborhoods to the lighthouse. The street gets you there. Four marked rooftops give you a tailwind when you run right.",
+          "choices": [
+            {
+              "id": "shortcut",
+              "label": "Design a rooftop shortcut",
+              "aliases": [
+                "shortcut",
+                "high path",
+                "sky mail",
+                "windy roof"
+              ],
+              "reply": "Where should your new shortcut meet the street again?",
+              "prompt": "Give my courier one new windy rooftop shortcut in Lantern Lane. Mark the way up, keep the street open underneath, and rejoin it after the first barrier. I predict the roof will save time."
+            },
+            {
+              "id": "practice",
+              "label": "Design a practice jump",
+              "aliases": [
+                "practice",
+                "easy jump",
+                "gentle",
+                "first jump"
+              ],
+              "reply": "What could tell a new courier when to jump the first striped barrier?",
+              "prompt": "Give my courier a practice jump before the first striped barrier. Add a painted takeoff mark and a wide landing. Keep the rooftop route. I predict a new player will find the jump without my help."
+            }
+          ],
+          "test": "Trace your takeoff and landing with your finger. Say what you think a first-time player will do.",
+          "answers": [
+            {
+              "keys": [
+                "is it 45 seconds",
+                "how long",
+                "45 seconds",
+                "how long should my level"
+              ],
+              "reply": "A clean run takes about 45 seconds. Your route and retries change that. The delivery receipt shows your own time."
+            },
+            {
+              "keys": [
+                "what is a shortcut",
+                "lower route",
+                "which route",
+                "why two routes",
+                "what is the high route",
+                "why is it faster"
+              ],
+              "reply": "The street leads straight to the lighthouse. On four marked roofs, running right gives you a tailwind. See whether that saves you time after the climb."
+            },
+            {
+              "keys": [
+                "where is the flag",
+                "find the flag",
+                "how do i win",
+                "how do i finish",
+                "which way do i go",
+                "where is the lighthouse"
+              ],
+              "reply": "Head right until you deliver the letter to the lighthouse. Any stamp count earns a delivery receipt. All seven earn a Perfect Postmark."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "Which move will you test first, a stamp-powered air jump or a jump over the first barrier?",
+          "help": "Hold Right to run. Press Jump to take off. Collecting a stamp gives you one extra jump in the air. Release Jump and press it again to spend the charge.",
+          "choices": [
+            {
+              "id": "shortcut",
+              "label": "Try the stamp jump",
+              "aliases": [
+                "stamp",
+                "air jump",
+                "air mail",
+                "flutter",
+                "second jump"
+              ],
+              "reply": "When you try a second jump in midair, what happens to the Air Mail message?",
+              "prompt": "Help me compare two jumps. I will try a second press in midair once with Air Mail and once after I spend it. Ask me what happened each time."
+            },
+            {
+              "id": "practice",
+              "label": "Try the first barrier",
+              "aliases": [
+                "barrier",
+                "hazard",
+                "practice",
+                "jump over"
+              ],
+              "reply": "Pick a mark you can find again. What do you predict will happen if you jump a little earlier?",
+              "prompt": "Help me test the first striped barrier. I will jump from one mark and try again from a slightly earlier mark. Ask me which takeoff cleared it."
+            }
+          ],
+          "test": "Play the move before reporting it. Point out where you started, which button you pressed, and where you landed.",
+          "answers": [
+            {
+              "keys": [
+                "how do i jump",
+                "which key",
+                "controls",
+                "move and jump",
+                "how do i play",
+                "how do i run",
+                "how do i move",
+                "how to jump",
+                "which key jumps",
+                "jump on tab5"
+              ],
+              "reply": "Hold a direction and press Space, Z or Up on the laptop. On Tab5 hold Right with one finger and tap Jump with another. Release Jump before pressing it again."
+            },
+            {
+              "keys": [
+                "how do i restart",
+                "retry",
+                "fell",
+                "failed",
+                "how do i retry",
+                "how to restart",
+                "what if i fall",
+                "what does the blue post do",
+                "checkpoint"
+              ],
+              "reply": "Use Retry or press X on the laptop. Before the blue post you restart at Lantern Lane. After the post you return there with the stamps you had when you passed it."
+            },
+            {
+              "keys": [
+                "what does the stamp do",
+                "how many jumps",
+                "can i save two",
+                "what is air mail",
+                "how to double jump",
+                "what is a flutter",
+                "extra jump",
+                "double jump",
+                "midair jump",
+                "jump twice",
+                "jump in the air"
+              ],
+              "reply": "A stamp gives you one spare midair jump. Press Jump again while airborne to use it. You can hold one spare at a time."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Which clue would you improve, a windy rooftop marker or the first barrier’s takeoff mark?",
+          "help": "A clue works when another player spots it while moving. Pick a shape or motion your partner can see with the sound off.",
+          "choices": [
+            {
+              "id": "shortcut",
+              "label": "Show the tailwind",
+              "aliases": [
+                "tailwind",
+                "wind",
+                "roof",
+                "streamer",
+                "ribbon"
+              ],
+              "reply": "What shape could show the direction of the wind before your courier steps on that roof?",
+              "prompt": "Add a moving ribbon at the entrance to the first tailwind roof. Point it right. Keep the boost speed and route the same so I can test whether the clue helps."
+            },
+            {
+              "id": "practice",
+              "label": "Mark the takeoff",
+              "aliases": [
+                "takeoff",
+                "jump mark",
+                "arrow",
+                "sign"
+              ],
+              "reply": "What shape on the pavement would show the place to press Jump?",
+              "prompt": "Paint two bright footprints before the first striped barrier. Leave jump strength and the barrier in place. I predict a partner will jump when they reach the footprints."
+            }
+          ],
+          "test": "Let a partner approach with the sound off. Ask what they noticed before they jumped.",
+          "answers": [
+            {
+              "keys": [
+                "will a sign make me jump",
+                "does a sign change the jump",
+                "higher",
+                "does the ribbon make me faster"
+              ],
+              "reply": "The clue helps you choose when to act. Jump height and tailwind speed can stay the same while you test your art."
+            },
+            {
+              "keys": [
+                "what if sound is off",
+                "no sound",
+                "quiet",
+                "sound off",
+                "play without sound",
+                "need sound"
+              ],
+              "reply": "Use the outline of a footprint or a ribbon pointing right. Ask your partner to point to the clue before telling them what it means."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "question": "Which one rule will you remix, the length of a windy roof or the height of the Air Mail jump?",
+          "help": "Pick one change and make a prediction. You can time a run across one roof or compare two air jumps from the same spot.",
+          "choices": [
+            {
+              "id": "shortcut",
+              "label": "Lengthen one windy roof",
+              "aliases": [
+                "windy roof",
+                "longer roof",
+                "tailwind",
+                "shortcut"
+              ],
+              "reply": "Where will you start your timer so you can compare the two runs fairly?",
+              "prompt": "Make the first windy stretch a little longer while keeping the roof itself the same size. Keep the street and running speeds. I predict the rooftop run will take less time."
+            },
+            {
+              "id": "practice",
+              "label": "Change the Air Mail jump",
+              "aliases": [
+                "jump strength",
+                "jump higher",
+                "air mail",
+                "flutter",
+                "practice"
+              ],
+              "reply": "Which roof do you predict a stronger second jump might reach?",
+              "prompt": "Give only the stamp-powered midair jump a little extra height. Keep the first jump, platforms and one-charge limit. I will repeat the same takeoff and compare my landings."
+            }
+          ],
+          "test": "Try the original and the remix from the same mark. Say whether the result matched your prediction.",
+          "answers": [
+            {
+              "keys": [
+                "why same spot",
+                "fair test",
+                "how compare"
+              ],
+              "reply": "Your takeoff spot affects where you land. Start at the same mark and change one rule so you can tell what caused the difference."
+            },
+            {
+              "keys": [
+                "keep missing",
+                "too hard",
+                "impossible",
+                "too high",
+                "miss the jump",
+                "miss the platform",
+                "unreachable"
+              ],
+              "reply": "Deliver by street first. Then try one roof from a mark you can find again. Tell the helper exactly which landing you missed."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "question": "What will your partner compare, street and rooftop times or two stamp-powered jumps?",
+          "help": "Explain the controls, then give your partner the game. The lighthouse receipt shows their time and stamp count. They can also report one landing.",
+          "choices": [
+            {
+              "id": "shortcut",
+              "label": "Compare the routes",
+              "aliases": [
+                "routes",
+                "two paths",
+                "shortcut",
+                "time"
+              ],
+              "reply": "Did climbing for a tailwind save time on your partner’s run?",
+              "prompt": "Help me compare two delivery receipts. My partner will try the street and the marked roofs. Ask for the times and stamps we really got, then help me explain one difference."
+            },
+            {
+              "id": "practice",
+              "label": "Compare the jumps",
+              "aliases": [
+                "jumps",
+                "same mark",
+                "takeoff",
+                "practice"
+              ],
+              "reply": "Where did your partner land compared with your prediction?",
+              "prompt": "Help me present my jump experiment. Ask what I asked the AI to change, where we took off and where my partner actually landed."
+            }
+          ],
+          "test": "Share one choice you made, one way the AI changed the game, and one thing your partner actually saw.",
+          "answers": [
+            {
+              "keys": [
+                "took longer",
+                "too long",
+                "shorter than 45",
+                "longer than 45"
+              ],
+              "reply": "Write down the time on the receipt. Did collecting a stamp, climbing a roof or retrying change it? Compare clean runs from the start when you test speed."
+            },
+            {
+              "keys": [
+                "what is a perfect postmark",
+                "need every stamp",
+                "all seven",
+                "seven stamps"
+              ],
+              "reply": "Deliver with all seven stamps to earn the Perfect Postmark. Any stamp count can finish the delivery."
+            },
+            {
+              "keys": [
+                "they chose another route",
+                "they fell",
+                "missed the landing"
+              ],
+              "reply": "Ask what they noticed before they jumped. Use their answer to choose one clue or landing to change next time."
+            }
+          ]
+        }
+      ]
+    },
+    "track-racer": {
+      "title": "Pocket Rally",
+      "aliases": [
+        "Pocket Rally",
+        "track racer",
+        "racing",
+        "kart",
+        "race cars",
+        "Ember",
+        "Citrine Coast"
+      ],
+      "stages": [
+        {
+          "id": 1,
+          "question": "Would you rather chase a boost star around the bend or use an item to tag another kart?",
+          "help": "Ember races three other karts. A gold star gives speed. A crate carries one item you can use.",
+          "choices": [
+            {
+              "id": "boost",
+              "label": "Chase a boost star",
+              "aliases": [
+                "boost",
+                "star",
+                "go faster",
+                "speed"
+              ],
+              "reply": "A boost can change the line you take. Where on the bend would you like the gold star?",
+              "prompt": "Plan a short race where Ember steers through a gold star for speed. Put it near a bend I choose. Show the finish place and let me retry the lap."
+            },
+            {
+              "id": "item",
+              "label": "Tag a rival",
+              "aliases": [
+                "item",
+                "crate",
+                "bubble",
+                "jelly",
+                "tag",
+                "weapon"
+              ],
+              "reply": "A bubble flies ahead and jelly drops behind. Which rival would you want to reach first?",
+              "prompt": "Plan a four-kart race where Ember can steer through a crate and choose when to use the item. Show what the kart is carrying, where the item goes and how a tagged rival recovers."
+            }
+          ],
+          "test": "Point to the kart, the pickup and the finish. Tell a partner how to move and what you want to happen.",
+          "answers": [
+            {
+              "keys": [
+                "how many cars",
+                "who is Ember",
+                "which car"
+              ],
+              "reply": "Ember is the fox in the kart closest to you. The frog, hare and raccoon are the other three racers."
+            },
+            {
+              "keys": [
+                "difference",
+                "star or crate",
+                "what is a crate",
+                "what does a star do",
+                "boost star",
+                "do i boost",
+                "do i get a boost",
+                "get faster",
+                "what does the star",
+                "what do stars",
+                "what are item boxes",
+                "what do the crates"
+              ],
+              "reply": "A star gives you a boost as you drive through it. A crate holds an item for you to use later."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "Which did you try on your first lap, driving through a star or using a crate item?",
+          "help": "On a laptop use Left and Right to steer and Space or Z for gas. On Tab5 hold Gas and tap the steering arrows.",
+          "choices": [
+            {
+              "id": "boost",
+              "label": "I drove through a star",
+              "aliases": [
+                "star",
+                "boost",
+                "drove through",
+                "speed"
+              ],
+              "reply": "Watch the speed before and after your next star. What did you see?",
+              "prompt": "Help me test Ember's boost. I will drive the same bend twice, once through the gold star and once beside it, and compare the speed."
+            },
+            {
+              "id": "item",
+              "label": "I tried the crate",
+              "aliases": [
+                "crate",
+                "item",
+                "bubble",
+                "jelly",
+                "tag"
+              ],
+              "reply": "The item button shows what you collected. What happened when you used it near a rival?",
+              "prompt": "Help me try a crate. I will collect it, check the item button, use it near a rival and look for a tag or a miss."
+            }
+          ],
+          "test": "Use Retry to try the same stretch a second time. Record one thing you saw or heard.",
+          "answers": [
+            {
+              "keys": [
+                "how do i fire",
+                "what button",
+                "use an item",
+                "shoot",
+                "drop jelly",
+                "controls",
+                "how do i use",
+                "how can i use",
+                "use a bubble",
+                "launch a bubble",
+                "use my item",
+                "use my bubble",
+                "use a weapon",
+                "use my weapon",
+                "do i drop",
+                "which key",
+                "what key fires",
+                "fire a bubble",
+                "fire my bubble",
+                "fire the bubble",
+                "press up to use",
+                "tap up to use",
+                "press w to use",
+                "how to fire",
+                "how to use my item"
+              ],
+              "reply": "Drive through a crate first. Tap Fire for a bubble or Drop for jelly. On a laptop press Up or W. On a controller press D-pad Up."
+            },
+            {
+              "keys": [
+                "missed",
+                "did not hit",
+                "why did it miss",
+                "empty",
+                "no weapon",
+                "what does jelly",
+                "what do bubbles do",
+                "how does jelly",
+                "what is jelly for",
+                "what does a bubble do",
+                "where does jelly go",
+                "miss a rival"
+              ],
+              "reply": "An empty item button means you need a crate. Send a bubble toward a nearby kart ahead, or drop jelly into the path of a kart behind you."
+            },
+            {
+              "keys": [
+                "how do i steer",
+                "how do you steer",
+                "how to steer",
+                "go left",
+                "go right",
+                "how do i drive",
+                "how do i play"
+              ],
+              "reply": "Steer with Left and Right and hold Space or Z for gas on a laptop. On Tab5 hold Gas and tap a steering arrow."
+            },
+            {
+              "keys": [
+                "how do i brake",
+                "slow down",
+                "how to brake",
+                "which is the brake"
+              ],
+              "reply": "Press X on a laptop or hold Brake on Tab5. Use Left and Right to keep steering through the bend."
+            },
+            {
+              "keys": [
+                "how do i restart",
+                "how do i retry",
+                "where is retry",
+                "restart the race",
+                "how to restart",
+                "how to retry",
+                "how can i restart"
+              ],
+              "reply": "Tap Retry to start the lap again on Tab5. At the finish, tap or press A on a controller or Space on a laptop to race again."
+            },
+            {
+              "keys": [
+                "get the bubble",
+                "get a bubble",
+                "find a bubble",
+                "pick up a bubble",
+                "get jelly",
+                "get the jelly",
+                "get a weapon",
+                "pick up a weapon",
+                "which crate gives",
+                "how do i get an item"
+              ],
+              "reply": "Drive through a crate with a bubble on its badge to collect a bubble. A jelly badge gives you a puddle instead."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Would you make a boost easier to spot or show which rival got tagged?",
+          "help": "Pocket Rally already has a boost cue and a tag sound. Design a visible signal a friend could spot with the sound off.",
+          "choices": [
+            {
+              "id": "boost",
+              "label": "Show the boost",
+              "aliases": [
+                "boost",
+                "stars",
+                "speed trails",
+                "trails"
+              ],
+              "reply": "A trail can show exactly when the boost begins. What shape would you see behind Ember?",
+              "prompt": "When Ember takes a boost star, add a short trail shaped like little comets behind the wheels. Let it fade as the boost ends. Keep the boost speed the same."
+            },
+            {
+              "id": "item",
+              "label": "Show the tag",
+              "aliases": [
+                "tag",
+                "hit",
+                "item",
+                "bubble",
+                "jelly"
+              ],
+              "reply": "A cue on the tagged kart shows who slowed down. What should appear above that kart?",
+              "prompt": "When a bubble or jelly tags a rival, show a little spinning halo above that kart until it recovers. Keep the slowdown the same."
+            }
+          ],
+          "test": "Trigger the chosen event once. Ask a partner to point to the kart that changed.",
+          "answers": [
+            {
+              "keys": [
+                "already has sound",
+                "what sound",
+                "mute",
+                "sound off"
+              ],
+              "reply": "The motor changes pitch with speed, and pickups and tags have different sounds. A visible trail or halo can tell the same story with the sound off."
+            },
+            {
+              "keys": [
+                "which kart slowed",
+                "what does tag mean",
+                "does the kart disappear",
+                "what happens if i tag",
+                "what happens when i hit",
+                "does a rival recover",
+                "how long is a tag"
+              ],
+              "reply": "A bubble slows a rival for one second. Jelly slows it for about one and a third seconds. The rival stays in the race and then regains its pace."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "question": "Would you change the boost star's lane or the spot where a crate appears?",
+          "help": "Pick one spot on the track. Make a prediction before you ask the helper to move anything.",
+          "choices": [
+            {
+              "id": "boost",
+              "label": "Move a boost star",
+              "aliases": [
+                "move star",
+                "boost",
+                "star lane",
+                "star"
+              ],
+              "reply": "Think about the steering you would need. Would moving the star left help your usual line or pull you wide?",
+              "prompt": "Move just the first boost star one lane left. Keep its speed bonus and the other pickups as they are. I will repeat the same steering and compare stars collected and lap times."
+            },
+            {
+              "id": "item",
+              "label": "Move an item crate",
+              "aliases": [
+                "move crate",
+                "crate",
+                "item box",
+                "item spot"
+              ],
+              "reply": "An early crate gives you time to aim. Where would it help you choose between using an item now and saving it?",
+              "prompt": "Move one bubble crate from the straight to the entrance of a bend. Keep the same bubble and rival speeds. I will try firing at the same rival from both positions."
+            }
+          ],
+          "test": "Keep the driver and gas input the same. Predict the result before replaying the bend.",
+          "answers": [
+            {
+              "keys": [
+                "why one",
+                "change two",
+                "change everything",
+                "why change one",
+                "why only one",
+                "two rules",
+                "change everything together"
+              ],
+              "reply": "Moving just one pickup lets you connect the result to that spot. You can try a different change in the following race."
+            },
+            {
+              "keys": [
+                "before or after",
+                "which lane",
+                "where should"
+              ],
+              "reply": "A pickup on your usual line is easier to reach. An outside pickup asks you to steer away from the shortest path. You get to choose which race to make."
+            },
+            {
+              "keys": [
+                "how long does a boost last",
+                "how long is a boost",
+                "how long does the star last"
+              ],
+              "reply": "In Pocket Rally a gold star gives Ember a boost for 1.6 seconds. Time the effect in your version if you change that rule."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "question": "Would you show your partner the bend you drove or the item you used?",
+          "help": "Use something you actually saw, such as the lap timer, the item button changing, or a rival slowing and recovering.",
+          "choices": [
+            {
+              "id": "boost",
+              "label": "Show my bend",
+              "aliases": [
+                "bend",
+                "lap",
+                "timer",
+                "star",
+                "boost"
+              ],
+              "reply": "Show the same bend twice. What happened to your line or lap time compared with your guess?",
+              "prompt": "Help me explain my two runs. Ask me where I steered, what the timer showed, and which part of the change I asked the helper to make."
+            },
+            {
+              "id": "item",
+              "label": "Show my tag",
+              "aliases": [
+                "tag",
+                "item",
+                "crate",
+                "bubble",
+                "jelly"
+              ],
+              "reply": "Give your partner one control tip. Could they tell which kart got tagged and when it recovered?",
+              "prompt": "Help me introduce my race to a partner. Let them collect and use the item, then ask what they saw the rival do. I will say what I chose and what the helper built."
+            }
+          ],
+          "test": "Say what you expected, what happened, and one thing you would try in the next lap.",
+          "answers": [
+            {
+              "keys": [
+                "was my guess wrong",
+                "different",
+                "slower"
+              ],
+              "reply": "A surprising lap still tells you something. Describe the line you actually drove, then try it once more before deciding what to change."
+            },
+            {
+              "keys": [
+                "what should i say",
+                "how do i show",
+                "who made",
+                "how do i show someone",
+                "what do i tell my partner"
+              ],
+              "reply": "Tell them where you put the pickup and what the helper changed. Finish the story in your own words. What did you see when you drove that bend?"
+            }
+          ]
+        }
+      ]
+    },
+    "falling-blocks": {
+      "title": "Block Stack",
+      "aliases": [
+        "Block Stack",
+        "falling blocks",
+        "falling pairs",
+        "block puzzle",
+        "stacking game"
+      ],
+      "stages": [
+        {
+          "id": 1,
+          "question": "Would you design a puzzle about fitting a pair into a gap or racing to clear whole rows?",
+          "help": "Pairs fall together. Move and turn them to fill a row from side to side. The starter goal is four cleared rows.",
+          "choices": [
+            {
+              "id": "fit",
+              "label": "Fit the pair",
+              "aliases": [
+                "fit",
+                "gap",
+                "turn",
+                "rotate"
+              ],
+              "reply": "Picture a gap one block wide. Which way would you turn a pair to fill it?",
+              "prompt": "Plan a falling-pair puzzle where I turn blocks to fit gaps. Make the board edges and landing spots clear. Show my cleared rows and let me retry."
+            },
+            {
+              "id": "rows",
+              "label": "Chase a row goal",
+              "aliases": [
+                "rows",
+                "clear",
+                "goal",
+                "race"
+              ],
+              "reply": "A row counter can show how close a player is to finishing. How many rows should your first round ask for?",
+              "prompt": "Plan a short falling-pair game with a row goal I choose. Each filled row clears and counts once. Show a win at the goal and offer another round."
+            }
+          ],
+          "test": "Draw a row with one gap and show a partner which way the pair should turn.",
+          "answers": [
+            {
+              "keys": [
+                "do colors match",
+                "matching colors",
+                "same color",
+                "do colors have to match",
+                "do colours have to match",
+                "same colour",
+                "matching colours",
+                "how do i clear a row",
+                "what clears a row",
+                "how do i fill a row",
+                "how do rows clear",
+                "why did my row stay"
+              ],
+              "reply": "A row clears when every space across is filled. The blocks can be different colors."
+            },
+            {
+              "keys": [
+                "how do i win",
+                "how many rows",
+                "lose",
+                "when do i win",
+                "how do you win",
+                "how do i lose",
+                "what happens at the top"
+              ],
+              "reply": "Clear four rows to win the starter. If the stack blocks the next pair at the top, the round ends and you can retry."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "Which did you try, turning a pair to fit or dropping a pair to finish a row?",
+          "help": "Use Left and Right to move, Space or Up to turn and Down to drop faster. On Tab5 use the move, Turn and Drop buttons.",
+          "choices": [
+            {
+              "id": "fit",
+              "label": "I turned a pair",
+              "aliases": [
+                "turned",
+                "rotate",
+                "fit",
+                "gap"
+              ],
+              "reply": "Turn one pair in open space. What happens to the second block when you turn it again?",
+              "prompt": "Help me test turning. I will turn a pair in open space, then try the same turn beside the right wall and describe where it fits."
+            },
+            {
+              "id": "rows",
+              "label": "I dropped a pair",
+              "aliases": [
+                "drop",
+                "row",
+                "clear",
+                "down"
+              ],
+              "reply": "Watch the row counter as the pair settles. Did you leave a gap or finish the row?",
+              "prompt": "Help me test a row clear. I will fill a row with one space left, place a block in that space and watch the row counter."
+            }
+          ],
+          "test": "Try a turn or a drop twice. Point to one placement you would make differently.",
+          "answers": [
+            {
+              "keys": [
+                "how to turn",
+                "how do i rotate",
+                "which button",
+                "controls",
+                "how do i turn",
+                "how do you turn",
+                "how do i play",
+                "which key turns",
+                "rotate a block"
+              ],
+              "reply": "Press Up, Space or Z to turn on a laptop. Tap Turn on Tab5. Turn early while the pair still has room."
+            },
+            {
+              "keys": [
+                "why didn't it clear",
+                "row stayed",
+                "what counts",
+                "color",
+                "no clear",
+                "why did the row stay",
+                "why wont it clear"
+              ],
+              "reply": "Look for an empty square all the way across the row. A full row clears even when its colors differ."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Would you like a pair to show when it settles or a full row to celebrate when it clears?",
+          "help": "Settling fixes a pair in place. Clearing removes a full row. Give just one moment a visible sign.",
+          "choices": [
+            {
+              "id": "fit",
+              "label": "Mark the landing",
+              "aliases": [
+                "landing",
+                "settle",
+                "pair",
+                "lock"
+              ],
+              "reply": "What little mark could show that the pair has stopped moving?",
+              "prompt": "When my pair settles, draw a short outline around those two blocks. Remove it before the next placement. Keep the drop and turn rules."
+            },
+            {
+              "id": "rows",
+              "label": "Celebrate a clear",
+              "aliases": [
+                "clear",
+                "row",
+                "sparkle",
+                "celebrate"
+              ],
+              "reply": "A stripe across the filled row could show which row counted. What should your signal look like?",
+              "prompt": "When I fill a row, show a quick sweep across it as it clears. Increase the row counter once. Keep the falling speed the same."
+            }
+          ],
+          "test": "Leave a gap on purpose, then fill a whole row. Check which event gets your signal.",
+          "answers": [
+            {
+              "keys": [
+                "what does lock mean",
+                "what is settling",
+                "can i still move it",
+                "can i move a block",
+                "what does locked mean",
+                "why cant i move",
+                "stuck to"
+              ],
+              "reply": "Once the pair rests on the stack or floor and locks, it becomes part of the board. The next pair is the one you control."
+            },
+            {
+              "keys": [
+                "will flashing pause",
+                "too bright",
+                "quiet"
+              ],
+              "reply": "Try a short outline or a moving stripe. Your partner can look for that shape while the next pair keeps falling."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "question": "Would you give players more thinking time or change how many rows finish the round?",
+          "help": "Fall timing changes the pace of each pair. The row goal changes how many clears you need to win.",
+          "choices": [
+            {
+              "id": "fit",
+              "label": "Slow the fall",
+              "aliases": [
+                "slow",
+                "fall speed",
+                "more time",
+                "fit"
+              ],
+              "reply": "How might one extra moment to turn change where your pair lands?",
+              "prompt": "Make pairs fall one square a little less often. Keep the faster drop button and the row goal. I will try the same wall turn in both versions."
+            },
+            {
+              "id": "rows",
+              "label": "Change the row goal",
+              "aliases": [
+                "row goal",
+                "fewer rows",
+                "more rows",
+                "goal"
+              ],
+              "reply": "Pick a number your partner could reach in a short game. What result do you expect on that last clear?",
+              "prompt": "Change the goal from four rows to three. Leave fall speed and scoring alone. Show the new goal and finish the round on the third clear."
+            }
+          ],
+          "test": "Compare the same turn or the clear that reaches the goal, then retry and check the counter.",
+          "answers": [
+            {
+              "keys": [
+                "fall or drop",
+                "what is soft drop",
+                "why down",
+                "what does drop do",
+                "how do i drop",
+                "how do i drop faster",
+                "falling faster"
+              ],
+              "reply": "Pairs fall on their own. Holding Down or the Drop button makes the current pair fall faster while you hold it."
+            },
+            {
+              "keys": [
+                "change color too",
+                "why one rule",
+                "how measure"
+              ],
+              "reply": "Pick one rule for this try. Count how many turns you can make before landing, or count the rows you need for a win."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "question": "Would you show your partner a tight fit or the clear that finishes your game?",
+          "help": "Give them the controls. Watch what happens on their turn so you can describe a real result.",
+          "choices": [
+            {
+              "id": "fit",
+              "label": "Show the tight fit",
+              "aliases": [
+                "fit",
+                "gap",
+                "turn",
+                "wall"
+              ],
+              "reply": "Which turn did your partner try at the wall? Did your change give them enough room or time?",
+              "prompt": "Help me explain my test at the wall. Ask what turn we tried, where the pair settled, and whether my prediction matched."
+            },
+            {
+              "id": "rows",
+              "label": "Show the final clear",
+              "aliases": [
+                "win",
+                "row",
+                "clear",
+                "goal"
+              ],
+              "reply": "Ask your partner to read the counter before and after the last clear. What happened on retry?",
+              "prompt": "Help me show the row goal. My partner will clear the last row and retry. Ask what the counter showed and how we knew the round ended."
+            }
+          ],
+          "test": "Name your rule, the helper's edit and one placement or clear you actually saw.",
+          "answers": [
+            {
+              "keys": [
+                "didn't win",
+                "stack overflow",
+                "lost"
+              ],
+              "reply": "Show one earlier pair instead. What gap did its position leave? A lost round can still show how a rule feels."
+            },
+            {
+              "keys": [
+                "what to share",
+                "what do i tell",
+                "who chose"
+              ],
+              "reply": "Give your partner one control tip, then explain the rule you chose and one thing they can watch on the board."
+            },
+            {
+              "keys": [
+                "how do i retry",
+                "how do i restart",
+                "how to restart",
+                "try again"
+              ],
+              "reply": "After the win or loss screen tap the panel on Tab5 or press Space on a laptop. Watch the row counter in the new round."
+            }
+          ]
+        }
+      ]
+    },
+    "paddle-ball": {
+      "title": "Bounce Break",
+      "aliases": [
+        "Bounce Break",
+        "paddle ball",
+        "paddle and ball",
+        "brick breaker",
+        "paddle",
+        "brick game"
+      ],
+      "stages": [
+        {
+          "id": 1,
+          "question": "Would you design a game about aiming a clever bounce or keeping a tricky rally going?",
+          "help": "Bounce Break has one paddle, eight bricks and three balls. Clearing all the bricks wins the round.",
+          "choices": [
+            {
+              "id": "aim",
+              "label": "Aim at a brick",
+              "aliases": [
+                "aim",
+                "brick",
+                "angle",
+                "target"
+              ],
+              "reply": "Your paddle can send the ball in different directions. Which brick would you challenge a friend to aim for?",
+              "prompt": "Plan a brick game where I use the left, middle or right of my paddle to aim. Show when a brick breaks. Clearing the wall wins, and I can serve again after a miss."
+            },
+            {
+              "id": "rally",
+              "label": "Keep a rally going",
+              "aliases": [
+                "rally",
+                "save",
+                "catch",
+                "paddle width"
+              ],
+              "reply": "What should a new player get a chance to practice before a ball is lost?",
+              "prompt": "Plan a short brick game with room to practice returning a ball. Show the remaining balls, let me aim before the next serve, and offer a retry at the end."
+            }
+          ],
+          "test": "Point to the paddle, the ball and the bricks. Tell a partner what one paddle move should achieve.",
+          "answers": [
+            {
+              "keys": [
+                "how many balls",
+                "how many bricks",
+                "how do i win",
+                "how do you win",
+                "what is the goal",
+                "how many lives",
+                "how many blocks"
+              ],
+              "reply": "You start with three balls. Use the paddle to bounce one ball at a time into the eight bricks until the wall is clear."
+            },
+            {
+              "keys": [
+                "can i aim",
+                "how to aim",
+                "what changes direction",
+                "how do i aim",
+                "how can i aim",
+                "bounce to the side",
+                "change where the ball goes",
+                "what changes the angle"
+              ],
+              "reply": "Where the ball touches the top of the paddle affects its direction. Compare a return near the middle with one near an edge."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "What did you try first, an edge bounce or a save near the middle of the paddle?",
+          "help": "Move with Left and Right or drag on the screen. Press Space or Z, or tap, to serve.",
+          "choices": [
+            {
+              "id": "aim",
+              "label": "I tried an edge bounce",
+              "aliases": [
+                "edge",
+                "aim",
+                "side",
+                "angle"
+              ],
+              "reply": "Follow the ball from the edge to its next wall or brick. Which way did it go?",
+              "prompt": "Help me test aiming. I will return a ball near the left edge and near the middle of my paddle and watch its next direction."
+            },
+            {
+              "id": "rally",
+              "label": "I tried a middle save",
+              "aliases": [
+                "middle",
+                "center",
+                "save",
+                "rally"
+              ],
+              "reply": "Try to get under the ball again. Where was the paddle when the ball came down?",
+              "prompt": "Help me test returning a ball. I will move under it before it reaches the paddle and try to make two returns in a row."
+            }
+          ],
+          "test": "Try the same kind of return again. On a miss, aim your paddle before serving the next ball.",
+          "answers": [
+            {
+              "keys": [
+                "how do i serve",
+                "won't launch",
+                "controls",
+                "ball stuck",
+                "how do i play",
+                "how do i move",
+                "which button serves",
+                "how do i start",
+                "what happens if i miss",
+                "what do i do after a miss",
+                "what if i miss"
+              ],
+              "reply": "Press Space or Z, or tap to serve. A miss costs one ball. If you have one left, move to your starting spot and serve again."
+            },
+            {
+              "keys": [
+                "why did i miss",
+                "too late",
+                "went through",
+                "underneath",
+                "why did it go through",
+                "why did i lose the ball",
+                "paddle was there"
+              ],
+              "reply": "The ball must cross the top of the paddle while you are under it. Moving underneath after the ball has passed is too late for that return."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Which deserves a new signal, the point where the ball bounces or the last brick breaking?",
+          "help": "Choose a signal short enough to see the ball's next move. You can add a sound as long as the moment is clear without it.",
+          "choices": [
+            {
+              "id": "aim",
+              "label": "Show the bounce point",
+              "aliases": [
+                "bounce point",
+                "edge",
+                "paddle spark",
+                "aim"
+              ],
+              "reply": "Should the mark appear at the left, middle or right of the paddle? Let the hit decide.",
+              "prompt": "Add a small sparkle exactly where the ball touches the paddle. Let it fade right away. Keep the bounce angle and ball speed."
+            },
+            {
+              "id": "rally",
+              "label": "Celebrate the last brick",
+              "aliases": [
+                "last brick",
+                "celebrate",
+                "win",
+                "wall"
+              ],
+              "reply": "Choose a final-brick signal your partner can tell apart from an ordinary brick breaking.",
+              "prompt": "Give the final brick a short burst and show the win screen. Keep ordinary hits and the three-ball limit the same."
+            }
+          ],
+          "test": "Trigger an ordinary bounce or brick hit first. Look for the difference when your chosen event happens.",
+          "answers": [
+            {
+              "keys": [
+                "why at the hit",
+                "where did it bounce",
+                "what does a sparkle show"
+              ],
+              "reply": "The place where the sparkle appears tells a player which part of the paddle sent the ball away. They can try that spot again."
+            },
+            {
+              "keys": [
+                "what if i miss",
+                "no last brick",
+                "can't finish"
+              ],
+              "reply": "You can test a bounce cue on the next serve. A final-brick cue needs a round where the last brick actually breaks. Record it as still to try if you run out of time."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "question": "Would you widen the paddle or slow the ball a little?",
+          "help": "A wider paddle covers more space. A slower ball gives you longer to get there. Pick one for the next version.",
+          "choices": [
+            {
+              "id": "aim",
+              "label": "Widen the paddle",
+              "aliases": [
+                "wider",
+                "width",
+                "bigger paddle",
+                "wide"
+              ],
+              "reply": "Where do you think your paddle edge will reach after the change?",
+              "prompt": "Widen the paddle a little. Keep the ball speed. I will try to return three balls near the edge and compare how many stay in play."
+            },
+            {
+              "id": "rally",
+              "label": "Slow the ball",
+              "aliases": [
+                "slower",
+                "speed",
+                "slow ball",
+                "time"
+              ],
+              "reply": "What do you expect the extra travel time to let you do?",
+              "prompt": "Slow the ball a little. Keep the paddle width. I will serve from the same spot and compare how many returns I can make."
+            }
+          ],
+          "test": "Repeat three serves from the same spot. Count returns or edge saves in each version.",
+          "answers": [
+            {
+              "keys": [
+                "both easier",
+                "which is better",
+                "too quick",
+                "how can i make it easier",
+                "catch the ball",
+                "what does wider mean"
+              ],
+              "reply": "If you can reach the right place but just miss the edge, try a wider paddle. If the ball arrives before you can move, try a slower ball."
+            },
+            {
+              "keys": [
+                "why three",
+                "what count",
+                "fair comparison"
+              ],
+              "reply": "One lucky bounce can end a round. Trying the same serve three times gives you more than one result to compare."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "question": "What will you teach a partner, how to aim at one brick or how to keep the ball in play?",
+          "help": "Ask them to try your tip. Their next bounce gives you something real to talk about.",
+          "choices": [
+            {
+              "id": "aim",
+              "label": "Teach an aiming tip",
+              "aliases": [
+                "aim",
+                "brick",
+                "edge",
+                "angle"
+              ],
+              "reply": "Point to a brick, then have your partner choose a spot on the paddle. Where did their next bounce go?",
+              "prompt": "Help me explain my aiming experiment. I will name the rule or cue I chose, let a partner try it and describe the ball's actual path."
+            },
+            {
+              "id": "rally",
+              "label": "Compare rally lengths",
+              "aliases": [
+                "rally",
+                "save",
+                "returns",
+                "count"
+              ],
+              "reply": "Ask your partner to count their returns. Did that fit your guess about the new rule?",
+              "prompt": "Help me present our rally test. We will say our counts from the same starting spot, what the helper changed and one thing to adjust next."
+            }
+          ],
+          "test": "Give one control tip, one result from play and one idea you would like to test next.",
+          "answers": [
+            {
+              "keys": [
+                "partner did worse",
+                "fewer returns",
+                "we missed"
+              ],
+              "reply": "Compare where the first miss happened. Tell the helper what you saw before asking it for your next change."
+            },
+            {
+              "keys": [
+                "how to restart",
+                "retry",
+                "play again",
+                "how do i retry",
+                "how do i restart",
+                "how to start over"
+              ],
+              "reply": "From the result screen, press Space or tap to restart. Move the paddle to the same starting spot for your next comparison."
+            }
+          ]
+        }
+      ]
+    },
+    "custom": {
+      "title": "My own game",
+      "aliases": [
+        "my own game",
+        "my own idea",
+        "custom game",
+        "original game",
+        "make my own"
+      ],
+      "stages": [
+        {
+          "id": 1,
+          "question": "What will your player try to do first? You could collect something, reach a place, or invent your own move.",
+          "help": "Choose a character, one action you control and one way a short round can end. You can point, sketch or describe it.",
+          "choices": [
+            {
+              "id": "collect",
+              "label": "Collect something",
+              "aliases": [
+                "collect",
+                "catch",
+                "gather",
+                "pick up"
+              ],
+              "reply": "What would you like to collect, and what should happen when you have enough?",
+              "prompt": "Help me plan a one-round collecting game in my world. Ask what I collect and how I move. Show how many I have, how the round ends and how I try again."
+            },
+            {
+              "id": "reach",
+              "label": "Reach a place",
+              "aliases": [
+                "reach",
+                "explore",
+                "finish line",
+                "travel"
+              ],
+              "reply": "Where is your player going, and what move helps them get there?",
+              "prompt": "Help me plan a short journey. Ask where I want to go and the one move I use. Give me a recognizable finish and a way to retry."
+            }
+          ],
+          "test": "Act out the move and tell a partner how they would know the round ended.",
+          "answers": [
+            {
+              "keys": [
+                "what is ai",
+                "what does ai do",
+                "what does the helper do",
+                "how does ai help",
+                "what can a helper do",
+                "what is an ai"
+              ],
+              "reply": "The helper uses patterns it learned from examples to suggest text and write game code. You choose the rules and play to see what that code actually does."
+            },
+            {
+              "keys": [
+                "different idea",
+                "neither",
+                "something else",
+                "do i have to",
+                "make my own idea",
+                "can i choose another",
+                "none of these",
+                "something i made up"
+              ],
+              "reply": "Your idea belongs here too. Tell me one move a player can make in your world, and we can start with that."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "What would you like to check first in your own game, the main move or what happens at the end?",
+          "help": "Play your checked version first. Use the controls shown in your game. Tell the helper what you actually saw.",
+          "choices": [
+            {
+              "id": "move",
+              "label": "Try my main move",
+              "aliases": [
+                "move",
+                "action",
+                "button",
+                "controls"
+              ],
+              "reply": "Which input did you try, and what moved or changed on the screen?",
+              "prompt": "Help me test the main move in my game. Ask which input I tried and what I saw, then help me pick a move I can repeat."
+            },
+            {
+              "id": "finish",
+              "label": "Try finishing and retrying",
+              "aliases": [
+                "finish",
+                "retry",
+                "restart",
+                "end"
+              ],
+              "reply": "Try the ending once and choose retry. What was new again at the start of the next round?",
+              "prompt": "Help me test my ending. I will try to reach my goal, look for an end signal, retry and tell you which parts reset."
+            }
+          ],
+          "test": "Repeat one action. If your game is still building, rehearse the move on paper and save the screen test for later.",
+          "answers": [
+            {
+              "keys": [
+                "still building",
+                "no game yet",
+                "can't play yet",
+                "taking a long time",
+                "can i play it yet",
+                "game is building"
+              ],
+              "reply": "Sketch what you expect when you make the move. Once the checked version is ready, try it and compare it with your sketch."
+            },
+            {
+              "keys": [
+                "which button",
+                "how to move",
+                "controls",
+                "how do i play my game",
+                "how do i control",
+                "which key"
+              ],
+              "reply": "Look for the controls on your own start screen or plan. Which action did you choose for the player? I can help you turn that into one input to try."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "Which event should your player notice more easily, a success or a moment to try again?",
+          "help": "Pick one event you can make happen. Give it a short movement or shape a friend can see. Sound is up to you.",
+          "choices": [
+            {
+              "id": "success",
+              "label": "Celebrate a success",
+              "aliases": [
+                "success",
+                "point",
+                "collect",
+                "win"
+              ],
+              "reply": "Choose one success in your own game. What little movement would tell a friend it just happened?",
+              "prompt": "Keep my current rules. Add one brief visible reaction when my chosen success happens. Ask me for its shape or motion, then let me trigger it in play."
+            },
+            {
+              "id": "retry",
+              "label": "Explain a miss",
+              "aliases": [
+                "miss",
+                "bump",
+                "mistake",
+                "retry"
+              ],
+              "reply": "What would help a player understand the miss and know what to try next?",
+              "prompt": "Keep my current rules. When my chosen miss happens, add one clear visual cue that fades in time for the next try. Ask me which player or object should react."
+            }
+          ],
+          "test": "Make the event happen once, then try a move where it does not happen. Ask your partner to spot the difference.",
+          "answers": [
+            {
+              "keys": [
+                "do i need sound",
+                "can't hear",
+                "quiet",
+                "use sound",
+                "do i need a speaker"
+              ],
+              "reply": "A shape, bounce or short movement can signal the event all by itself. You can add a sound too if you want."
+            },
+            {
+              "keys": [
+                "what is a reaction",
+                "what kind of effect",
+                "example"
+              ],
+              "reply": "A basket might bounce when it catches a shell. In your world, pick the player or object that should show the change."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "question": "Which single rule would you try changing, how fast something moves or how much it takes to finish?",
+          "help": "Use a rule that exists in your own build. Give a prediction, then test the same move before and after.",
+          "choices": [
+            {
+              "id": "pace",
+              "label": "Change the pace",
+              "aliases": [
+                "speed",
+                "faster",
+                "slower",
+                "pace"
+              ],
+              "reply": "What should move faster or slower, and what do you hope that lets the player do?",
+              "prompt": "Change only the speed of the object I name. Ask for my prediction. Keep the controls and goal so I can try the same move in both versions."
+            },
+            {
+              "id": "goal",
+              "label": "Change the goal",
+              "aliases": [
+                "goal",
+                "count",
+                "score",
+                "finish"
+              ],
+              "reply": "What number or finish condition would make a good short round in your game?",
+              "prompt": "Change one part of my finish rule. First ask how it works now and what I want instead. Let me try just before the goal, right at the goal and after retry."
+            }
+          ],
+          "test": "Write or say one guess before the change. Pick an input you can repeat.",
+          "answers": [
+            {
+              "keys": [
+                "my game has no points",
+                "no score",
+                "different rule"
+              ],
+              "reply": "Choose a rule your game already uses, such as the distance to a flag or time to open a gate. What small part would you like to change?"
+            },
+            {
+              "keys": [
+                "what is a prediction",
+                "what if i guess wrong",
+                "guess",
+                "what does predict mean",
+                "what is a guess"
+              ],
+              "reply": "A prediction is what you think will happen. A different result can help you discover something, so keep your guess and compare it with play."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "question": "Would you show a partner a change that worked as expected or a surprise you found?",
+          "help": "Either result can teach you something. Say what you expected, what you played and what happened.",
+          "choices": [
+            {
+              "id": "matched",
+              "label": "My guess matched",
+              "aliases": [
+                "matched",
+                "worked",
+                "expected",
+                "right"
+              ],
+              "reply": "What exactly did the player see that matched your guess? Give your partner a way to try it.",
+              "prompt": "Help me present my game. Ask for one control tip, the change I designed, the part the helper built and an observation my partner can check."
+            },
+            {
+              "id": "surprise",
+              "label": "I found a surprise",
+              "aliases": [
+                "surprise",
+                "different",
+                "bug",
+                "unexpected",
+                "wrong"
+              ],
+              "reply": "Which move led to the surprise? Can you repeat it and show someone where it happens?",
+              "prompt": "Help me describe my playtest. I will tell you the exact move, what I expected and what happened. Then help me write one small next change."
+            }
+          ],
+          "test": "Let a partner try your move. Credit one choice you made and one thing the helper did.",
+          "answers": [
+            {
+              "keys": [
+                "how to share",
+                "publish",
+                "show a friend"
+              ],
+              "reply": "You can trade seats and show the checked version to a partner. If your class uses Shared games, follow the workshop's share step and give one control tip."
+            },
+            {
+              "keys": [
+                "not tested",
+                "haven't played",
+                "still waiting",
+                "havent played this version",
+                "didnt get to try",
+                "what if my build is late"
+              ],
+              "reply": "Show your sketch or plan and call it a prediction. When your game is ready, play the same move and add what you observed."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "commonAnswers": [
+    {
+      "keys": [
+        "what is a prompt",
+        "what does prompt mean",
+        "what do i type",
+        "what do i tell the ai",
+        "how do i write a prompt"
+      ],
+      "reply": "A prompt is a request you give the helper. Name the player action, what should happen, and one way to check it in the game."
+    },
+    {
+      "keys": [
+        "what is ai",
+        "what does ai mean",
+        "what is generative ai",
+        "does the helper know",
+        "who writes the code",
+        "what does the helper do"
+      ],
+      "reply": "The AI helper uses patterns it learned from examples to suggest ideas and write code. You pick the rules and test what the game actually does."
+    },
+    {
+      "keys": [
+        "what is a remix",
+        "what does remix mean",
+        "why remix",
+        "how is remix different"
+      ],
+      "reply": "A remix starts with a copy of a game. Choose one part to change, then try the same move in both versions so you can see what your edit did."
+    },
+    {
+      "keys": [
+        "why is remix locked",
+        "why is astra locked",
+        "how do i unlock astra",
+        "when can i use astra",
+        "when can i remix",
+        "unlock remix"
+      ],
+      "reply": "On Tab5, finish the five steps with three checked versions of your own game. Tell me twice what happened when you played. Then say “Use Astra for my remixes.” On a laptop, finish the first three guided chapters. Open Studio and choose Astra under My helper."
+    },
+    {
+      "keys": [
+        "can i save",
+        "how do i share",
+        "how do i publish",
+        "how can my friend play"
+      ],
+      "reply": "Show a partner your checked game and one control tip. When class sharing is available, use the workshop or Game Store share action for that version."
+    },
+    {
+      "keys": [
+        "what is a playtest",
+        "what does playtest mean",
+        "what should i test",
+        "what does test mean"
+      ],
+      "reply": "A playtest means trying a real move in the game and noticing the result. Pick one move you can repeat after your change."
+    },
+    {
+      "keys": [
+        "what is a prediction",
+        "what does predict mean",
+        "what if my prediction is wrong"
+      ],
+      "reply": "A prediction is your guess before playing. If something else happens, describe it. That difference is something you learned."
+    },
+    {
+      "keys": [
+        "do i have to type",
+        "can i talk",
+        "can i draw",
+        "can i use my voice"
+      ],
+      "reply": "You can tell a partner, sketch your idea, or type it. On a paired Tab5, you can tell the voice coach one idea at a time."
+    },
+    {
+      "keys": [
+        "what if the ai gets it wrong",
+        "does the ai always get it right",
+        "will the helper always be right"
+      ],
+      "reply": "The helper can make mistakes. Show the move you tried, tell it what you expected and what happened, then ask it to change one thing."
+    }
+  ]
+}

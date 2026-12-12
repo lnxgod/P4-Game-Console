@@ -1,0 +1,12 @@
+# Pin line endings for the runtime, executable scripts and release checks.
+* text=auto eol=lf
+*.xz -text
+*.webp -text
+*.jpg -text
+*.png -text
+*.wav -text
+*.p4i -text
+
+# Preserve upstream VM bytes and lines belonging to patch context.
+root/usr/share/codex-desktop/weekend-event/web/play/quickjs.mjs -text -whitespace
+root/usr/share/codex-desktop/weekend-event/p4/*.patch -text -whitespace

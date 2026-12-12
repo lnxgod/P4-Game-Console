@@ -1,0 +1,16 @@
+{
+  "kind": "reuse-and-native-ui",
+  "source": "../mission-one/artwork.json",
+  "rasterAssets": [
+    "../mission-one/sprites.h",
+    "../mission-one/sprites.png",
+    "../mission-one/launcher.png"
+  ],
+  "changes": [
+    "Tutorials 2\u20134 reuse the existing ImageGen cart, treasure and rock sprites.",
+    "World/Challenge draw the existing 112px cart at44px with deterministic nearest-neighbor sampling.",
+    "Key, walls, doors, status bars and power indicators are exact native geometry."
+  ],
+  "newImageGeneration": false,
+  "instruction": "Retain existing ImageGen provenance when copying the sprites. Generate and record new raster art only when the confirmed child design calls for it."
+}

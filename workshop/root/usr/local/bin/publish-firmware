@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Publish an ESP-IDF build to the authenticated browser flasher."""
+import argparse, hashlib, json, os, re, shutil, tempfile
+from pathlib import Path
+
+def publish(build, release, output):
+    build = Path(build).resolve(strict=True)
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,79}', release):
+        raise ValueError('Use a release name containing letters, numbers, dots, underscores or hyphens.')
+    args_path = build / 'flasher_args.json'
+    args = json.loads(args_path.read_text())
+    chip = args.get('extra_esptool_args', {}).get('chip', '')
+    if not re.fullmatch(r'esp32[a-z0-9]*', chip):
+        raise ValueError('flasher_args.json must declare its ESP32 target chip.')
+    files = args.get('flash_files')
+    if not isinstance(files, dict) or not 1 <= len(files) <= 16:
+        raise ValueError('Expected 1–16 files in flash_files.')
+    records = []
+    for address, name in files.items():
+        offset = int(address, 0)
+        source = (build / name).resolve(strict=True)
+        if not source.is_relative_to(build) or not source.is_file() or source.suffix != '.bin':
+            raise ValueError('Flash files must be .bin files inside the build folder.')
+        size = source.stat().st_size
+        if offset < 0 or offset % 4096 or not 0 < size <= 64 * 1024 * 1024:
+            raise ValueError('Invalid flash address or firmware size.')
+        records.append((offset, source, size))
+    records.sort()
+    end = total = 0
+    for offset, source, size in records:
+        if offset < end:
+            raise ValueError('Flash erase regions overlap.')
+        end = offset + ((size + 4095) // 4096) * 4096
+        total += size
+        if end > 128 * 1024 * 1024 or total > 64 * 1024 * 1024:
+            raise ValueError('Firmware exceeds size limits.')
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    target = output / release
+    if target.exists() or target.is_symlink():
+        raise ValueError('Release already exists. Choose a new name; existing builds are never replaced.')
+    stage = Path(tempfile.mkdtemp(prefix='.publish-', dir=output))
+    try:
+        manifest = {'version': 1, 'name': release, 'chip': chip, 'files': []}
+        for i, (offset, source, size) in enumerate(records):
+            name = f'{i:02d}-{re.sub(r"[^A-Za-z0-9._-]", "_", source.name)}'
+            data = source.read_bytes()
+            if len(data) != size:
+                raise ValueError('Build changed during publication; try again after it finishes.')
+            (stage / name).write_bytes(data)
+            (stage / name).chmod(0o644)
+            manifest['files'].append({'path': name, 'offset': offset, 'size': size, 'sha256': hashlib.sha256(data).hexdigest()})
+        (stage / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+        (stage / 'manifest.json').chmod(0o644)
+        stage.chmod(0o755)
+        # The release directory is created exclusively; concurrent publication cannot overwrite it.
+        target.mkdir()
+        try:
+            for file in sorted(stage.iterdir(), key=lambda p: p.name == "manifest.json"):
+                os.replace(file, target / file.name)
+        except Exception:
+            shutil.rmtree(target)
+            raise
+        return target
+    finally:
+        shutil.rmtree(stage)
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('build', help='ESP-IDF build directory containing flasher_args.json')
+    parser.add_argument('release', help='Unique name for this published build')
+    parser.add_argument('--output-root', default='/workspace/firmware')
+    options = parser.parse_args()
+    try:
+        result = publish(options.build, options.release, options.output_root)
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        parser.exit(1, f'Cannot publish firmware: {error}\n')
+    print(f'Published {result.name}. Select it with Map ESP32 in the browser.')

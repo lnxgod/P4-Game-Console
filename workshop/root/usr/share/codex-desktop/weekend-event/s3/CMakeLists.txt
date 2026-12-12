@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+set(IDF_TARGET esp32s3)
+set(COMPONENTS main)
+set(EXTRA_COMPONENT_DIRS "$ENV{WEEKEND_M5_DRIVERS}/M5Unified" "$ENV{WEEKEND_M5_DRIVERS}/M5GFX")
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(weekend_face)

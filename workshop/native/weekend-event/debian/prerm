@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+if [ "$1" = remove ]; then
+    /usr/bin/python3 -B /usr/lib/gamechangers-weekend-arcade/install_kiosk.py --root / --remove
+    if [ -d /run/systemd/system ] && ! systemd-detect-virt --chroot --quiet; then
+        deb-systemd-invoke stop gamechangers-weekend-arcade.service >/dev/null
+    fi
+fi

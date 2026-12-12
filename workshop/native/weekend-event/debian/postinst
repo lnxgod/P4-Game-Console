@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+unit=gamechangers-weekend-arcade.service
+if [ "$1" = configure ]; then
+    if [ -f /usr/share/codex-desktop/flash/kid/index.html ]; then
+        /usr/bin/python3 -B /usr/lib/gamechangers-weekend-arcade/install_kiosk.py --root /
+    fi
+    if deb-systemd-helper --quiet was-enabled "$unit"; then
+        deb-systemd-helper enable "$unit" >/dev/null
+    else
+        deb-systemd-helper update-state "$unit"
+    fi
+    if [ -d /run/systemd/system ] && ! systemd-detect-virt --chroot --quiet; then
+        systemctl daemon-reload
+        deb-systemd-invoke restart "$unit" >/dev/null
+    fi
+fi

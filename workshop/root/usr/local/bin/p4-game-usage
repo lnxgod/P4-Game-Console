@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 -B /usr/local/lib/codex-tools/p4_maker_usage.py "$@"

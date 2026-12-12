@@ -1,0 +1,189 @@
+/* Wrapper only. The native Codex desktop remains inside its unmodified iframe. */
+:root {
+  font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f3f5f8;
+  background: #151a22;
+  color-scheme: dark;
+  --surface: #202732;
+  --muted: #b4bfce;
+  --line: #394352;
+  --accent: #bddbff;
+}
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column; }
+header {
+  display: flex; align-items: center; flex: 0 0 auto; flex-wrap: wrap;
+  min-height: 76px; gap: 20px; padding: 12px 20px;
+  background: var(--surface);
+}
+.brand { display: flex; flex-direction: column; line-height: 1.3; white-space: nowrap; }
+.brand strong { font-size: 16px; letter-spacing: .015em; }
+.brand strong span { color: var(--accent); }
+.brand-caption { font-size: 13px; color: var(--muted); margin-top: 3px; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+button, .button, select {
+  font: inherit; border: 1px solid #4c596a; border-radius: 9px;
+  background: #2c3542; color: #f3f5f8; padding: 10px 14px;
+  text-decoration: none; cursor: pointer;
+}
+button, .button { min-height: 44px; }
+button:hover, .button:hover { background: #394658; }
+button:disabled { opacity: .45; cursor: default; }
+.primary { background: var(--accent); color: #122941; border-color: var(--accent); font-weight: 650; }
+.primary:hover { background: #d5e8ff; }
+.primary:disabled { background: #8fa6c2; color: #172131; }
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid #89bdff; outline-offset: 3px;
+}
+header button { font-size: 15px; padding: 10px 13px; white-space: nowrap; }
+#quick-build { padding-inline: 20px; }
+#quick-build-stop { border-color: #b4bfce; }
+.audio-controls { display: flex; gap: 4px; }
+.audio-controls button { font-size: 14px; }
+#tools-open { background: transparent; color: #c4cedc; border-color: transparent; }
+#tools-open:hover { background: #2c3542; border-color: #4c596a; }
+.live { background: #274e40; border-color: #83cda1; color: #d3f6e0; }
+.start-hint {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; padding: 0 20px 6px; border-bottom: 1px solid var(--line);
+  font-size: 14px; color: var(--muted); background: var(--surface);
+}
+.start-hint strong { color: #f3f5f8; }
+.text-button {
+  border: 0; background: transparent; padding: 8px 3px;
+  color: var(--accent); font-size: 14px; white-space: nowrap;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.text-button:hover { background: transparent; color: #e5f0ff; }
+#desktop { display: block; width: 100%; flex: 1 1 0; min-height: 0; height: auto; border: 0; }
+.quick-notice {
+  flex: 0 0 auto; margin: 0; padding: 10px 20px;
+  background: var(--surface); border-bottom: 1px solid var(--line); font-size: 14px;
+}
+dialog {
+  width: min(690px, calc(100vw - 32px)); max-height: calc(100dvh - 48px);
+  overflow: auto; padding: 28px; color: inherit; background: var(--surface);
+  border: 1px solid #4a576b; border-radius: 18px; box-shadow: 0 24px 100px #0009;
+}
+dialog::backdrop { background: #080b10b8; backdrop-filter: blur(3px); }
+.heading, .row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.heading { align-items: flex-start; }
+.close { flex: 0 0 44px; width: 44px; height: 44px; border: 0; background: transparent; font-size: 28px; line-height: 1; padding: 0; }
+.eyebrow { color: var(--accent); font-size: 12px; font-weight: 650; letter-spacing: .12em; }
+h1 { margin: 4px 0 8px; font-size: 28px; line-height: 1.2; letter-spacing: -.025em; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+p { margin: 12px 0; line-height: 1.55; }
+section { border-top: 1px solid var(--line); margin: 22px 0; padding-top: 20px; }
+.actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.small, details { font-size: 14px; }
+.muted { color: var(--muted); }
+select { width: 100%; margin-top: 6px; }
+input[type=password] {
+  display: block; width: 100%; font: inherit; padding: 11px 12px; margin: 8px 0 16px;
+  border: 1px solid #4c596a; border-radius: 9px; background: #151a22; color: inherit;
+}
+pre {
+  font: 12px/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere;
+  color: #c8d1de; background: #151a22; padding: 12px; border-radius: 6px;
+}
+#log { max-height: 180px; overflow: auto; }
+#device-code { display: block; font: 600 32px/1.4 ui-monospace, monospace; letter-spacing: .1em; margin: 16px 0; }
+#device-link { display: inline-block; }
+progress { width: 100%; height: 10px; margin-top: 18px; accent-color: var(--accent); }
+table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+th, td { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+th { color: var(--muted); font-weight: 500; }
+.check { display: flex; gap: 10px; align-items: start; }
+.check input { margin-top: 5px; width: 18px; height: 18px; }
+summary { cursor: pointer; color: var(--muted); padding: 10px 0; min-height: 44px; }
+[hidden] { display: none !important; }
+.error { color: #ffb2b2; }
+.success { color: #a0ddb8; }
+#display-panel label, #audio-panel label { display: block; margin-top: 16px; }
+#volume { width: 100%; margin: 12px 0 20px; }
+#display-panel .actions { margin-top: 20px; }
+#welcome-panel { max-width: 680px; padding: 24px 32px 28px; }
+.welcome-heading { align-items: center; }
+.welcome-hero { display: grid; grid-template-columns: 1fr 240px; align-items: center; gap: 22px; margin: 8px 0 24px; }
+#welcome-title { font-size: 34px; line-height: 1.13; }
+.welcome-intro { font-size: 16px; color: #c8d1de; margin-bottom: 0; }
+.welcome-art { display: block; width: 100%; height: auto; border-radius: 18px; }
+.start-steps { list-style: none; counter-reset: step; padding: 0; margin: 0 0 20px; display: grid; gap: 19px; }
+.start-steps li { counter-increment: step; position: relative; padding-left: 46px; line-height: 1.4; }
+.start-steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  display: grid; place-items: center; border: 1px solid #60738b; border-radius: 50%;
+  color: var(--accent); font-weight: 650; font-size: 16px;
+}
+.start-steps strong, .start-steps span { display: block; }
+.start-steps strong { font-size: 18px; margin-bottom: 4px; }
+.start-steps span { color: #c4cedc; }
+.start-steps .complete::before { content: '✓'; color: #a0ddb8; border-color: #6a9c7e; }
+#setup-status { min-height: 1.5em; margin: 12px 0; }
+#welcome-panel .actions button { min-height: 48px; }
+#welcome-panel .small { margin-bottom: 0; }
+.tool-list { display: grid; gap: 10px; margin-top: 24px; }
+.tool-list button { text-align: left; min-height: 48px; }
+#device-advanced { margin: 18px 0; }
+@media (max-width: 1050px) {
+  header { gap: 10px; padding: 10px 14px; }
+  .brand-caption { display: none; }
+  nav { margin-left: 0; }
+  header button { padding: 9px 11px; }
+  .start-hint { padding: 0 14px 6px; }
+}
+@media (max-width: 650px) {
+  header { gap: 8px; }
+  .brand { width: 100%; }
+  .brand strong { font-size: 14px; }
+  nav { gap: 6px; }
+  header button { font-size: 14px; }
+  .start-hint > span { display: none; }
+  .start-hint { justify-content: flex-end; }
+  dialog { padding: 22px; }
+  #welcome-panel { padding: 18px 22px 24px; }
+  .welcome-hero { grid-template-columns: 1fr 150px; gap: 12px; }
+  #welcome-title { font-size: 28px; }
+  .welcome-intro { font-size: 15px; }
+  .start-steps { gap: 17px; }
+  .start-steps strong { font-size: 17px; }
+  .row { align-items: flex-start; flex-wrap: wrap; }
+}
+@media (max-width: 430px) {
+  .welcome-hero { grid-template-columns: 1fr; margin-top: 4px; gap: 14px; }
+  .welcome-art { width: 168px; justify-self: center; grid-row: 1; }
+  #welcome-title { font-size: 28px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button, .button { transition: background .15s ease, border-color .15s ease; }
+  dialog[open] { animation: arrive .16s ease-out; }
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* Keep the active workstation name visible at every width. */
+.brand[data-workstation] .brand-caption { display: block; color: var(--accent); font-weight: 600; }
+
+/* Mission UI stays in the wrapper; the streamed Codex desktop is untouched. */
+.mission-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 30px; padding-left: 24px; margin: 26px 0; }
+.mission-steps li { padding: 9px 4px; color: var(--muted); }
+.mission-steps .complete { color: #88e0c1; }
+.mission-steps .current { color: #fff; font-weight: 700; }
+#mission-next { font-size: 19px; line-height: 1.45; }
+#mission-details:empty, #mission-feedback:empty { display: none; }
+#mission-reflection { margin-top: 20px; }
+#mission-answer { width: 100%; box-sizing: border-box; margin-bottom: 12px; }
+#mission-feedback.error { color: #ffb8b2; }
+
+/* A small waiting scene belongs to the workshop wrapper, never the app. */
+.quick-loading { position: fixed; z-index: 20; left: 50%; top: 43%; transform: translate(-50%, -50%); width: min(380px, calc(100vw - 32px)); display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: #202732f5; box-shadow: 0 16px 64px #0008; text-align: center; pointer-events: none; }
+.quick-loading[hidden] { display: none; }
+.quick-loading > span { color: var(--muted); font-size: 15px; }
+.loading-court { position: relative; height: 66px; width: 180px; border-bottom: 1px dashed #52617a; }
+.loading-ball { position: absolute; left: 18px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #ffe098; animation: workshop-bounce 1.7s ease-in-out infinite alternate; }
+.loading-paddle { position: absolute; width: 48px; height: 8px; left: 100px; bottom: 4px; background: #bddbff; border-radius: 6px; }
+@keyframes workshop-bounce { 0% { transform: translate(0, 0); } 50% { transform: translate(105px, 40px); } 100% { transform: translate(145px, 0); } }
+@media (prefers-reduced-motion: reduce) { .loading-ball { animation: none; left: 120px; top: 26px; } }

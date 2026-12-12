@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "source": "P4-Game-Console/components/p4_game_api",
+  "files": [
+    {
+      "path": "components/p4_game_api/src/draw.c",
+      "before": "c8ceff2bce9c4055a1309e1065863d4bce9484cdfecdf24a5b38f62ce513c939",
+      "sha256": "36e6f4e67a66013f30ba6152c4988dc577a4517e3700bb63a24cafbab6277a9f"
+    },
+    {
+      "path": "components/p4_game_api/include/p4/presentation.h",
+      "before": "c82e11e65836eb5de29a473f254d583daaa1946c357f4d8c9b3a76461f272d21",
+      "sha256": "a0ed7f01fe29c328693b974fd91d72c8515e8f3c6258ba085e0f37a85032f014"
+    },
+    {
+      "path": "components/p4_game_api/include/p4/raster_span.h",
+      "before": null,
+      "sha256": "e91aeae459f8f73957902e9ba9c57043bd4b1b366d8b0b145904d5f98a4571af"
+    },
+    {
+      "path": "docs/GAME_PERFORMANCE.md",
+      "before": "da0276b402106e3fc16c6eedd9e31d4f35a8406c76ba84488c66b45df93a7ad1",
+      "sha256": "af6853e59e578ce02b19500dedb086e314408fa5adc5f6bc90d311a478656160"
+    },
+    {
+      "path": "docs/LAUNCH_QUALITY.md",
+      "before": "d76a70025e45bf6bc0c858e2262abc31e88fceb96a0bc8e4152a48d630fc625b",
+      "sha256": "a7920f547595c8a830d49427d00746488afdd52e95affc0b8644cd8fbb8e92a1"
+    }
+  ]
+}

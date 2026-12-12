@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+# Webtop may remap abc for a different PUID/PGID; avoid walking the SDK normally.
+for directory in /opt/esp /opt/espressif; do
+  if [[ "$(stat -c '%u:%g' "$directory")" != "$(id -u abc):$(id -g abc)" ]]; then
+    chown -R abc:abc "$directory"
+  fi
+done

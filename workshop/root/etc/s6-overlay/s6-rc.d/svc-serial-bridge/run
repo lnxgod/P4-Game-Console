@@ -1,0 +1,2 @@
+#!/usr/bin/with-contenv bash
+exec s6-setuidgid abc python3 -u /usr/local/lib/codex-tools/serial_bridge.py

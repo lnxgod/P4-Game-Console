@@ -1,0 +1,86 @@
+#!/bin/bash
+set -euo pipefail
+mkdir -p "$HOME/.local/state/codex-desktop" "$HOME/.codex/ipc"
+(umask 077; printf '%s' "$DBUS_SESSION_BUS_ADDRESS" > "$HOME/.codex/ipc/desktop-bus")
+python3 - <<'PYENV'
+import json, os
+with open('/config/.codex/ipc/desktop-environment.json', 'w') as output:
+    json.dump({key:os.environ.get(key) for key in ('DISPLAY','XAUTHORITY','DBUS_SESSION_BUS_ADDRESS','XDG_RUNTIME_DIR')}, output)
+os.chmod('/config/.codex/ipc/desktop-environment.json', 0o600)
+PYENV
+# Expose named app controls to the fixed Quick build launcher.
+/usr/bin/python3 - <<'PYA11Y'
+import dbus
+bus = dbus.SessionBus()
+obj = bus.get_object('org.a11y.Bus', '/org/a11y/bus')
+props = dbus.Interface(obj, 'org.freedesktop.DBus.Properties')
+props.Set('org.a11y.Status', 'IsEnabled', True)
+props.Set('org.a11y.Status', 'ScreenReaderEnabled', True)
+PYA11Y
+# The custom Openbox configuration has no desktop shell or app launcher.
+window_manager=(openbox --config-file /etc/codex-desktop/openbox.xml)
+if [[ "${CODEX_WORKSHOP_LAB:-false}" == "true" && "${CODEX_WINDOW_MANAGER:-}" == "kid" ]]; then
+  window_manager=(/usr/local/bin/codex-kid-window-manager)
+fi
+"${window_manager[@]}" >> "$HOME/.local/state/codex-desktop/window-manager.log" 2>&1 &
+wm_pid=$!
+app_pid=
+panel_pid=
+cleanup() {
+  trap - EXIT TERM INT
+  if [[ -n "$app_pid" ]]; then kill "$app_pid" 2>/dev/null || true; fi
+  if [[ -n "$panel_pid" ]]; then kill "$panel_pid" 2>/dev/null || true; fi
+  kill "$wm_pid" 2>/dev/null || true
+}
+trap cleanup EXIT
+trap 'exit 0' TERM INT
+# Preserve access to the existing encrypted desktop credential store.
+# Initialize a new store before a separate daemon can claim the Secret Service bus.
+python3 /usr/local/lib/codex-tools/desktop_keyring.py
+gnome-keyring-daemon --start --components=secrets >/dev/null 2>&1 || true
+gsettings set org.gnome.desktop.interface color-scheme prefer-dark || true
+gsettings set org.gnome.desktop.interface gtk-theme Adwaita-dark || true
+xsetroot -solid '#17191d'
+panel_config=/etc/codex-desktop/tint2rc
+if [[ "${CODEX_WORKSHOP_LAB:-false}" == "true" ]]; then panel_config=/etc/codex-desktop/kid-tint2rc; fi
+tint2 -c "$panel_config" >> "$HOME/.local/state/codex-desktop/window-manager.log" 2>&1 &
+panel_pid=$!
+# The native P4 workshop needs the existing signed-in desktop ready for a
+# bounded call. Its owner launches the ordinary app with only virtual audio.
+if [[ "${P4_LIVE_VOICE_MODE:-}" == "chatgpt-native" ]]; then
+  while kill -0 "$wm_pid" 2>/dev/null; do
+    /usr/bin/python3 -B /usr/local/lib/codex-tools/p4_native_runtime.py &
+    app_pid=$!
+    wait "$app_pid" || true
+    app_pid=
+    sleep 2
+  done
+  exit 0
+fi
+if [[ "${CODEX_AUTOSTART:-true}" != "true" ]]; then
+  wait "$wm_pid"
+  exit 0
+fi
+# Migrate only this user's verified saved P4 mission before the app claims it.
+# create_chat validates both projectId and exact P4 cwd before changing the task.
+# No global sandbox/approval defaults are changed.
+python3 - <<'PYMISSION' >> "$HOME/.local/state/codex-desktop/mission-startup.log" 2>&1
+import sys
+sys.path.insert(0, '/usr/local/lib/codex-tools')
+from missions import Progress
+from quick_build import GUIDE_VERSION, create_chat, environment
+try:
+    saved = Progress().read()
+    if saved.get('threadId') and saved.get('guideVersion') != GUIDE_VERSION:
+        create_chat(environment(), settings_only=True)
+        print('Verified P4 mission settings updated; guide preparation waits for Quick build.')
+except Exception:
+    print('Saved P4 mission update is pending; account/connection needs attention.')
+PYMISSION
+while kill -0 "$wm_pid" 2>/dev/null; do
+  /usr/local/bin/codex-desktop &
+  app_pid=$!
+  wait "$app_pid" || true
+  app_pid=
+  sleep 2
+done

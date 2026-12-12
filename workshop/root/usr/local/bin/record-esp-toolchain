@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Record installed versions during the image build, never probe hardware."""
+import json, subprocess
+from pathlib import Path
+
+def run(*args):
+    return subprocess.check_output(args, text=True).strip()
+
+record = {
+    'schema': 1,
+    'espIdf': {'version': run('/usr/local/bin/idf.py', '--version'),
+               'commit': run('git', '-c', 'safe.directory=/opt/esp/esp-idf', '-C', '/opt/esp/esp-idf', 'rev-parse', 'HEAD'),
+               'path': '/opt/esp/esp-idf', 'toolsPath': '/opt/espressif',
+               'targets': run('/usr/local/bin/idf.py', '--list-targets').splitlines()},
+    'githubCli': run('gh', '--version').splitlines()[0],
+    'sdl3': run('pkg-config', '--modversion', 'sdl3'),
+    'cmake': run('cmake', '--version').splitlines()[0],
+    'ninja': run('ninja', '--version'),
+    'p4InstallPython': '/opt/p4-install/bin/python',
+    'p4Esptool': run('/opt/p4-install/bin/python', '-c', 'import esptool; print(esptool.__version__)'),
+    'webserialEsptool': run('/opt/codex-serial/bin/python', '-c', 'import esptool; print(esptool.__version__)'),
+}
+Path('/usr/share/codex-desktop/esp-toolchain.json').write_text(json.dumps(record, indent=2) + '\n')

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "games": [
+    {
+      "id": "side-scroller",
+      "title": "Side scroller",
+      "gameTitle": "Hop Home",
+      "description": "Carry the night mail across four city districts. Follow the street or hop across the rooftops to collect seven stamps before delivery.",
+      "controls": "Move with Left and Right. Jump with Space or Z. Collect a stamp to earn one more jump in the air. On the Tab5, hold a direction and tap Jump. Enter pauses and Escape returns.",
+      "experiment": "the height of a rooftop landing, a stamp's position, or the distance between two barriers",
+      "subtitle": "NIGHT MAIL - A ROOFTOP DELIVERY",
+      "accent_rgb565": "0x05ff",
+      "assets": "GameChangers AI Skyline Leap courier, city skyline and launcher illustration, adapted under MIT for Hop Home. Arimo OFL presentation font. See assets/artwork.json."
+    },
+    {
+      "id": "arcade-shooter",
+      "title": "Arcade shooter",
+      "gameTitle": "Star Patrol",
+      "description": "Clear six robots in each sky sector. Dodge the painted spark lane or hold your shot to tag a diving gold scout for a medal.",
+      "controls": "Move with Left and Right. Hold Space or Z to fire, or drag to steer and fire on Tab5. Enter pauses. After a clear, tap Fly on or press X for the next sector.",
+      "experiment": "the warning time, the speed of a scout's dive, or a falling pickup that gives a one-hit shield",
+      "subtitle": "NEBULA SIGNAL PATROL",
+      "accent_rgb565": "0x07ff",
+      "assets": "Original GameChangers AI spacecraft atlas, painted nebula, burst effects and launcher illustration, adapted under MIT. Arimo OFL presentation font. See assets/artwork.json."
+    },
+    {
+      "id": "falling-blocks",
+      "title": "Falling-block puzzle",
+      "gameTitle": "Block Stack",
+      "description": "Move and turn falling pairs. Fill a row to clear it.",
+      "controls": "Left/Right to move, Up or Space/Z to turn, Down to drop faster. Enter pauses; Escape returns.",
+      "experiment": "fall speed, the row goal, or the colors"
+    },
+    {
+      "id": "paddle-ball",
+      "title": "Paddle and ball",
+      "gameTitle": "Bounce Break",
+      "description": "Bounce a ball and clear one small wall of bricks.",
+      "controls": "Left/Right to move. Space or Z to serve. Enter pauses; Escape returns.",
+      "experiment": "paddle width, ball speed, or the brick layout"
+    },
+    {
+      "id": "track-racer",
+      "title": "Track racing",
+      "gameTitle": "Pocket Rally",
+      "description": "Race as Ember against three rivals on Citrine Coast. Grab boost stars for speed and item boxes for a bubble shot or a jelly puddle.",
+      "controls": "Steer with Left and Right. Hold Space or Z for gas. Press X to brake. Tap Up or W to use your item. On a controller, press D-pad Up. On Tab5, tap Fire for a bubble or Drop for jelly.",
+      "experiment": "an item box's lane, the shape of a bend, or how long a boost lasts",
+      "assets": "Original Ember, hare, frog and raccoon karts and harbor panorama made with ImageGen, GameChangers Mission One star, original trackside scenery, and Arimo OFL presentation font. See assets/artwork.json.",
+      "subtitle": "CITRINE COAST",
+      "accent_rgb565": "0x3dfa"
+    }
+  ]
+}

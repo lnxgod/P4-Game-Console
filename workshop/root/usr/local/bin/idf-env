@@ -1,0 +1,9 @@
+#!/bin/bash
+set -e
+export IDF_PATH="${IDF_PATH:-/opt/esp/esp-idf}"
+export IDF_TOOLS_PATH="${IDF_TOOLS_PATH:-/opt/espressif}"
+unset VIRTUAL_ENV
+export PATH="/usr/bin:$PATH"
+export IDF_PATH_FORCE=1
+source "$IDF_PATH/export.sh" >/dev/null
+exec "$@"

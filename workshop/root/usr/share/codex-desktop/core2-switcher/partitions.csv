@@ -1,0 +1,19 @@
+# 16 MiB: twelve installed games and a thirteenth atomic replacement slot.
+# Name, Type, SubType, Offset, Size
+nvs,       data, nvs,      0x9000,   0x5000
+otadata,   data, ota,      0xe000,   0x2000
+launcher,  app,  factory,  0x10000,  0x210000
+game0, app, ota_0, 0x220000, 0x110000
+game1, app, ota_1, 0x330000, 0x110000
+game2, app, ota_2, 0x440000, 0x110000
+game3, app, ota_3, 0x550000, 0x110000
+game4, app, ota_4, 0x660000, 0x110000
+game5, app, ota_5, 0x770000, 0x110000
+game6, app, ota_6, 0x880000, 0x110000
+game7, app, ota_7, 0x990000, 0x110000
+game8, app, ota_8, 0xaa0000, 0x110000
+game9, app, ota_9, 0xbb0000, 0x110000
+game10, app, ota_10, 0xcc0000, 0x110000
+game11, app, ota_11, 0xdd0000, 0x110000
+game12, app, ota_12, 0xee0000, 0x110000
+c2library, data, nvs, 0xff0000, 0x10000

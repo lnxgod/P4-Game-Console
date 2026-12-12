@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "license": "Original AI-generated project artwork, distributed under the project MIT license. No third-party game art.",
+  "upstream": "GameChangers AI ESP32-P4 Console / Skyline Leap",
+  "upstreamAssetRevision": "beb53b46b2c55f90d4266801daf4c899d3da7c0c",
+  "upstreamRecordedAt": "2026-10-05 (source artwork file date)",
+  "workshopAdaptationDate": "2026-11-28",
+  "sources": [
+    {
+      "file": "courier-atlas.png",
+      "upstream": "games/skyline_leap/assets/hires_atlas_v2.png",
+      "sha256": "c967b7c2a2b144563ed3b5ae8cea20324a5bcbb51252dfa4ecb7b404991080ca",
+      "prompt": "Use case: stylized-concept. Asset type: original 2D side-view action platformer sprite atlas for Skyline Leap. Transparent PNG EXACT regular 4 column by 4 row sprite sheet with 16 equally sized cells, no dividing lines. Row 1: one original athletic courier girl in short mustard yellow jacket, midnight trousers, red scarf, teal sneaker soles, dark bob hair, compact futuristic backpack: four coherent right-facing running cycle frames. Row 2: same courier right-facing jumping, same courier landing crouch, same courier firing a small wrist energy pulse right, same courier in hurt/recoil. Row 3: four frames of one small rounded purple patrol robot with cyan face screen and two mechanical feet walking right, clear antenna and plated shell. Row 4: glowing cyan collectible crystal, closed orange metal exit hatch, golden collectible spark, open teal lit exit portal. Polished high-detail hand-painted pixel-art side-view, bright readable silhouettes, material shading, coherent scale and shared baseline for character rows, designed to downsample to 96x60 sprites for a 768x480 game. All figures fully within cells with 15 percent transparent gutters and no contact between cells. No words, no grid, no scenery, no logos, no familiar commercial characters. Genuine transparent background.",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "file": "skyline.png",
+      "upstream": "games/skyline_leap/assets/hires_city_v2.png",
+      "sha256": "11cde80697b873c148068a92b52e4c972a1006868715089ad8f755e8ab1cbaea",
+      "prompt": "Use case: stylized-concept. Asset type: background art for an original side-view rooftop platformer named Skyline Leap. A panoramic futuristic coastal city at blue hour, deep blue and violet towers, small illuminated windows and rooftop antennae, distant hazy skyline and a soft peach horizon, night sky above with subtle stars. Foreground gameplay area must remain simple and uncluttered: this is BACKGROUND ONLY, with all buildings in the lower half, no foreground platforms, no characters, no interface, no text, no logos. Crisp richly detailed pixel-art illustration, polished 16-bit-to-modern arcade style, 2.5:1 landscape composition, dramatic but restrained contrast so yellow courier and cyan pickups will stand out. Edge-to-edge opaque background.",
+      "generator": "OpenAI built-in image_gen"
+    },
+    {
+      "file": "launcher.png",
+      "upstream": "games/skyline_leap/assets/launcher-source.png",
+      "sha256": "8161f6857fd88224968feed9efe8a498557936fb3966b8b7e2b398ec662532b5",
+      "prompt": "Use case: stylized-concept. Asset type: finished landscape 16:9 launcher cover illustration for a console game, optimized for a tiny 128x72 thumbnail. Create ONE cohesive edge-to-edge scene, not a sprite atlas. Clear large silhouettes, center-safe subject, premium polished game illustration with restrained dark background and luminous material detail. Absolutely no title, letters, logos, interface, numbers, watermarks or border. Opaque background. Game: Skyline Leap. Reference 1 defines the original courier girl with mustard jacket, red scarf, dark bob hair, midnight trousers, teal sneaker soles and compact backpack. Reference 2 defines the blue-hour coastal neon skyline. Depict the same courier making an exciting side-view leap between two rooftops in that city, scarf flowing, one small purple cyan-eyed patrol robot on the rooftop below. Courier fills the central 60 percent vertically. Keep exact costume and character identity, deep violet city with warm peach horizon and cyan highlights. Polished illustrated arcade cover, no UI.",
+      "generator": "OpenAI built-in image_gen"
+    }
+  ],
+  "originalOpaqueBounds": [
+    [
+      35,
+      21,
+      295,
+      296
+    ],
+    [
+      353,
+      18,
+      591,
+      298
+    ],
+    [
+      663,
+      21,
+      923,
+      299
+    ],
+    [
+      1003,
+      21,
+      1231,
+      299
+    ],
+    [
+      71,
+      318,
+      302,
+      605
+    ],
+    [
+      343,
+      414,
+      603,
+      614
+    ],
+    [
+      655,
+      344,
+      958,
+      614
+    ],
+    [
+      958,
+      344,
+      1247,
+      617
+    ],
+    [
+      50,
+      646,
+      255,
+      907
+    ],
+    [
+      379,
+      649,
+      572,
+      907
+    ],
+    [
+      711,
+      652,
+      916,
+      907
+    ],
+    [
+      1029,
+      651,
+      1231,
+      907
+    ],
+    [
+      76,
+      940,
+      248,
+      1181
+    ],
+    [
+      343,
+      940,
+      598,
+      1184
+    ],
+    [
+      705,
+      947,
+      877,
+      1182
+    ],
+    [
+      982,
+      940,
+      1249,
+      1184
+    ]
+  ],
+  "packing": "tools/pack_hop_art.py. Native-scale RGB565 sprites with keyed transparency and foot pivots; 912x320 painted panorama with a 256-entry RGB565 palette; 128x72 P4 icon. Inputs are the original files, verified by SHA-256. Native 192x192 launcher portrait for the opening; 16 static skyline palettes grade the three transitions from sunset to moonlight.",
+  "nativeDrawn": "Foreground mail envelopes, skyline landmarks, mail platforms, striped roadwork barricades, checkpoint stations, landing/cloud and pickup effects, and illuminated delivery marker are drawn in src/hop_art.h."
+}

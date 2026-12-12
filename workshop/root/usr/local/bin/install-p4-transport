@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python3 /usr/local/lib/codex-tools/p4_repo_support.py "$@"

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Codex Desktop
+Comment=Launch the official ChatGPT desktop app with Codex
+Exec=/usr/local/bin/codex-desktop --autostart
+Terminal=false
+X-GNOME-Autostart-enabled=true

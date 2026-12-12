@@ -1,0 +1,6 @@
+#!/bin/bash
+# Bubblewrap 0.12 reports /proc instead of /newroot/proc. Codex 0.162's
+# supported proc fallback matches the older diagnostic. Normalize only that
+# path; preserve every argument, file descriptor, exit code and restriction.
+# See codex-rs/linux-sandbox/src/linux_run_main.rs:is_proc_mount_failure.
+exec /usr/libexec/codex-desktop/bwrap.real "$@" 2> >(sed "s|Can't mount proc on /proc:|Can't mount proc on /newroot/proc:|" >&2)

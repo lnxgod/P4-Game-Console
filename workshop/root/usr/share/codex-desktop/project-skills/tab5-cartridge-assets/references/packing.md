@@ -1,0 +1,27 @@
+# Native cartridge asset packing
+
+## Pack the scene into the cartridge
+
+The standalone Game Maker format is a Game API v1 `.P4G`. The whole cartridge, including ELF, graphics, optional audio and launcher data, fits within 512 KiB. Embed runtime assets in the game sources. The Game Maker source snapshot accepts up to 16 MiB and 512 regular files. Use ordinary game files and keep the cartridge self-contained. List all C source basenames used by the build in `game.json` when the game has multiple C files.
+
+Draw directly to the current 768×480 RGB565 surface using the supplied pointer and stride. Keep `video-highres` aligned between the manifest and C descriptor. Tab5 touch arrives in 320×200 logical units. Map these into the actual scene for hit testing. When drawing the standard controls, reserve the top-left and top-right 125×58 pixels and the lower D-pad and A/B areas. Use the SDK's native text and measure it with `p4_ui_text_width` from `p4/presentation.h`. Reserve space for the widest labels and variable scores. If a design needs a custom font, record its license and pack only the required glyphs offline.
+
+Use the existing game-local converter where possible. For new raster work, a small offline converter can crop each recorded atlas cell, normalize its size, quantize to RGB565 and emit bounded `static const uint16_t` arrays in C. Use nearest-neighbor where deliberate pixel edges matter and record the selected filter for painted art. If using transparency, choose one RGB565 color key and remap opaque pixels that quantize to it. `p4/visual.h` draws atlas cells at their real sheet stride. Re-run conversion to confirm byte-identical output. Keep source PNGs and converters in game files. The running game uses the compiled arrays. A raw RGB565 atlas costs width × height × 2 bytes. Choose original reusable tiles, purposeful state poses and native-drawn layers so the cartridge has room for its code and icon. Budget against the actual changed scene rather than a fixed sprite quota. Keep compatible existing assets on a focused update. Keep immutable assets in read-only data and budget mutable effects and audio state against `P4_GAME_MAX_STATE_BYTES` in the public header.
+
+## Package the launcher artwork
+
+Compose an opaque 16:9 image around the game's main silhouette or play idea. Keep important details within the crop-safe center and put the title in the cartridge metadata, where the launcher renders it. Generate `assets/launcher.p4i` with the pinned SDK's Python/Pillow packer. Use `scripts/pack-game-icon.py` in the full SDK checkout, or its staged `/usr/share/codex-desktop/p4-maker-sdk/scripts/pack-game-icon.py` provided to the restricted editor. It is installed from the same pinned SDK as the verifier.
+
+```sh
+python3 /path/to/pack-game-icon.py assets/launcher.png --output assets/launcher.p4i
+```
+
+If the packer is absent, reuse an appropriate compatible owned icon or use the same indexed conversion offline. Crop and resize opaque RGB art to 128×72, quantize to 256 colors, then convert the palette to little-endian RGB565. The exact format is eight magic bytes `P4ICON1\0`, little-endian uint16 width 128 and height 72, little-endian uint32 format 1, a 256-entry RGB565 palette, and 9,216 row-major one-byte indices. The resulting file is 9,744 bytes. Preserve the editable image and conversion settings.
+
+Set `"launcher_icon": "assets/launcher.p4i"` in `game.json`. Match the descriptor title to the manifest and preserve established cartridge identity on updates. The pinned package builder adds the icon to the checked ELF as `.p4icon`. Check that the expected icon and title reached the package and inspect the tile after an authorized install.
+
+## Prepare optional audio
+
+Use the public SDK headers that are actually installed. For small cues use `p4_game_play_tone()` or the original effects in `p4/audio_pack.h`. Initialize the effect player, trigger it on the event and service it once per update. It plays through an optional service and can be busy or unavailable. For music and longer cues, prepare original note events or small converted samples at build time. Record the real gameplay trigger, cue duration, envelope/rhythm, overlap priority and stop/reset behavior. A held input or render callback must not restart the cue each frame. Arrange silence between events; a constant tone or random pitch loop is not a substitute for designed sound. The optional stream uses signed 16 kHz PCM16 stereo and 1–256 frame submissions. Full uncompressed stereo takes 64,000 bytes per second, so use short samples or bounded synthesis for a standalone cartridge. When sequencing tones, advance an envelope or note with game time and return immediately; never sleep or spin. Use the supported stop and cleanup calls and leave gameplay feedback visible without sound. The audio worker may intentionally preserve a silent game, with that reason and the inspected event paths in its handoff; runtime mute is respected independently. For arrangement and listening guidance in the full Workshop, read [restricted workshop sound contract](../../tab5-arcade-design/references/restricted-workshop.md#sound-and-feedback).
+
+The restricted Tab5 editor writes only the game. Its Docker worker runs simulator, package and payload checks afterward. Use the Workshop's checked preview when available. Verify the actual frame, cue timing, package identity and final size for the build handed to the learner.

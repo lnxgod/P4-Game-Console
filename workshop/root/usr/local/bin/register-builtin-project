@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Register the bundled project before the desktop starts (never while it runs)."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import threading
+import uuid
+
+ROOT = '/workspace/P4-Game-Console'
+CODEX_HOME = Path('/config/.codex')
+STATE = CODEX_HOME / '.codex-global-state.json'
+
+
+def sidebar_project(state, project):
+    """Merge the installed desktop's project cache, preserving existing choices."""
+    projects = state.setdefault('local-projects', {})
+    project_id = next((key for key, value in projects.items()
+                       if ROOT in value.get('rootPaths', [])), project['id'])
+    if project_id not in projects:
+        projects[project_id] = {
+            'id': project_id, 'name': project['name'], 'rootPaths': [ROOT],
+            'createdAt': project['createdAt'] * 1000,
+            'updatedAt': project['updatedAt'] * 1000,
+        }
+    order = state.setdefault('project-order', [])
+    if project_id not in order:
+        order.insert(0, project_id)
+    # The desktop may already have a different local ID for this same checkout.
+    if project_id != project['id']:
+        mapping = state.setdefault('app-server-project-id-by-legacy-project-id-by-host', {})
+        mapping.setdefault('local:' + str(CODEX_HOME), {})[project_id] = project['id']
+    if state.get('selected-project') is None:
+        state['selected-project'] = {'type': 'local', 'projectId': project_id}
+    return state
+
+
+def atomic_write(path, data):
+    fd, temporary = tempfile.mkstemp(prefix=path.name + '.', dir=path.parent)
+    try:
+        with os.fdopen(fd, 'wb') as output:
+            output.write(data)
+            output.flush()
+            os.fsync(output.fileno())
+        os.replace(temporary, path)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def save_sidebar(project, path=STATE):
+    original = path.read_bytes() if path.exists() else None
+    state = json.loads(original) if original is not None else {}
+    before = json.dumps(state, sort_keys=True)
+    sidebar_project(state, project)
+    if json.dumps(state, sort_keys=True) == before:
+        return
+    if original is not None:
+        atomic_write(path.with_name('.codex-global-state.before-builtin-project.json'), original)
+    atomic_write(path, (json.dumps(state, separators=(',', ':')) + '\n').encode())
+
+
+def register():
+    if not Path(ROOT).is_dir():
+        raise RuntimeError('Built-in checkout is missing')
+    # Startup owns the state file. Refuse a manual run against a live desktop,
+    # which keeps its own in-memory state and could overwrite our merge.
+    for proc in Path('/proc').glob('[0-9]*/comm'):
+        try:
+            if proc.read_text().strip() == 'chatgpt':
+                raise RuntimeError('Run project registration before the desktop starts')
+        except FileNotFoundError:
+            pass
+    env = {**os.environ, 'HOME': '/config', 'CODEX_HOME': str(CODEX_HOME)}
+    process = subprocess.Popen(
+        ['/usr/lib/chatgpt/resources/codex', 'app-server'], cwd='/config', env=env,
+        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+        text=True, bufsize=1)
+    timer = threading.Timer(30, process.kill)
+    timer.daemon = True
+    timer.start()
+    sequence = 0
+
+    def rpc(method, params):
+        nonlocal sequence
+        sequence += 1
+        process.stdin.write(json.dumps({'id': sequence, 'method': method, 'params': params}) + '\n')
+        process.stdin.flush()
+        for line in process.stdout:
+            value = json.loads(line)
+            if value.get('id') != sequence:
+                continue
+            if 'error' in value:
+                raise RuntimeError(value['error'].get('message', 'Project registration failed'))
+            return value['result']
+        raise RuntimeError('Project API did not respond')
+
+    try:
+        rpc('initialize', {'clientInfo': {'name': 'codex_desktop_builtin_project', 'version': '1.1'},
+                           'capabilities': {'experimentalApi': True}})
+        process.stdin.write('{"method":"initialized"}\n')
+        process.stdin.flush()
+        cursor, project = None, None
+        while True:
+            page = rpc('project/list', {'limit': 100, 'cursor': cursor})
+            project = next((p for p in page['data'] if any(r['path'] == ROOT for r in p['roots'])), None)
+            cursor = page.get('nextCursor')
+            if project is not None or not cursor:
+                break
+        if project is None:
+            result = rpc('project/create', {
+                'idempotencyKey': str(uuid.uuid5(uuid.NAMESPACE_URL, 'https://github.com/lnxgod/P4-Game-Console#builtin')),
+                'name': 'P4-Game-Console', 'roots': [{'path': ROOT}]})
+            project = result['project']
+        save_sidebar(project)
+        print('Built-in Codex sidebar project ready: P4-Game-Console')
+    finally:
+        timer.cancel()
+        process.terminate()
+        try:
+            process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait()
+
+
+if __name__ == '__main__':
+    register()

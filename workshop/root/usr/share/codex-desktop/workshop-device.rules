@@ -1,0 +1,24 @@
+# An explicit learner request authorizes these bounded native device actions.
+# The root-owned client accepts no image, file, URL, offset or shell command;
+# the native service validates the checked game and connected device itself.
+prefix_rule(
+    pattern = ["/usr/local/bin/workshop-device", "status"],
+    decision = "allow",
+    justification = "Read the connected classroom console and current transfer status.",
+    match = ["/usr/local/bin/workshop-device status"],
+    not_match = ["/usr/bin/python3 /usr/local/bin/workshop-device status"],
+)
+prefix_rule(
+    pattern = ["/usr/local/bin/workshop-device", "install"],
+    decision = "allow",
+    justification = "Install the included Console OS after an explicit request, using the bounded native device checks.",
+    match = ["/usr/local/bin/workshop-device install", "/usr/local/bin/workshop-device install --port /dev/ttyACM0"],
+    not_match = ["/usr/bin/sudo /usr/local/bin/workshop-device install", "esptool write-flash 0 image.bin"],
+)
+prefix_rule(
+    pattern = ["/usr/local/bin/workshop-device", "send"],
+    decision = "allow",
+    justification = "Send the current checked game after an explicit request, using the bounded native device transport.",
+    match = ["/usr/local/bin/workshop-device send", "/usr/local/bin/workshop-device send --port /dev/ttyACM1"],
+    not_match = ["/usr/bin/env /usr/local/bin/workshop-device send", "/tmp/workshop-device send"],
+)

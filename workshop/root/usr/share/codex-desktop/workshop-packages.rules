@@ -1,0 +1,20 @@
+# User-authorized package installs on the native classroom laptop only.
+# The root-owned helper validates package names and an add-only signed Debian
+# package plan. This is not a general sudo, shell, apt or filesystem exemption.
+prefix_rule(
+    pattern = ["/usr/bin/sudo", "-n", "/usr/local/sbin/workshop-install-packages"],
+    decision = "allow",
+    justification = "Install a missing game-development package using the bounded classroom package helper.",
+    match = [
+        "/usr/bin/sudo -n /usr/local/sbin/workshop-install-packages libsdl2-dev",
+        "/usr/bin/sudo -n /usr/local/sbin/workshop-install-packages cmake ninja-build",
+        "/usr/bin/sudo -n /usr/local/sbin/workshop-install-packages --help",
+    ],
+    not_match = [
+        "/usr/bin/sudo -n apt-get install libsdl2-dev",
+        "/usr/bin/sudo -n /bin/sh",
+        "/usr/bin/sudo -E -n /usr/local/sbin/workshop-install-packages cmake",
+        "/usr/bin/sudo -n /tmp/workshop-install-packages cmake",
+        "/usr/bin/env /usr/bin/sudo -n /usr/local/sbin/workshop-install-packages cmake",
+    ],
+)

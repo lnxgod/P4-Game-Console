@@ -1,0 +1,23 @@
+#!/opt/codex-serial/bin/python3
+"""Run official esptool against the explicitly mapped browser board."""
+import sys
+sys.path.insert(0,'/usr/local/lib/codex-tools')
+import serial,esptool
+from esptool.loader import ESPLoader
+serial.protocol_handler_packages.insert(0,'codex_serial')
+original_usb=ESPLoader.get_usb_vid_pid
+original_reset=ESPLoader._construct_reset_strategy_sequence
+
+def usb_info(self):
+    info=getattr(self._port,'usb',None)
+    return (info.get('usbVendorId'),info.get('usbProductId')) if info is not None else original_usb(self)
+
+def reset_strategy(self,*args,**kwargs):
+    strategies=original_reset(self,*args,**kwargs)
+    if getattr(self._port,'usb',None) is not None:
+        strategies=tuple(s for s in strategies if type(s).__name__!='UnixTightReset')
+    return strategies
+ESPLoader.get_usb_vid_pid=usb_info
+ESPLoader._construct_reset_strategy_sequence=reset_strategy
+sys.argv[1:1]=['--port','webserial://esp32']
+esptool._main()

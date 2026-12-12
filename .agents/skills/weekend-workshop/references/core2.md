@@ -1,14 +1,48 @@
 # Core2 Workshop SDK
 
-When the learner chooses the little handheld, design for the original M5Stack Core2, 320 × 240 landscape, with a FACES GamePad. Match the controls to the game the learner described. For a two-action platformer, let the D-pad move, A jump and B perform a distinct action such as ringing a bell. Use Start to pause and resume. The game switcher owns held Select for returning to the library. Show the controls in the learner’s words and test moving while pressing each face button. Build their character, goal and win or lose rule into the playable loop. Change the starter art, name and rules to fit their idea.
+Follow the [Core2 with FACES skill](../../../../workshop/root/usr/share/codex-desktop/project-skills/core2-faces-game/SKILL.md) for the original ESP32 M5Stack Core2. This target uses the Workshop C++17 SDK and a prepared Games menu. On a provisioned station read `.agents/skills/core2-faces-game/SKILL.md` in the Workshop project. For missing or older guidance use the installed skill and tools in `/usr/share/codex-desktop/project-skills/core2-faces-game/`. Preserve local edits.
 
-Use the selected creation and its confirmed plan in the normal Workshop flow. `workshop-mission scaffold` sets up the owned game. Edit `core2/main/game.cpp` inside it. Keep shared art and sound definitions beside that file as headers. The same `game_update` and `game_draw` run on the laptop and Core2. Supply a real `game_check` that exercises the new game's controls, goals and restart. The shared 320 × 240 RGB565 canvas has clipped rectangles, a pixel buffer, text and RGB conversion. Use text scale 2 or larger for instructions, scores and other words a child needs to read on the Core2’s two-inch screen. Return a short tone in hertz from `game_update` when the game needs a sound cue.
+## Start from the selected game
 
-`workshop-mission check` builds and tests the desktop preview and original-ESP32 firmware. `workshop-mission capture --replay <file>` records native frames. In the laptop preview the arrow keys move, Space or Z presses A, X presses B, Enter presses Start, Tab presses Select, and Escape closes the window. Have the child play and tell you one thing to change. Save their version before the next iteration.
+After confirming the saved project, chat, target, owner and intent, run `workshop-mission begin-build` once or resume that build. Scaffold only a missing new creation. Keep Workshop's `game.json`, ID and credit. Match `game_title()` to the approved label.
 
-## Give the handheld a distinct feel
+- **New side-scrolling platformer.** After scaffold, run the SDK skill's `tools/new_scroller.py` command in a fresh scratch folder outside the game. Bring the generated headers into the owned `core2/main`. Reuse Froze's movement, jump buffer, ledge grace, camera, clipping and FACES adapter. Adapt the callbacks. Replace the exercise's hero, course, rules, art, cues, ending and tests with the child's idea. Leave the scratch manifest behind. Never ship Sky Courier or enable `FROZE_NATIVE`.
+- **Other new games.** Build the requested rules directly in the owned creation.
+- **Add Features, Remix and repairs.** Edit the selected source in place. For Remix use only Workshop's independent copy, preserving the parent. Keep existing work and test both the changed event and a familiar action. Never regenerate an existing game.
 
-- Tie animation to elapsed game time. Draw a clear idle silhouette, an immediate response to input, contact and a short recovery. Anchor feet or wheels to the ground and align the contact pose with the actual collision. A puzzle can highlight a valid destination, settle a piece and show a clear match. Keep the playfield legible beneath the effect. Check actual frames around that event and retry with the D-pad held.
-- This target has one short voice. Return a frequency once on a note onset and zero between notes. The board plays roughly 65 ms per trigger. Advance a small elapsed-time step sequencer, for example 150 ms per step with rests. Skip missed steps after a stall. Never delay the game or replay a backlog. Give a new action, progress and failure distinct rhythms. Prioritize those cues over music and resume the phrase on its next beat.
-- For music, write an original short call and answer suited to this world, vary the last bar on a repeat, and resolve at the goal. Avoid a permanent metronome. Check held buttons, sustained overlaps, pause, retry and exit for repeated or stale notes. Honor quiet play. Verify timing in the shared logic, then listen separately when an audio device is available.
-- For Weekend, use its supplied codingSettings. Add Features updates the selected game. Remix edits the new owned copy only. Preserve the other version, inspect the headless preview and let Weekend handle automatic verified delivery to a prepared Games menu. Do not launch a second installer. Press A to play the installed title and hold Select to return to Games.
+## Keep gameplay responsive
+
+Only `core2/main/game.cpp` compiles as game code. Put shared data in adjacent headers. Keep the five SDK callbacks together. The SDK owns both cores, polling, timing, display transfers and audio. Its target is about 33 ms per frame. Actual intervals vary.
+
+- Advance gameplay, animation, camera and cues in `game_update` using `Input.dt_ms` (1–100 ms). Retain fractional position. For action games, use bounded steps such as 8 ms, carry the remainder, check collisions each step and round only when projecting actors and scenery through the same camera.
+- Use `pressed` for edges. A launch button can arrive held without a press, and a tap can arrive after release. Latch presses until one tick consumes them. Use `held` for continuous movement. Test the D-pad with each action. Start pauses and resumes. Freeze gameplay while paused and clear stale inputs and cues on transitions. Held Select returns to Games.
+- Paint every pixel of the 320×240 RGB565 canvas on every `game_draw`, including pause. The SDK can alternate two buffers. Never rely on old pixels, retain the pointer, change state while drawing or upscale a smaller frame. Paint one opaque background, clip sprite runs, cull hidden objects and bound effects. Avoid frame-loop allocation, blocking and full-screen pixel math. Reduce optional layers first.
+- Use text scale 2 or larger. Return a single tone on onset and zero between notes. Each tone lasts about 65 ms. Give actions priority over music, skip missed beats and honor quiet play.
+
+## Review the integrated game
+
+In `game_check`, compare equal-time movement, collisions and rewards under steady and uneven updates. Include a 100 ms stall, a tap shorter than a tick, pause, a miss, recovery, the goal and retry with a direction held. Use a [bounded FACES replay](../../../../workshop/root/usr/share/codex-desktop/project-skills/core2-faces-game/SKILL.md#faces-replay-format) outside the game. Extend it through the busiest scene, finish and retry.
+
+For every Core2 build on the station, set `GAME` to the owned folder containing `core2/main/game.cpp` and save the replay as `.gamechangers/review.json`. Run the following from the Workshop project root, stopping to fix failures before continuing.
+
+```sh
+python3 .agents/skills/core2-faces-game/tools/review_motion.py "$GAME" .gamechangers/review.json
+workshop-mission check
+workshop-mission capture --replay .gamechangers/review.json
+workshop-mission preview
+```
+
+Fix guard violations, incomplete redraws and results that depend on draw frequency. Investigate `differentFrames`, unexpected still intervals, costly frames and repeated cues. Inspect the player at input, contact and recovery in the native captures. A moving background can hide a frozen player. Match the motion review and checked `sourceHash` in `design-plan.md`. Repeat after changes.
+
+Weekend preview is headless. Let Workshop verify automatic delivery. On the physical unit, press A to launch, test the busiest sequence, listen for stuck cues and hold Select to return. For on-device results, record the exact build, unit, scene, input sequence and serial evidence.
+
+## Offline checks
+
+From the repository root with Python 3.10+ and a C++17 compiler, set `GAME` and `REPLAY` to a public practice game directory and its FACES replay. Run the same host review without a station or device.
+
+```sh
+tools=workshop/root/usr/share/codex-desktop/project-skills/core2-faces-game/tools
+python3 "$tools/review_motion.py" "$GAME" "$REPLAY"
+```
+
+This measures host update and drawing work. Firmware checks, Workshop receipts, physical frame pacing, gamepad feel and audible quality require separate evidence.

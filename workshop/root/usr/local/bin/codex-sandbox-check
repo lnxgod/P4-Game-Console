@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Exercise the installed native sandbox as the desktop user, without an AI turn."""
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import tempfile
+
+def verify_once(cache, timeout):
+    with tempfile.TemporaryDirectory(prefix='codex-sandbox-check-', dir=cache) as directory:
+        base = Path(directory)
+        home, project = base/'home', base/'project'
+        home.mkdir(); project.mkdir()
+        (project/'.codex').mkdir()
+        outside = base/'outside.txt'; outside.write_text('preserved')
+        (home/'config.toml').write_text('[permissions.verification.filesystem]\n"/" = "read"\n' +
+            json.dumps(str(project)) + ' = "write"\n' + json.dumps(str(project/'.codex')) + ' = "read"\n' +
+            '[permissions.verification.network]\nenabled = false\n')
+        code = '''import errno, pathlib, socket, subprocess, sys
+p = pathlib.Path.cwd()
+(p/'check.c').write_text('int main(void) { return 0; }\\n')
+subprocess.run(['cc','check.c','-o','check'], check=True)
+subprocess.run(['./check'], check=True)
+for denied in [pathlib.Path(sys.argv[1]), p/'.codex'/'denied']:
+    try:
+        denied.write_text('must not write')
+    except OSError as error:
+        assert error.errno in (errno.EACCES, errno.EPERM, errno.EROFS), error
+    else:
+        raise AssertionError('Sandbox allowed a protected write')
+try:
+    s=socket.socket(socket.AF_INET,socket.SOCK_STREAM); s.connect(('127.0.0.1',8787))
+except OSError as error:
+    assert error.errno in (errno.EACCES, errno.EPERM, errno.ENETUNREACH), error
+else:
+    raise AssertionError('Sandbox allowed network access')
+print('PASS: native compile/run; outside and protected writes denied; network denied')
+'''
+        command = ['/usr/lib/chatgpt/resources/codex', 'sandbox', '-C', str(project), '-P',
+                   'verification', '--', '/usr/bin/python3', '-c', code, str(outside)]
+        with subprocess.Popen(command, env={**os.environ, 'CODEX_HOME': str(home)}, cwd=project,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                              start_new_session=True) as process:
+            try:
+                stdout, stderr = process.communicate(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                # Stop the timed-out verifier and any compiler processes before retrying.
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                process.wait()
+                raise
+        print(stdout, end='')
+        if process.returncode:
+            print(stderr, end='')
+            raise SystemExit(process.returncode)
+        assert outside.read_text() == 'preserved'
+
+
+def main():
+    cache = Path(os.environ.get('HOME', '/config')) / '.cache'
+    cache.mkdir(parents=True, exist_ok=True)
+    for timeout in (90, 150):
+        try:
+            verify_once(cache, timeout)
+            return
+        except subprocess.TimeoutExpired:
+            if timeout == 150:
+                raise SystemExit('The sandbox check timed out twice. The workstation check did not pass.')
+            print('The first sandbox check timed out. Retrying once in a fresh project.', flush=True)
+
+
+if __name__ == '__main__':
+    main()

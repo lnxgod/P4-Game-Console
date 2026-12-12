@@ -1,0 +1,346 @@
+"""Build/check one console maker game inside the private offline build sandbox."""
+from array import array
+import hashlib
+import json
+from pathlib import Path
+import resource
+import shlex
+import stat
+import subprocess
+import sys
+import tempfile
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import p4_maker_replay as replay
+import p4_maker_quality_capture as quality
+
+
+def run(*args, failure=replay.SimulationFailure):
+    with tempfile.TemporaryFile() as log:
+        result = subprocess.run(args, stdout=log, stderr=subprocess.STDOUT)
+        log.seek(0, 2)
+        size = log.tell()
+        log.seek(max(0, size - 16384))
+        tail = log.read().decode(errors='replace')
+        print(tail, flush=True)
+        if result.returncode:
+            lines = [line.strip() for line in tail.splitlines()]
+            for line in lines:
+                if 'relocation R_RISCV_' not in line:
+                    continue
+                if '__clz_tab' in line and ('_udivdi3.o' in line or '_umoddi3.o' in line):
+                    raise failure('The P4 linker rejected a 64-bit unsigned division/remainder helper '
+                                  '(R_RISCV_HI20, __clz_tab). Use a bounded uint32_t timer or counter for '
+                                  'animation, and apply division/modulo to the 32-bit value. Retain gameplay timing.')
+                # Toolchain prefixes can consume the entire diagnostic budget.
+                raise failure(line[line.index('relocation R_RISCV_'):][:290])
+            errors = [line for line in lines if 'error:' in line.lower() or 'undefined reference' in line.lower()]
+            if errors:
+                raise failure(' | '.join(line[:155] for line in errors[:2]))
+            markers = ('timed out', 'timeout ', 'runtime error', 'test failed', 'segmentation fault', 'bad-elf', 'failed:')
+            cause = next((line for line in lines if any(k in line.lower() for k in markers)),
+                         f'{Path(args[0]).name} returned {result.returncode}.')
+            raise failure(cause[:320])
+
+
+def check(slug, launcher):
+    build = Path('/tmp/host')
+    # Docker masks procfs, so a private PID namespace cannot mount it. ASan's
+    # leak scanner requires /proc; keep address/UB checks enabled, explicitly
+    # turning off just that scanner even when ASan cannot read its environment.
+    defaults = Path('/tmp/sanitizer.c')
+    defaults.write_text('const char *__asan_default_options(void){return "detect_leaks=0";}\n'
+                        'int __lsan_is_turned_off(void){return 1;}\n')
+    run('clang', '-c', defaults, '-o', '/tmp/sanitizer.o')
+    # Observe SDK drawing only in the host executable. Packaging still uses the
+    # original SDK and the identical, frozen game source without these hooks.
+    wraps = ['-Wl,--wrap='+name for name in
+             ('p4_draw_text', 'p4_draw_clear', 'p4_game_draw_standard_controls')]
+    run('clang', '-std=c11', '-O1', '-fsanitize=address,undefined',
+        '-fno-sanitize-recover=all', '-I/sdk/components/p4_game_api/include',
+        '-c', '/p4_maker_layout.c', '-o', '/tmp/layout.o')
+    run('cmake', '-S', '/sdk/tools/p4-game-host', '-B', build, '-G', 'Ninja',
+        '-DCMAKE_C_COMPILER=clang', '-DCMAKE_C_FLAGS=-fno-sanitize-recover=all',
+        '-DCMAKE_EXE_LINKER_FLAGS=/tmp/sanitizer.o', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON',
+        '-DP4_ALLOW_DRAFT_GAME=ON', '-DP4_GAME='+slug)
+    run('cmake', '--build', build, '--target', 'p4_game_host', '--parallel', '4',
+        failure=replay.NativeCompileFailure)
+    run('ctest', '--test-dir', build, '--output-on-failure', '--no-tests=error', '--timeout', '20', '-R', '^p4_game_host_smoke$')
+    game = Path('/sdk/games')/slug
+    phases, controller, probe = replay.load_plans(game)
+    cold = replay.cold_launch(game)
+    quality_plan = quality.load(game)
+    manifest = json.loads((game/'game.json').read_text())
+    title = manifest.get('title')
+    if cold is not None and 'save' not in (*manifest.get('required_capabilities', []),
+                                          *manifest.get('optional_capabilities', [])):
+        raise replay.GameplayFailure('The Tab5 opens its save service only for a cartridge requesting the save capability.')
+    if not isinstance(title, str) or not (title.isascii() and title.isprintable() and 1 <= len(title) <= 15):
+        raise replay.SimulationFailure('Give the cartridge a display title of 1 to 15 printable ASCII characters.')
+    Path('/tmp/plan.h').write_text(
+        'typedef struct {int phase,frames;unsigned buttons;int x,y,checkpoint;} step_t;\n'
+        + _plan_array('plan', phases) + _plan_array('controller_plan', controller)
+        + quality.header(quality_plan) + _cold_header(cold))
+
+    # The ordinary SDL smoke stays uninstrumented. Recompile just the same game
+    # translation units for the playtest, adding the read-only SDK text observer.
+    # Commands are generated by the pinned SDK CMake; game-authored build files
+    # are never evaluated. No shell interprets these arguments.
+    # Shadow only the game's normal presentation-header include. In particular,
+    # preserve font-implementation macros set before that include in game code.
+    include_root = Path('/tmp/layout-include')
+    (include_root/'p4').mkdir(parents=True)
+    header = Path('/p4_maker_layout.h').read_text()
+    (include_root/'p4/presentation.h').write_text(
+        header.replace('#include "p4/presentation.h"',
+                       '#include "/sdk/components/p4_game_api/include/p4/presentation.h"'))
+    sources = []
+    for entry in json.loads((build/'compile_commands.json').read_text()):
+        if Path(entry['file']).parent != game/'src':
+            continue
+        args = entry.get('arguments') or shlex.split(entry['command'])
+        output_index = args.index('-o') + 1
+        if 'p4_game_host.dir' not in Path(args[output_index]).parts:
+            continue
+        target = Path('/tmp')/f'layout-game-{len(sources)}.o'
+        args[output_index] = str(target)
+        args[1:1] = ['-I'+str(include_root)]
+        run('cmake', '-E', 'chdir', entry['directory'], *args,
+            failure=replay.NativeCompileFailure)
+        sources.append(target)
+    if not sources or len(sources) != len(list((game/'src').glob('*.c'))):
+        raise ValueError('Host objects for the selected game are missing.')
+    run('clang', '-std=c11', '-O1', '-Wall', '-Wextra', '-Werror', '-fsanitize=address,undefined',
+        '-fno-sanitize-recover=all', '-I/tmp', '-I/sdk/components/p4_game_api/include',
+        '-include', '/p4_maker_layout.h',
+        '-I/sdk/components/p4_game_save/include', '-I/sdk/components/p4_cp437/include',
+        '-DGAME_ENTRY=p4_'+slug+'_game', '-DGAME_ID="org.p4console.'+slug+'"', '-DGAME_LAUNCHER='+launcher+'U',
+        '-DGAME_TITLE='+json.dumps(title),
+        '/driver.c', '/tmp/sanitizer.o', '/tmp/layout.o', *sources, *wraps,
+        '-Wl,--start-group', *build.rglob('lib*.a'),
+        '-Wl,--end-group', '-lm', '-o', '/tmp/playtest')
+    observations = playtest(probe, phases, controller, replay.action_probe(game), cold)
+    quality.emit(quality_plan, Path('/tmp/active'),
+                 lambda index: run_trial('quality-'+str(index), 100+index), observations,
+                 {'step_fields':['ticks','buttons_bitmask','touch_x','touch_y'],
+                  'primary':phases,'controller':controller})
+    return observations
+
+
+def _plan_array(name, phases):
+    lines = []
+    for phase, steps in enumerate([*phases.values(), phases['action']]):
+        for frames, buttons, x, y in steps:
+            lines.append(f'{{{phase},{frames},{buttons},{x},{y},0}}')
+        lines.append(f'{{{phase},2,0,-1,-1,1}}')  # Release controls before each observation.
+    return 'static const step_t ' + name + '[]={' + ','.join(lines) + '};\n'
+
+
+def _cold_header(cold):
+    if cold is None:
+        return ''
+    lines = ['#define COLD_SAVE_PLAN 1']
+    for name in ('earn', 'inspect'):
+        rows = ['{0,%d,%d,%d,%d,0}' % step for step in cold[name]]
+        lines.append(f'#define COLD_{name.upper()}_COUNT {len(rows)}')
+        lines.append(f'static const step_t cold_{name}[]={{' + (','.join(rows) or '{0}') + '};')
+    return '\n'.join(lines) + '\n'
+
+
+def _limits():
+    resource.setrlimit(resource.RLIMIT_FSIZE, (4 * 1024 * 1024, 4 * 1024 * 1024))
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+
+
+def _checkpoint(path, size):
+    if path.is_symlink() or not path.exists() or not stat.S_ISREG(path.stat().st_mode) or path.stat().st_size != size:
+        raise replay.GameplayFailure('The game exited before producing every required native frame.')
+    with path.open('rb') as file:
+        data = file.read(size + 1)
+    if len(data) != size:
+        raise replay.GameplayFailure('A native checkpoint changed size.')
+    return data
+
+
+def _observe(data, probe, *, opening=False, action_probe=None):
+    pixels = array('H')
+    pixels.frombytes(data)
+    if sys.byteorder != 'little':
+        pixels.byteswap()
+    def count(region):
+        x, y, width, height, color, _ = region
+        return sum(pixels[row*768+x:row*768+x+width].count(color) for row in range(y, y+height))
+    if not opening and pixels.count(pixels[0]) == len(pixels):
+        raise replay.GameplayFailure('A checkpoint rendered a blank frame.')
+    observation = {'sha256': hashlib.sha256(data).hexdigest(), 'probePixels': count(probe)}
+    if action_probe is not None:
+        observation['actionPixels'] = count(action_probe)
+    return observation
+
+
+def run_trial(name, omit, *, snapshot=None):
+    folder = Path('/tmp')/name
+    folder.mkdir()
+    if snapshot is not None:
+        (folder/'cold-save.bin').write_bytes(snapshot)
+    log = folder/'trial.log'
+    try:
+        with log.open('wb') as output:
+            subprocess.run(['/tmp/playtest', str(omit)], cwd=folder, stdin=subprocess.DEVNULL, stdout=output,
+                           stderr=output, check=True, timeout=35, preexec_fn=_limits)
+    except subprocess.TimeoutExpired:
+        raise replay.GameplayFailure('The native playthrough timed out.') from None
+    except subprocess.CalledProcessError:
+        with log.open('rb') as file:
+            file.seek(max(0, log.stat().st_size-2048))
+            diagnostic = next((line[17:200] for line in file.read().decode(errors='replace').splitlines()
+                               if line.startswith('Playtest failed: ')), 'Game or sanitizer returned an error.')
+        raise replay.GameplayFailure(diagnostic) from None
+    if _checkpoint(folder/'finished', 21) != b'back and stop passed\n':
+        raise replay.GameplayFailure('No normal Back and stop were observed.')
+    return folder
+
+
+def _cold_evidence(plan, run=run_trial):
+    earned = run('cold-earned', -5)
+    snapshot = earned/'cold-save.bin'
+    if snapshot.is_symlink() or not snapshot.is_file() or not 256 < snapshot.stat().st_size <= 256+16384:
+        raise replay.GameplayFailure('Cold launch requires a bounded committed AUTO save for this game.')
+    payload = _checkpoint(snapshot, snapshot.stat().st_size)
+    observations = {}
+    for name, folder in (('empty', run('cold-empty', -7)), ('restored', run('cold-restored', -6, snapshot=payload))):
+        frame = _checkpoint(folder/'frame-1.rgb565', 768*480*2)
+        observations[name] = _observe(frame, plan['probe'], opening=True)
+    minimum = plan['probe'][-1]
+    if not observations['empty']['probePixels'] < minimum <= observations['restored']['probePixels']:
+        raise replay.GameplayFailure('Cold launch did not distinguish saved progress from a fresh install. '
+            'Load the AUTO launch snapshot and probe the actual earned value after identical inspection inputs.')
+    return {'slot': 'AUTO', 'verified': True, 'snapshotSha256': hashlib.sha256(payload).hexdigest(),
+            'visibleProbe': list(plan['probe']), 'earnTicks': sum(row[0] for row in plan['earn']),
+            'inspectTicks': sum(row[0] for row in plan['inspect']), **observations}
+
+
+def trial(name, omit, probe, action_probe=None):
+    folder = run_trial(name, omit)
+    labels = ('opening', *replay.PHASES, 'repeatAction')
+    return {label: _observe(_checkpoint(folder/f'frame-{index}.rgb565', 768*480*2), probe, opening=(index == 0), action_probe=action_probe)
+            for index, label in enumerate(labels)}
+
+
+def _check_controls(name, observations, minimum):
+    for phase in replay.PHASES:
+        if (observations[phase]['probePixels'] >= minimum) != (phase == 'outcome'):
+            raise replay.GameplayFailure(f'The {name} playthrough failed at {phase}. Check the controls and restart.')
+    if observations['repeatAction']['sha256'] == observations['restart']['sha256']:
+        raise replay.GameplayFailure(f'The {name} replay did not visibly resume play after restart.')
+
+
+def _check_action(name, observations, minimum):
+    for phase in ('start', 'action', 'restart', 'repeatAction'):
+        observed = observations[phase]['actionPixels']
+        expected = phase in ('action', 'repeatAction')
+        if (observed >= minimum) != expected:
+            direction = 'at least' if expected else 'below'
+            raise replay.GameplayFailure(
+                f'The {name} action_probe had {observed} matching pixels at {phase}; expected {direction} '
+                f'{minimum}. Check the real progress display, independent action order and restart.')
+
+
+def _frame_count(phases):
+    return sum(row[0] for rows in (*phases.values(), phases['action']) for row in rows) + 10
+
+
+def playtest(probe, phases, controller, action_probe=None, cold=None):
+    actual = trial('active', -1, probe, action_probe)
+    repeated = trial('relaunch', -4, probe, action_probe)
+    if actual != repeated:
+        raise replay.GameplayFailure('Fresh launch with alternating framebuffers changed a checkpoint. '
+                                    'Render the complete frame into the pixels and stride supplied on each call.')
+    minimum = probe[-1]
+    for phase in ('start', 'action', 'outcome', 'restart'):
+        observed = actual[phase]['probePixels']
+        if (observed >= minimum) != (phase == 'outcome'):
+            counts = ', '.join(f"{name}={actual[name]['probePixels']}" for name in replay.PHASES)
+            raise replay.GameplayFailure(f'At {phase} the outcome region had {observed} matching pixels '
+                                  f'(threshold {minimum}). Counts by phase: {counts}. '
+                                  'Check the real result, coordinates, color and input timing.')
+    no_action = trial('without-action', 1, probe, action_probe)
+    if (actual['action']['sha256'] == no_action['action']['sha256']
+            or no_action['outcome']['probePixels'] >= minimum):
+        raise replay.GameplayFailure('Omitting the action did not change its visible effect and prevent the declared outcome.')
+    no_restart = trial('without-restart', 3, probe, action_probe)
+    if no_restart['restart']['probePixels'] < minimum:
+        raise replay.GameplayFailure('The outcome disappeared without the restart input.')
+    no_repeat = trial('without-repeated-action', 4, probe, action_probe)
+    if actual['repeatAction']['sha256'] == no_repeat['repeatAction']['sha256']:
+        raise replay.GameplayFailure('The player could not visibly perform the action again after restarting.')
+    touch = trial('touch-only', -2, probe, action_probe)
+    _check_controls('touchscreen-only', touch, minimum)
+    pad = trial('controller-only', -3, probe, action_probe)
+    _check_controls('controller-only', pad, minimum)
+    progress = {}
+    if action_probe is not None:
+        action_minimum = action_probe[-1]
+        for name, observations in (('primary', actual), ('touchscreen-only', touch), ('controller-only', pad)):
+            _check_action(name, observations, action_minimum)
+        missing = no_action['action']['actionPixels']
+        if missing >= action_minimum:
+            raise replay.GameplayFailure(
+                f'The without-action action_probe had {missing} matching pixels; expected below {action_minimum}. '
+                'The progress display must depend on the omitted player action.')
+        progress = {'actionProbe': list(action_probe), 'actionProbeVerified': True,
+                    'touchOnlyActionPixels': touch['action']['actionPixels'],
+                    'controllerOnlyActionPixels': pad['action']['actionPixels'],
+                    'withoutActionProgressPixels': missing}
+    layout = _checkpoint(Path('/tmp/active/layout-evidence'), 12)
+    layout_counts = [int.from_bytes(layout[i:i+4], 'little') for i in (0, 4, 8)]
+    report = {
+        'titleLayoutAudit': dict(zip(('frames', 'matchingTitleDraws', 'framesWithStandardControls'), layout_counts)),
+        **progress,
+        'framesPerTrial': _frame_count(phases), 'controllerFrames': _frame_count(controller), 'trials': 7,
+        'touchOnlyResultPixels': touch['outcome']['probePixels'], 'controllerOnlyResultPixels': pad['outcome']['probePixels'],
+        'size': [768, 480], 'backAndStop': True,
+        'mixedAudioPeak': int.from_bytes(_checkpoint(Path('/tmp/active/audio-peak'), 2), 'little'),
+        'relaunchMatched': True, 'rotatingFramebuffersMatched': True, 'checkpoints': actual,
+        'withoutActionResultPixels': no_action['outcome']['probePixels'],
+        'withoutRestartResultPixels': no_restart['restart']['probePixels'],
+        'withoutRepeatedAction': no_repeat['repeatAction']['sha256']}
+    if cold is not None:
+        report['coldLaunchSave'] = _cold_evidence(cold)
+    print('P4_MAKER_PLAYTEST ' + json.dumps(report, sort_keys=True), flush=True)
+    return report
+
+
+def package(slug, compiler):
+    game = Path('/sdk/games')/slug
+    # Use a fresh private build directory. The read-only SDK owns this script and all build logic.
+    compiler = Path(compiler)
+    run(sys.executable, '/sdk/scripts/build-game-package.py', '--manifest', game/'game.json',
+        '--compiler', compiler, '--strip', compiler.with_name('riscv32-esp-elf-strip'),
+        '--output', '/tmp/checked.P4G', '--allow-dev')
+    Path('/out/game.P4G').write_bytes(Path('/tmp/checked.P4G').read_bytes())
+
+
+def verify():
+    run('clang', '-O2', '-I/sdk/components/p4_game_package/include', '-I/sdk/components/p4_game_api/include',
+        '-I/sdk/components/p4_cp437/include', '/sdk/components/p4_game_package/src/game_package.c',
+        '/sdk/components/p4_game_api/src/game_runtime.c', '-ffunction-sections', '-Wl,--gc-sections',
+        '/p4_maker_cartridge.c', '-o', '/tmp/cartridge-check')
+    run('/tmp/cartridge-check', '/out/game.P4G')
+
+
+if __name__ == '__main__':
+    phase, slug, launcher, compiler = sys.argv[1:]
+    try:
+        if phase == 'check':
+            check(slug, launcher)
+        elif phase == 'package':
+            package(slug, compiler)
+        elif phase == 'verify':
+            verify()
+        else:
+            raise ValueError('Unknown build phase.')
+    except ValueError as error:
+        print('P4_MAKER_CHECK_FAILED ' + str(error)[:350], file=sys.stderr)
+        raise SystemExit(getattr(error, 'exit_code', replay.SimulationFailure.exit_code)) from None

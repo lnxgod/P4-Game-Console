@@ -1,0 +1,9 @@
+#!/usr/bin/with-contenv bash
+set -euo pipefail
+mkdir -p /config/.local/state/codex-desktop
+rm -f /config/.codex/ipc/sandbox-ready
+if s6-setuidgid abc /usr/bin/python3 /usr/local/bin/codex-sandbox-check > /config/.local/state/codex-desktop/sandbox-check.log 2>&1; then
+    touch /config/.codex/ipc/sandbox-ready
+else
+    echo 'Codex command sandbox is unavailable. Check the configured seccomp profile and sandbox-check.log.' >&2
+fi

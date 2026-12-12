@@ -1,0 +1,41 @@
+{
+  "bases": {
+    "patrol-garden": {
+      "bytes": 315336,
+      "descriptor_launcher_offset": 304640,
+      "profile_offset": 272524,
+      "sha256": "e449be808e5fbb3b4331ff28ea0b8de45f76d66450fa9418e448f33e3d9b319c"
+    },
+    "patrol-ocean": {
+      "bytes": 315324,
+      "descriptor_launcher_offset": 304628,
+      "profile_offset": 272512,
+      "sha256": "12b7ce28cfbaff4bfe5101228eeae9ed954ddba6f0eba0b434baf8c5e5d11373"
+    },
+    "patrol-space": {
+      "bytes": 315340,
+      "descriptor_launcher_offset": 304644,
+      "profile_offset": 272528,
+      "sha256": "b4b62c4f8cfbde96f6787e573ce1d737c91a3a74b7e9bd5e2a34b15b94970580"
+    },
+    "rally-garden": {
+      "bytes": 441556,
+      "descriptor_launcher_offset": 430796,
+      "profile_offset": 398500,
+      "sha256": "2beceb2198c611819b0366b34c5bf7267c511dcf3fca9c09f1b3ce58d0ba2691"
+    },
+    "rally-ocean": {
+      "bytes": 441836,
+      "descriptor_launcher_offset": 431076,
+      "profile_offset": 398780,
+      "sha256": "0c52bce7ef6322e3693775052f1f15c809901d43bffe9d428a5612508ec59f6d"
+    },
+    "rally-space": {
+      "bytes": 441464,
+      "descriptor_launcher_offset": 430704,
+      "profile_offset": 398408,
+      "sha256": "86fe12cdc2de24c4db5b04b82a413d8a9a7ab0bc30e0a7e394c5104dff064675"
+    }
+  },
+  "version": 1
+}

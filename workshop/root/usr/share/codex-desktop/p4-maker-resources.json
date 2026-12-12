@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "path": "/usr/share/codex-desktop/project-skills/tab5-arcade-design/SKILL.md"
+    },
+    {
+      "path": "/usr/share/codex-desktop/project-skills/tab5-arcade-design/references/restricted-workshop.md"
+    },
+    {
+      "path": "/usr/share/codex-desktop/project-skills/tab5-arcade-design/references/starter-patterns.md"
+    },
+    {
+      "path": "/usr/share/codex-desktop/project-skills/tab5-cartridge-assets/SKILL.md"
+    },
+    {
+      "path": "/usr/share/codex-desktop/project-skills/tab5-cartridge-assets/references/packing.md"
+    },
+    {
+      "path": "/usr/share/codex-desktop/mission-one/artwork.json"
+    },
+    {
+      "path": "/usr/share/codex-desktop/mission-one/convert_art.py"
+    },
+    {
+      "path": "/usr/share/codex-desktop/mission-one/launcher.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/mission-one/rules_test.c"
+    },
+    {
+      "path": "/usr/share/codex-desktop/mission-one/sprites.h"
+    },
+    {
+      "path": "/usr/share/codex-desktop/mission-one/sprites.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/mission-one/starter.c"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/assets/artwork.json"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/assets/boost-star.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/assets/bubble.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/assets/crate.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/assets/ember.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/assets/harbor.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/assets/jelly.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/assets/launcher.p4i"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/assets/launcher.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/assets/raccoon.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/assets/rivals.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/src/rally_art.h"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/src/rally_audio.h"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/src/rally_harbor.h"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/src/rally_items.h"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/src/rally_pixels.h"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/tests/rally_audio_test.h"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/files/tools/pack_rally_art.py"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/rules_test.c"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/track-racer/starter.c"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/arcade-shooter/README.md"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/arcade-shooter/rules_test.c"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/arcade-shooter/starter.c"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/side-scroller/README.md"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/side-scroller/files/assets/artwork.json"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/side-scroller/files/assets/courier-atlas.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/side-scroller/files/assets/launcher.p4i"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/side-scroller/files/assets/launcher.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/side-scroller/files/assets/skyline.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/side-scroller/files/src/hop_pixels.h"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/side-scroller/files/tools/pack_hop_art.py"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/side-scroller/rules_test.c"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/side-scroller/starter.c"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/side-scroller/files/src/hop_art.h"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/side-scroller/files/src/mail_level.h"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/arcade-shooter/files/assets/artwork.json"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/arcade-shooter/files/assets/launcher-source.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/arcade-shooter/files/assets/launcher.p4i"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/arcade-shooter/files/assets/nebula.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/arcade-shooter/files/assets/patrol-atlas.png"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/arcade-shooter/files/src/patrol_backdrop.h"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/arcade-shooter/files/src/patrol_sprites.h"
+    },
+    {
+      "path": "/usr/share/codex-desktop/tutorials/foundations/arcade-shooter/files/tools/pack_patrol_art.py"
+    },
+    {
+      "path": "/usr/share/codex-desktop/project-skills/esp32-game-art/SKILL.md",
+      "sha256": "3a9f006287d5ffc8a73a780c4f75110c4cd11b638f76f9847f5931c455c45920"
+    },
+    {
+      "path": "/usr/share/codex-desktop/project-skills/esp32-test-game/SKILL.md",
+      "sha256": "c1abeb3a912a7be5e269f61ffbe855c60625184e84b0f8941454f0d37683e281"
+    },
+    {
+      "path": "/usr/share/codex-desktop/project-skills/esp32-add-game/SKILL.md",
+      "sha256": "9e27f9a819965bf3706bbf40a068d989e8ccb3f34705b0e969be345ba2080d2a"
+    },
+    {
+      "path": "/usr/share/codex-desktop/project-skills/esp32-make-game/SKILL.md",
+      "sha256": "2a8fd6ae633e89d7cf3e1b334271abe5f1ddfc61260208692d0fd0b34ec91344"
+    }
+  ]
+}

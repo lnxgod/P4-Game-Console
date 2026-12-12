@@ -1,0 +1,69 @@
+#!/opt/p4-install/bin/python
+"""Install the offline GameChangers game menu on an original M5Stack Core2."""
+import argparse
+import os
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+import tempfile
+from zipfile import ZipFile
+
+
+KIT = Path('/usr/share/codex-desktop/weekend-event/staff/core2-demo-kit.zip')
+TOOLS = Path('/usr/lib/gamechangers-weekend-arcade/lib/core2_switcher_usb.py')
+MEMBERS = ('prepare-core2-switcher.py', 'core2_board.py', 'core2-switcher.bin', 'firmware.json')
+
+
+def run(args):
+    import esptool
+    from serial.tools.list_ports import comports
+
+    if esptool.__version__ != '4.12.0':
+        raise ValueError('The Workshop image requires its bundled esptool 4.12.0.')
+    tools = runpy.run_path(str(TOOLS))
+    if args.check:
+        port = None
+    elif args.port:
+        port = args.port
+    else:
+        choices = tools['usb_port_choices'](comports())
+        if args.interactive:
+            print('Connect the original Core2 with a USB data cable. Its existing software will be backed up before installing the Games menu.')
+            port = tools['choose']('Core2 USB port', choices)
+        else:
+            for label, _ in choices:
+                print(label)
+            print('Run gamechangers-prepare-core2 --port PORT to prepare the connected Core2.'
+                  if choices else 'No USB serial port found. Connect the Core2 with a USB data cable.')
+            return
+
+    with tempfile.TemporaryDirectory(prefix='core2-setup-') as directory, ZipFile(KIT) as archive:
+        work = Path(directory)
+        for name in MEMBERS:
+            (work / name).write_bytes(archive.read(name))
+        setup = work / 'prepare-core2-switcher.py'
+        if args.check:
+            image = runpy.run_path(str(setup))['checked_kit'](work)
+            print(f'Core2 switcher firmware verified ({len(image):,} bytes). USB tools ready.')
+            return
+        state = Path(os.environ.get('XDG_STATE_HOME') or Path.home() / '.local/state')
+        backups = state / 'gamechangers/core2-backups'
+        subprocess.run([sys.executable, str(setup), '--port', port, '--backups', str(backups)], check=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    actions = parser.add_mutually_exclusive_group()
+    actions.add_argument('--port', help='Prepare the Core2 at this USB serial port.')
+    actions.add_argument('--check', action='store_true', help='Check the kit and tools without accessing a device.')
+    actions.add_argument('--interactive', action='store_true', help='Choose a connected Core2 in a terminal.')
+    args = parser.parse_args()
+    try:
+        run(args)
+    except (OSError, ValueError, ImportError, KeyError, subprocess.CalledProcessError) as error:
+        print(str(error), file=sys.stderr)
+        sys.exit(1)
+    finally:
+        if args.interactive and sys.stdin.isatty():
+            input('Press Enter to close. ')

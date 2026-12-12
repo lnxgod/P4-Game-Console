@@ -1,0 +1,18 @@
+{
+  "openssh-server": {
+    "version": "1:10.0p1-7+deb13u4",
+    "sha256": "b4a02524fd2be375624d917ee8102a16567e9e8dd786b41c35e22360cdd37f9d"
+  },
+  "openssh-client": {
+    "version": "1:10.0p1-7+deb13u4",
+    "sha256": "8fff343654f86c3b3266f94cd338c7b4da2e386da029327815118ea00bce03b9"
+  },
+  "libwrap0": {
+    "version": "7.6.q-36",
+    "sha256": "cde12afa15d6b1556c5e0564d22edf3b99e6b8fa94c59ccd8b8eebbb62dc19ec"
+  },
+  "libwtmpdb0": {
+    "version": "0.73.0-3+deb13u1",
+    "sha256": "8d6bc1c961d734da58b2d4c35b0a3cd6ad2fe81655bd982c655a97c2255b1c9b"
+  }
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+if [ "$1" = purge ]; then
+    deb-systemd-helper purge gamechangers-weekend-arcade.service gamechangers-weekend-seat.service >/dev/null
+fi
+if [ -d /run/systemd/system ] && ! systemd-detect-virt --chroot --quiet; then systemctl daemon-reload; fi

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101525">
+  <title>Weekend Arcade · GameChangers</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/laptop.css">
+  <link rel="stylesheet" href="/play/arcade.css">
+  <script type="module" src="/laptop.js"></script>
+</head>
+<body>
+<header><a href="http://127.0.0.1:3001/" class="brand">← Workshop</a><strong>Weekend Arcade</strong></header>
+<main id="designer">
+  <section class="poster" data-view="studio" aria-label="Game artwork">
+    <img id="art" src="/arcade-star.webp" alt="">
+    <div class="poster-foot"><span id="poster-title">Weekend Arcade</span></div>
+  </section>
+  <section class="workspace" aria-label="Design a game">
+    <div class="step">5-minute AI workshop</div>
+    <h1 id="design-title">Make your arcade game.</h1>
+    <p id="design-tip">Tell your helper what you want to make. Together you’ll choose what players do, what the world looks like, and what to call your game.</p>
+    <div id="how-to-design" class="tools"><button id="call-agent" type="button" disabled class="primary">Talk to my agent</button><div id="saved-ideas" class="version-list" hidden><h3>Saved game plans</h3><div id="saved-idea-buttons"></div></div></div>
+    <div id="calling" hidden><div class="step">Live voice</div><h2 id="call-title" tabindex="-1">Your game helper</h2><p id="call-state" role="status" aria-live="polite"></p><audio id="voice-output" autoplay></audio><div class="tools"><button type="button" id="play-voice" hidden>Turn on helper sound</button><button type="button" id="mute" aria-pressed="false">Mute mic</button><button type="button" id="finish-plan" class="primary" disabled>Build It Now</button><button type="button" id="end">End call</button></div></div>
+<section id="open-idea" aria-labelledby="open-title" hidden>
+  <h2 id="open-title" tabindex="-1">Your game idea</h2>
+  <p id="open-brief" class="idea-brief"></p><p id="open-tip"></p>
+  <div class="tools">
+    <button id="workshop-build" class="primary" type="button" hidden>Build It Now</button>
+    <a id="workshop-link" class="idea-action" hidden>Open Workshop</a>
+    <button id="return-to-interview" type="button">Talk about my idea</button>
+    <a id="save-idea" class="idea-action" download="my-game-idea.txt">Save my idea</a>
+    <button id="leave-open" type="button">New Game</button>
+  </div><p id="open-status" class="status" role="status"></p>
+</section>
+    <div id="retry-build" hidden><h2>We saved your idea.</h2>
+      <button id="retry" class="primary" type="button">Try build again</button>
+      <button id="new-interview" type="button">Start a new interview</button>
+    </div>
+    <button id="back-to-game" type="button" hidden>Back to my game</button>
+    <p id="status" class="status" role="status"></p>
+    <section id="build-progress" aria-label="Game in progress" hidden>
+      <span id="build-stage" role="status"></span>
+      <div>Elapsed <time id="build-clock" role="timer" datetime="PT0S">0:00</time></div>
+    </section>
+    <section id="shelf" hidden><h2>Saved on this laptop</h2><div id="library"></div></section>
+  </section>
+</main>
+<section id="player-screen" hidden aria-label="Play your arcade game">
+  <div class="player-bar"><div><p id="credit"></p><h2 id="game-name"></h2></div><div class="player-actions"><button type="button" id="change-game">Change my game</button><button type="button" id="next-player">New Game</button></div></div>
+  <div id="game-area"></div>
+  <nav id="versions" class="version-list" aria-label="Versions of this game" hidden><h3>Play another version</h3><div id="version-buttons"></div></nav>
+  <p id="reflection"></p>
+  <div id="share-controls" hidden>
+    <button id="share-game" type="button">Share to class store</button>
+    <span id="share-status" role="status"></span>
+  </div>
+</section>
+</body></html>

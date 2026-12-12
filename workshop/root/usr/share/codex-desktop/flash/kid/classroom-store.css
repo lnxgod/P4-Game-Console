@@ -1,0 +1,61 @@
+#classroom-store ul {
+  padding: 0;
+  list-style: none;
+}
+
+#classroom-store li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  border-top: 1px solid var(--kid-line);
+  padding: 0.8rem 0;
+}
+
+#classroom-store li small {
+  margin-inline-start: 0.6rem;
+}
+
+#classroom-store li p {
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.classroom-store-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#classroom-store .classroom-store-play {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.35rem 1rem;
+  border-radius: 0.55rem;
+  border: 2px solid currentColor;
+  color: var(--kid-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+#classroom-store .classroom-store-play:hover {
+  text-decoration: underline;
+}
+
+#classroom-store dialog {
+  max-width: min(34rem, 92vw);
+  background: var(--kid-panel);
+  color: var(--kid-ink);
+}
+
+#classroom-store label input {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+}
+
+#classroom-store [hidden] {
+  display: none;
+}

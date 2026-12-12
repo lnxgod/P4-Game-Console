@@ -1,0 +1,36 @@
+#!/bin/bash
+# Lab-only, uses the same X server, DBus, app and media as the existing session.
+set -euo pipefail
+set_property() {
+  xfconf-query -c xfwm4 -p "/general/$1" -s "$3" 2>/dev/null ||
+  xfconf-query -c xfwm4 -p "/general/$1" -n -t "$2" -s "$3"
+}
+set_property theme string GameChangers
+set_property title_font string 'DejaVu Sans Bold 22'
+set_property button_layout string '|MC'
+set_property workspace_count int 1
+set_property borderless_maximize bool false
+set_property titleless_maximize bool false
+# Native voice uses an ARGB window. Without a compositor its transparent area
+# becomes a black rectangle and overlapping windows can leave stale pixels.
+set_property use_compositing bool true
+set_property show_frame_shadow bool false
+set_property show_popup_shadow bool false
+set_property show_dock_shadow bool false
+set_property unredirect_overlays bool false
+set_property focus_new bool true
+set_property click_to_focus bool true
+set_property raise_on_click bool true
+set_property cycle_workspaces bool false
+set_property wrap_workspaces bool false
+set_property wrap_windows bool false
+set_property double_click_action string maximize
+set_property easy_click string Alt
+# No xfdesktop, xfce4-panel, settings daemon, terminal launcher or root menu.
+xfwm4 --replace --compositor=on &
+wm_pid=$!
+/usr/bin/python3 /usr/local/bin/codex-kid-window-fit &
+rules_pid=$!
+trap 'kill "$rules_pid" 2>/dev/null || true' EXIT
+trap 'kill "$wm_pid" "$rules_pid" 2>/dev/null || true' TERM INT
+wait "$wm_pid"

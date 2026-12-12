@@ -1,0 +1,16 @@
+#!/opt/codex-serial/bin/python3
+"""Read connection state or record a finding; never open/reset the board."""
+import argparse,json,sys
+sys.path.insert(0,'/usr/local/lib/codex-tools')
+from codex_serial.protocol_webserial import request
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--connection',help='Exact connectionId that produced the finding')
+parser.add_argument('--remember',help='Verified finding to remember for this connection')
+args=parser.parse_args()
+if (args.connection is None) != (args.remember is None):
+    parser.error('--connection and --remember must be used together')
+try:
+    result=request('note',{'connectionId':args.connection,'text':args.remember}) if args.remember is not None else request('status')
+    print(json.dumps(result,indent=2))
+except Exception as error:
+    parser.exit(1,str(error)+'\n')

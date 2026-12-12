@@ -1,0 +1,11 @@
+{
+  "generator": "built-in ImageGen",
+  "date": "2026-10-10",
+  "source": "sprites.png",
+  "sha256": "f36f7e790871657ef1f66d8321117ba07379bc247988450ef6b21a5c2bc10ffb",
+  "conversion": "scripts/pack-mission-art.py; 112px cart, 64px drops; alpha >=128, RGB565 colorkey 0xf81f",
+  "prompt": "Use case: stylized-concept. Asset type: sprite atlas for a cheerful beginner's treasure-catching arcade game on a Tab5 tablet. Create ONE transparent PNG, square 1024x1024, exactly four equal 512x512 cells in a 2x2 grid. In each cell, one large isolated readable flat colorful cartoon game sprite centered with at least 64px transparent padding. Top-left: a friendly turquoise little hover-cart/basket, open gold rim at top, two rounded hover pods at bottom, facing viewer, able to catch treasures. Top-right: bright golden five pointed star treasure, expressive tiny happy eyes, crisp silhouette. Bottom-left: luminous pink faceted diamond gem treasure, crisp silhouette. Bottom-right: chunky dark purple meteor rock hazard with a bright coral warning outline, harmless cartoon appearance. Consistent clean vector-like painted illustration, bold silhouettes, minimal highlights, no shadows beyond silhouettes. Truly transparent background. No text, no numbers, no grid lines, no extra objects, no watermark. Sprites must each be wholly contained in their own cell for deterministic slicing.",
+  "packedSpriteBytes": 49664,
+  "actualSourceSize": "1280x1280",
+  "regenerate": "python3 tools/convert_art.py --assets assets; copy assets/sprites.h to src/sprites.h; run scripts/pack-game-icon.py for assets/launcher.png"
+}

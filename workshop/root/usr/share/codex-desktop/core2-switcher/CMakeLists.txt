@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+set(IDF_TARGET esp32)
+set(COMPONENTS main)
+set(PROJECT_VER "1.0")
+set(EXTRA_COMPONENT_DIRS "$ENV{CORE2_M5_DRIVERS}/M5Unified" "$ENV{CORE2_M5_DRIVERS}/M5GFX")
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(core2_switcher)

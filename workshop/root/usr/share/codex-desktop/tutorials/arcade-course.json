@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "title": "Arcade Game Workshop",
+  "starters": [
+    {
+      "id": "arcade-shooter",
+      "lesson": "Formation shooter",
+      "learn": "Make a power-up that changes how you play a wave.",
+      "prompt": "In Star Patrol, add a glowing star pickup that blocks one hit. Show a shield ring when it is ready. Play the same wave and check that the next hit uses it up.",
+      "voice": "What could a falling star give your ship for one try?"
+    },
+    {
+      "id": "side-scroller",
+      "lesson": "Run and jump",
+      "learn": "Design a rooftop jump and test it against the street route.",
+      "prompt": "In Hop Home, move one night-mail stamp so its air hop helps me reach a rooftop. Keep a way through on the street. Let me try both routes and compare how many stamps I deliver.",
+      "voice": "Where would you put a mail stamp so its air hop helps the courier reach a rooftop?"
+    },
+    {
+      "id": "track-racer",
+      "lesson": "Track racing",
+      "learn": "Move a boost star and see how it changes the line you drive.",
+      "prompt": "In Pocket Rally, put a boost star just before a bend so I can choose to take it or stay on my line. Let me race the same bend twice and compare.",
+      "voice": "Would you put your boost star before the bend or on the way out? What makes that spot fun?"
+    }
+  ],
+  "showcase": {
+    "title": "No Step on Snek: Remix",
+    "path": "/flash/arcade/no-step-on-snek-remix.html",
+    "platform": "browser",
+    "credit": "Will Hatzer and Team Charity Case",
+    "release": "2025-01-16",
+    "source": "https://www.charitycase.net/post/no-step-on-snek-remix/",
+    "sha256": "ba338c36bf11f274a9c4145ef35c455b1a1ab068a9bde40212cb10292ba5da06"
+  }
+}

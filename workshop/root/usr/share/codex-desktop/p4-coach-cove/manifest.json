@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "voice": "cove",
+  "provider": "codex-realtime",
+  "clips": {
+    "dd8fe9b7b66ea98e3d091e729876fbca80dc9389e36b18f0a78c446ec6818a9c": {
+      "text": "Should I build it now?",
+      "text_sha256": "dd8fe9b7b66ea98e3d091e729876fbca80dc9389e36b18f0a78c446ec6818a9c",
+      "voice": "cove",
+      "verified": true,
+      "file": "ed56ce022014c4bf2d6a101c19358299b3d4f67c77a074fc22cb4fd287c8d1b0.wav",
+      "sha256": "ed56ce022014c4bf2d6a101c19358299b3d4f67c77a074fc22cb4fd287c8d1b0",
+      "pcm_sha256": "4fffb4b1956a2c2474e33dc6df301287315c8e6cb6fbe5f56ca0c9215f85c1c2",
+      "native_transcript": "Should I build it now?",
+      "independent_asr": "Should I build it now?",
+      "audio_seconds": 2.816,
+      "script": "finish-offer",
+      "microphone_deliveries": 1
+    },
+    "d8b526a238ada576b963b3aeec110487b2ced71c78205e00815b2583712bf75d": {
+      "text": "I'll send that game to the workshop.",
+      "text_sha256": "d8b526a238ada576b963b3aeec110487b2ced71c78205e00815b2583712bf75d",
+      "voice": "cove",
+      "verified": true,
+      "file": "89240228a4a14911201035dc2884224f765e468b4d3e8ef059e392b38d5107cf.wav",
+      "sha256": "89240228a4a14911201035dc2884224f765e468b4d3e8ef059e392b38d5107cf",
+      "pcm_sha256": "f7fc849ddb1ca137cb147bc4b5b53af8d81de8418de39f28ff2f3bc1b30a65fb",
+      "native_transcript": "I'll send that game to the workshop.",
+      "independent_asr": "I'll send that game to the workshop.",
+      "audio_seconds": 3.584,
+      "script": "build-handoff",
+      "microphone_deliveries": 1
+    },
+    "50dfc855ce565f2cef7b0fab7d24320caf2e37a006511962f8c00a4b72e5d148": {
+      "text": "Tell me your game idea first.",
+      "text_sha256": "50dfc855ce565f2cef7b0fab7d24320caf2e37a006511962f8c00a4b72e5d148",
+      "voice": "cove",
+      "verified": true,
+      "file": "863fae604b80c915455d1dc190d42925fc1969f02d739cf2921ef232ce7a556f.wav",
+      "sha256": "863fae604b80c915455d1dc190d42925fc1969f02d739cf2921ef232ce7a556f",
+      "pcm_sha256": "afceefe9043e60d4017c584cb63f26f3782b3677347eb92807eff089c391d1fb",
+      "native_transcript": "Tell me your game idea first.",
+      "independent_asr": "Tell me your game idea first.",
+      "audio_seconds": 3.712,
+      "script": "empty-idea",
+      "microphone_deliveries": 1
+    },
+    "bc4e80be2ff5cdf06414d1e2ecc6a429def28b53d71a4fd99a20ce4df3e36b2d": {
+      "text": "Welcome back! What should we add or change in your game?",
+      "text_sha256": "bc4e80be2ff5cdf06414d1e2ecc6a429def28b53d71a4fd99a20ce4df3e36b2d",
+      "voice": "cove",
+      "verified": true,
+      "file": "a938b502051521a66b26fa3eb3ab3aeceea2184be13f28f6fa5e9e23758d72a8.wav",
+      "sha256": "a938b502051521a66b26fa3eb3ab3aeceea2184be13f28f6fa5e9e23758d72a8",
+      "pcm_sha256": "32f950ed6870b5421de9cd7373b38997ce0a6b789876fb22136328fcad5665de",
+      "native_transcript": "Welcome back! What should we add or change in your game?",
+      "independent_asr": "Welcome back. What should we add or change in your game?",
+      "audio_seconds": 4.992,
+      "script": "welcome-returning",
+      "microphone_deliveries": 1
+    },
+    "906a02fe61c8eb5e5a93909f16bb2859a111136f518890db77ed5b2d5be22621": {
+      "text": "Your game is still building and being checked.",
+      "text_sha256": "906a02fe61c8eb5e5a93909f16bb2859a111136f518890db77ed5b2d5be22621",
+      "voice": "cove",
+      "verified": true,
+      "file": "f945ab86e0cd6891e63328499882e04e825d319e1831ddf2700b82196919f49a.wav",
+      "sha256": "f945ab86e0cd6891e63328499882e04e825d319e1831ddf2700b82196919f49a",
+      "pcm_sha256": "5a538a9e2c32223af446c2f13ed68c671e7eceb588b78342c0a6504b9ad343f0",
+      "native_transcript": "Your game is still building and being checked.",
+      "independent_asr": "Your game is still building and being checked.",
+      "audio_seconds": 3.968,
+      "script": "building",
+      "microphone_deliveries": 1
+    },
+    "9a731e1582511c1b0b690b70951eee9a7e6b94aaacda4621c380fb5a65558a66": {
+      "text": "Hi, I'm Codey! What do you want to do in your game? You could race, explore, or invent something new.",
+      "text_sha256": "9a731e1582511c1b0b690b70951eee9a7e6b94aaacda4621c380fb5a65558a66",
+      "voice": "cove",
+      "verified": true,
+      "file": "791e9c0866900357a884331993e366886815efce1bf4f241f49a96903dc5f67b.wav",
+      "sha256": "791e9c0866900357a884331993e366886815efce1bf4f241f49a96903dc5f67b",
+      "pcm_sha256": "25ab85ff74b205636f718da54d8b66bceef09f810a647c85cda7e05f02935511",
+      "native_transcript": "Hi, I'm Codey! What do you want to do in your game? You could race, explore, or invent something new.",
+      "independent_asr": "Hi, I'm Cody. What do you want to do in your game? You could race, explore, or invent something new.",
+      "audio_seconds": 8.512,
+      "script": "welcome-new",
+      "microphone_deliveries": 1,
+      "verification": "Exact native transcript and every independent ASR word; only fixed greeting brand Codey/Cody spelling alias."
+    }
+  },
+  "provenance": {
+    "protocol": "official signed-in Codex app-server WebRTC v3",
+    "cli_version": "0.172.0",
+    "voice_parameter": "cove",
+    "output": "16000 Hz mono PCM16LE WAV",
+    "acquisition": "public fixed interface scripts only; no private project or authored job",
+    "verification": "Exact native transcript words and independent local Whisper recognition; only the exact new greeting permits reviewed Codey/Cody spelling with fully exact native transcript. No synthesized replacement.",
+    "source_receipts": [
+      {
+        "path": "acquisition/results-retained/receipt.json",
+        "sha256": "ca543aed195821b8ce7a716063ba0066c0d57fadcda93561c6c54d0d6b29a431"
+      },
+      {
+        "path": "acquisition/results/receipt.json",
+        "sha256": "642058215a93b5007130022106262dce1514b5f331420d6ce5dee30cc6f977d3"
+      }
+    ]
+  }
+}

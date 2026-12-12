@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+python3 /usr/local/lib/codex-tools/gateway.py &
+auth_pid=$!
+nginx -c /etc/codex-desktop/gateway.conf -g 'daemon off;' &
+proxy_pid=$!
+cleanup() { trap - EXIT TERM INT; kill "$auth_pid" "$proxy_pid" 2>/dev/null || true; wait "$auth_pid" "$proxy_pid" 2>/dev/null || true; }
+trap cleanup EXIT
+trap 'exit 0' TERM INT
+wait -n "$auth_pid" "$proxy_pid"
+exit 1

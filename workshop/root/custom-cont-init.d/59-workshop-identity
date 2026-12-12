@@ -1,0 +1,13 @@
+#!/usr/bin/with-contenv bash
+set -euo pipefail
+# Public instance metadata only. Account/session files never enter the static UI.
+python3 - <<'PY'
+import json, os
+from pathlib import Path
+label = os.environ.get('WORKSHOP_NAME', 'Game workshop').strip()
+if not label or len(label) > 48 or any(ord(c) < 32 for c in label):
+    raise SystemExit('WORKSHOP_NAME must be 1–48 printable characters.')
+path = Path('/usr/share/codex-desktop/flash/instance.json')
+path.write_text(json.dumps({'name': label, 'gateway': os.environ.get('WORKSHOP_GATEWAY') == 'true'}) + '\n')
+path.chmod(0o644)
+PY

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "projectPath": "/workspace/P4-Game-Console",
+  "initialTitle": "Mission 1 \u00b7 Treasure Catch",
+  "introEffort": "xhigh",
+  "keybindings": {
+    "stop": {
+      "command": "realtimeVoice.endCall",
+      "key": "Ctrl+Alt+Shift+F9"
+    }
+  },
+  "model": "gpt-6.2-sol",
+  "buildEffort": "xhigh"
+}

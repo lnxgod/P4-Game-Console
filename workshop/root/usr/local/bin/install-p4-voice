@@ -1,0 +1,21 @@
+#!/bin/sh
+# Build a portable CPU recognizer and verify the English model at image-build time.
+set -eu
+scratch=$(mktemp -d)
+trap 'rm -rf "$scratch"' EXIT
+cd "$scratch"
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends espeak-ng chromium nodejs cmake build-essential curl ca-certificates
+rm -rf /var/lib/apt/lists/*
+curl --proto '=https' -fsSL --retry 3 https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.5.tar.gz -o whisper.tar.gz
+echo 'ff1a9053feb509ff9d7729703355541ae9690073a6b1c40eb692c962e0dc1720  whisper.tar.gz' | sha256sum -c -
+tar xzf whisper.tar.gz
+cmake -S whisper.cpp-1.9.5 -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
+    -DGGML_NATIVE=OFF -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_SERVER=OFF
+cmake --build build --target whisper-cli --parallel 4
+install -m 755 build/bin/whisper-cli /usr/local/bin/p4-whisper
+install -d /usr/share/codex-desktop/p4-voice
+curl --proto '=https' -fsSL --retry 3 https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.en-q5_1.bin -o model.bin
+echo '4baf70dd0d7c4247ba2b81fafd9c01005ac77c2f9ef064e00dcf195d0e2fdd2f  model.bin' | sha256sum -c -
+install -m 644 model.bin /usr/share/codex-desktop/p4-voice/base.en-q5_1.bin
+install -m 644 whisper.cpp-1.9.5/LICENSE /usr/share/codex-desktop/p4-voice/LICENSE

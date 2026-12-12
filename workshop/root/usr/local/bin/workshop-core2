@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Create and check M5Stack Core2 games with the Workshop's offline SDK."""
+import argparse
+import csv
+import fcntl
+import hashlib
+import json
+import os
+import re
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+SDK = Path(__file__).resolve().parents[2] / 'share/codex-desktop/core2-faces'
+DRIVER_SHA = '94eb32f14a8b49875eb05e953a313fcb197f822aefa9e8e707f9381455d6c73c'
+PARTS = {'0x1000': 'bootloader/bootloader.bin', '0x8000': 'partition_table/partition-table.bin',
+         '0x10000': 'core2_switcher_game.bin'}
+
+
+def run(args, **kwargs):
+    subprocess.run(args, check=True, **kwargs)
+
+
+def cached_drivers(cache):
+    name = 'm5-' + DRIVER_SHA
+    target = cache / name
+    if target.is_dir() and (target/'.ready').is_file():
+        return target
+    with (SDK/'m5-drivers.tar.xz').open('rb') as source:
+        digest = hashlib.sha256()
+        for chunk in iter(lambda:source.read(1024*1024), b''):
+            digest.update(chunk)
+        if digest.hexdigest() != DRIVER_SHA:
+            raise ValueError('Installed Core2 board libraries failed their checksum')
+        source.seek(0)
+        with tempfile.TemporaryDirectory(dir=cache) as scratch:
+            stage = Path(scratch)/name
+            stage.mkdir()
+            with tarfile.open(fileobj=source, mode='r:xz') as archive:
+                for member in archive:
+                    if not member.isfile() or Path(member.name).is_absolute() or '..' in Path(member.name).parts:
+                        raise ValueError('Unexpected Core2 library member')
+                    archive.extract(member, stage, filter='data')
+            (stage/'.ready').touch()
+            stage.rename(target)
+    return target
+
+
+def check_library_size(size):
+    # The standalone image fits a larger factory partition. Delivery instead
+    # boots from the actual switcher OTA partitions shipped with this SDK.
+    with (SDK.parent/'core2-switcher/partitions.csv').open() as table:
+        slots = [int(row[4].strip(), 0) for row in csv.reader(table) if len(row) >= 5
+                 and row[1].strip() == 'app' and row[2].strip().startswith('ota_')]
+    if len(slots) < 2 or len(set(slots)) != 1:
+        raise ValueError('The Core2 SDK has an invalid game library partition map')
+    limit = slots[0]
+    if size > limit:
+        raise ValueError(f'This game uses {size:,} bytes. The {len(slots)-1}-game Core2 supports '
+                         f'{limit:,} bytes per game. Reduce embedded artwork or audio and rebuild.')
+
+
+def check(game, output):
+    game = game.resolve(strict=True)
+    if output.resolve().is_relative_to(game):
+        raise ValueError('Choose an output folder outside the game source')
+    source = game/'main/game.cpp'
+    if not source.is_file():
+        raise ValueError('The selected game is missing main/game.cpp')
+    output.mkdir(parents=True, exist_ok=True)
+    cache = Path(os.environ.get('XDG_CACHE_HOME') or Path.home()/'.cache')/'gamechangers/core2-esp32-v1'
+    cache.mkdir(parents=True, exist_ok=True)
+    # One shared build cache keeps the expensive board libraries out of every learner snapshot.
+    with (cache/'build.lock').open('a') as lock, tempfile.TemporaryDirectory(dir=output) as temporary:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        staging = Path(temporary).resolve()
+        host = staging/'core2_game_host'
+        flags = subprocess.check_output(['pkg-config','--cflags','--libs','sdl3'],text=True).split()
+        run(['c++','-std=c++17','-O2','-I'+str(SDK/'support'),str(SDK/'support/host.cpp'),
+             str(source),'-o',str(host),*flags])
+        run([str(host),'--self-test'], timeout=20)
+        build = cache/'firmware'
+        build.mkdir(exist_ok=True)
+        fingerprint=hashlib.sha256()
+        for member in sorted((game/'main').rglob('*')):
+            if member.is_symlink():
+                raise ValueError('Use ordinary files in the Core2 game source')
+            if member.is_file():
+                fingerprint.update(member.relative_to(game).as_posix().encode()+b'\0')
+                fingerprint.update(hashlib.sha256(member.read_bytes()).digest())
+        env = {**os.environ, 'CORE2_CODE_ID':fingerprint.hexdigest(), 'CORE2_M5_DRIVERS':str(cached_drivers(cache)),
+               'CORE2_GAME_CPP':str(source),'CORE2_SUPPORT':str(SDK/'support'),
+               'IDF_COMPONENT_MANAGER':'0'}
+        jobs = min(8,max(1,int(env.get('CMAKE_BUILD_PARALLEL_LEVEL','1'))))
+        run(['/usr/local/bin/idf-env','/bin/bash',str(SDK/'support/build-firmware.sh'),
+             str(SDK/'template'),str(build),str(jobs),str(staging/'core2-firmware.bin')],env=env)
+        layout = json.loads((build/'flasher_args.json').read_text())
+        if layout.get('extra_esptool_args',{}).get('chip') != 'esp32' or layout.get('flash_files') != PARTS:
+            raise ValueError('Unexpected Core2 flash layout')
+        check_library_size((build/'core2_switcher_game.bin').stat().st_size)
+        merged = (staging/'core2-firmware.bin').read_bytes()
+        for address, part in PARTS.items():
+            offset = int(address,16)
+            content = (build/part).read_bytes()
+            if part.endswith(('core2_switcher_game.bin','bootloader.bin')) and (
+                    len(content)<24 or content[0] != 0xe9 or content[12:14] != b'\0\0'):
+                raise ValueError('The game must contain original ESP32 images')
+            # esptool may rewrite/checksum the bootloader header when merging.
+            if merged[offset:offset+len(content)] != content:
+                raise ValueError('Merged Core2 image does not match its component: '+part)
+        receipt = {'board':'M5Stack Core2','controller':'M5Stack FACES GamePad A004','chip':'esp32',
+                   'file':'core2-firmware.bin','writeOffset':'0x0','parts':PARTS,
+                   'sha256':hashlib.sha256(merged).hexdigest(),'bytes':len(merged)}
+        (staging/'core2-flash-layout.json').write_text(json.dumps(receipt,indent=2)+'\n')
+        for name in ('core2_game_host','core2-firmware.bin','core2-flash-layout.json'):
+            os.replace(staging/name,output/name)
+    print('PASS original-ESP32 firmware, host game and FACES controls: '+str(output))
+
+
+def main():
+    cli=argparse.ArgumentParser(description=__doc__)
+    sub=cli.add_subparsers(dest='action',required=True)
+    init=sub.add_parser('init',help='Create a new learner game in an empty path')
+    init.add_argument('game',type=Path)
+    init.add_argument('--title',default='Star Scout')
+    build=sub.add_parser('check',help='Test the game, build its preview and original-ESP32 firmware')
+    build.add_argument('game',type=Path)
+    build.add_argument('--output',type=Path,required=True)
+    args=cli.parse_args()
+    if args.action=='init':
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9 ._-]{0,14}',args.title):
+            raise ValueError('Choose a game title of up to 15 letters, numbers, spaces, dots, dashes or underscores')
+        if args.game.exists():
+            raise ValueError('That game folder already exists; edit main/game.cpp to keep your work')
+        args.game.parent.mkdir(parents=True,exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=args.game.parent) as scratch:
+            stage=Path(scratch)/'new'
+            (stage/'main').mkdir(parents=True)
+            source=(SDK/'template/main/game.cpp').read_text()
+            token='return "Star Scout";'
+            if source.count(token)!=1: raise ValueError('Core2 game title template is unavailable')
+            (stage/'main/game.cpp').write_text(source.replace(token,'return '+json.dumps(args.title)+';'))
+            stage.rename(args.game)
+        return
+    check(args.game,args.output)
+
+
+if __name__=='__main__':
+    try:
+        main()
+    except (OSError,ValueError,subprocess.SubprocessError) as error:
+        sys.exit(str(error))

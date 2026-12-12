@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+s6-setuidgid abc /usr/local/bin/register-builtin-project

@@ -1,0 +1,13 @@
+{"schema":1,"steps":[
+  {"frames":0,"capture":"launch"},
+  {"frames":1,"capture":"start","dtMs":8,"buttons":["A"]},
+  {"frames":1,"capture":"release","dtMs":8,"buttons":[]},
+  {"frames":123,"capture":"run","dtMs":8,"buttons":["RIGHT","B"]},
+  {"frames":66,"capture":"jump1","dtMs":8,"buttons":["RIGHT","A","B"]},
+  {"frames":176,"capture":"approach2","dtMs":8,"buttons":["RIGHT","B"]},
+  {"frames":62,"capture":"jump2","dtMs":8,"buttons":["RIGHT","A","B"]},
+  {"frames":50,"capture":"approach3","dtMs":8,"buttons":["RIGHT","B"]},
+  {"frames":61,"capture":"jump3","dtMs":8,"buttons":["RIGHT","A","B"]},
+  {"frames":147,"capture":"finish","dtMs":8,"buttons":["RIGHT","B"]},
+  {"frames":1,"capture":"retry","dtMs":16,"buttons":["A"]}
+]}

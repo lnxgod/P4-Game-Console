@@ -1,0 +1,14 @@
+# Promote the verified workshop runtime without changing the app or ESP toolchains.
+# For a clean build use Dockerfile. This migration starts from the tested image.
+# Verified image ID: sha256:91c250f10a6fc565de00d6753e8bdd4986cbdd7d9c656a34634a7038fd6b3809
+ARG VERIFIED_WORKSHOP_IMAGE=codex-desktop:workshop-verified-20261012
+FROM ${VERIFIED_WORKSHOP_IMAGE}
+USER root
+COPY root/usr/local/bin/install-p4-voice /tmp/install-p4-voice
+RUN sh /tmp/install-p4-voice && rm /tmp/install-p4-voice
+COPY root/ /
+RUN /usr/local/bin/install-p4-maker-sdk
+RUN chmod 755 /usr/local/bin/install-p4-transport /custom-cont-init.d/56-p4-content-transport \
+    && /usr/local/bin/install-p4-transport --project /opt/builtin-projects/P4-Game-Console --seed
+RUN chmod 755 /usr/local/bin/codex-kid-window-manager /usr/local/bin/codex-single-app-session /custom-cont-init.d/56-kid-preview
+ENV CODEX_WORKSHOP_LAB="true" CODEX_WINDOW_MANAGER="kid" WORKSHOP_NAME="Game workshop"

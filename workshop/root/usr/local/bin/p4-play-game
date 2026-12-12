@@ -1,0 +1,22 @@
+#!/bin/bash
+# Linux SDL runner for the built-in project (upstream make play-game uses a macOS bundle path).
+set -euo pipefail
+if [[ "${CODEX_WORKSHOP_LAB:-false}" == "true" ]]; then
+  export P4_PREVIEW_FIT_TO_WINDOW="${P4_PREVIEW_FIT_TO_WINDOW:-1}"
+fi
+if [[ $# -eq 0 || "$1" == --help ]]; then
+  echo 'Usage: p4-play-game GAME [runner arguments, for example --frames 120]'
+  exit 0
+fi
+game=$1
+shift
+[[ "$game" =~ ^[a-z0-9][a-z0-9_]*$ ]] || { echo 'Invalid game ID' >&2; exit 2; }
+project="${P4_PROJECT_ROOT:-/workspace/P4-Game-Console}"
+[[ -d "$project/games/$game/src" ]] || { echo "Game not found: $game" >&2; exit 2; }
+build="$project/build-host/linux-play-$game"
+cmake -S "$project/tools/p4-game-host" -B "$build" -G Ninja \
+  -DCMAKE_C_COMPILER=clang -DP4_GAME="$game" -DP4_ALLOW_DRAFT_GAME=ON
+cmake --build "$build" --parallel "${P4_BUILD_JOBS:-4}"
+# This is a standalone sanitizer-enabled development runner; release SDL DBus state on exit.
+export SDL_SHUTDOWN_DBUS_ON_QUIT=1
+exec "$build/p4_game_host" "$@"

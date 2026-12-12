@@ -1,0 +1,21 @@
+--- rally_audio.h
++++ rally_audio.h
+@@ -2,6 +2,7 @@
+ #pragma once
+ #include <stdint.h>
+ #include "p4/game.h"
++#include "event_audio.h"
+ 
+ typedef enum {
+     SFX_NONE, SFX_START, SFX_GATE, SFX_PASS, SFX_BUMP, SFX_BOOST,
+@@ -47,9 +48,7 @@
+ } rally_audio_t;
+ 
+ static void rally_emit_note(p4_game_context_t *ctx,const rally_note_t *note,unsigned late_ms) {
+-    if (late_ms < note->length_ms)
+-        (void)p4_game_play_tone(ctx,note->hz,(uint16_t)(note->length_ms-late_ms),
+-                                note->level,note->waveform);
++    event_note(ctx, note->hz, note->length_ms, late_ms, note->level, note->waveform);
+ }
+ 
+ static void rally_audio_play(p4_game_context_t *ctx,rally_audio_t *audio,rally_sfx_t effect) {

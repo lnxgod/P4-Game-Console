@@ -1,0 +1,20 @@
+[Unit]
+Description=Weekend Arcade game workshop on this laptop
+After=local-fs.target
+
+[Service]
+User=abc
+ExecStart=/usr/bin/python3 -E -s -B /usr/lib/gamechangers-weekend-arcade/lib/weekend_laptop.py
+Environment=HOME=/config CODEX_HOME=/config/.codex WEEKEND_PORT=3018 WEEKEND_MODEL=local
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=-/config/.codex
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=multi-user.target

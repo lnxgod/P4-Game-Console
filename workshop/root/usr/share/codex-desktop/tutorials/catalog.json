@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 2,
+  "lessons": [
+    {
+      "id": 1,
+      "title": "Make your first game",
+      "defaultTitle": "Treasure Catch",
+      "description": "Pitch your game, play a round, make it react, tune one rule, then test and show what changed.",
+      "objectives": [
+        "Pitch your game",
+        "Play the first round",
+        "Make it react",
+        "Tune one rule",
+        "Test and show"
+      ],
+      "starterMode": "mission-one",
+      "examples": [
+        {
+          "id": "space-catcher",
+          "title": "Space collector",
+          "description": "Catch bright treasures on a space trip.",
+          "category": "world",
+          "idea": "A friendly space collector catching treasures and dodging rocks."
+        },
+        {
+          "id": "ocean-catcher",
+          "title": "Ocean treasure",
+          "description": "Give the starter an underwater feel.",
+          "category": "art",
+          "idea": "An underwater treasure-catching game with an ocean palette; keep the existing friendly catcher for the first build."
+        }
+      ],
+      "coachingGuide": "/usr/share/codex-desktop/tutorials/coaching/tutorial-1.txt",
+      "model": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "experience": "guided",
+      "legacyOptional": false
+    },
+    {
+      "id": 2,
+      "title": "Power-up Lab",
+      "defaultTitle": "Power Lab",
+      "description": "Give a game a special ability, then discover what makes that power fair and fun.",
+      "objectives": [
+        "Describe a power, duration and tradeoff",
+        "Recognize ready, active and recharging states",
+        "Tune one number after a playtest"
+      ],
+      "starterMode": "tutorial",
+      "examples": [
+        {
+          "id": "magnet",
+          "title": "Treasure magnet",
+          "description": "Attract more treasure briefly, but move slower while it is on.",
+          "category": "mechanic",
+          "idea": "A timed treasure magnet activated by a button, with a visible recharge and slower movement during the power."
+        },
+        {
+          "id": "shield",
+          "title": "Bubble shield",
+          "description": "Choose the moment to block one danger.",
+          "category": "mechanic",
+          "idea": "A one-hit bubble shield with a recharge period; show clearly when it is available."
+        },
+        {
+          "id": "art-power",
+          "title": "Power costume",
+          "description": "Draw a new look that shows when your power is active.",
+          "category": "art",
+          "idea": "Give the player a different glow or costume while its special power is active, keeping the rules readable."
+        }
+      ],
+      "coachingGuide": "/usr/share/codex-desktop/tutorials/coaching/tutorial-2.txt",
+      "model": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "experience": "legacy",
+      "legacyOptional": true
+    },
+    {
+      "id": 3,
+      "title": "World Builder",
+      "defaultTitle": "Key Quest",
+      "description": "Build places worth exploring, with clear goals and a real journey from one level to another.",
+      "objectives": [
+        "Design a goal and a locked/unlocked exit",
+        "Describe a map and obstacles",
+        "Change difficulty or mood across two levels"
+      ],
+      "starterMode": "tutorial",
+      "examples": [
+        {
+          "id": "key-world",
+          "title": "Key quest",
+          "description": "Explore two rooms, gather keys, and unlock each door.",
+          "category": "level",
+          "idea": "A two-world key hunt with different wall layouts and a door that opens only after every key is collected."
+        },
+        {
+          "id": "rescue-world",
+          "title": "Rescue route",
+          "description": "Find your friends, then guide everyone home.",
+          "category": "story",
+          "idea": "A two-level rescue game: find a different group of friends in each place before its exit opens."
+        },
+        {
+          "id": "changing-world",
+          "title": "Day to night",
+          "description": "The second place changes the mood and the challenge.",
+          "category": "art",
+          "idea": "Make two connected levels with different goals or layouts and a clear daytime-to-nighttime art change."
+        }
+      ],
+      "coachingGuide": "/usr/share/codex-desktop/tutorials/coaching/tutorial-3.txt",
+      "model": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "experience": "legacy",
+      "legacyOptional": true
+    },
+    {
+      "id": 4,
+      "title": "Challenge Designer",
+      "defaultTitle": "Pattern Patrol",
+      "description": "Design enemies and fair challenges that players can learn, overcome, and try again.",
+      "objectives": [
+        "Describe a recognizable enemy pattern",
+        "Plan waves and clear win/loss states",
+        "Balance challenge, warning and recovery"
+      ],
+      "starterMode": "tutorial",
+      "examples": [
+        {
+          "id": "pattern-waves",
+          "title": "Pattern patrol",
+          "description": "Dodge falling, sweeping, then aimed hazards.",
+          "category": "challenge",
+          "idea": "A three-wave survival game with distinct visible patterns, short breaks, hearts and a fair recovery window after a hit."
+        },
+        {
+          "id": "gentle-boss",
+          "title": "Silly boss",
+          "description": "A boss gives a clue before each move.",
+          "category": "character",
+          "idea": "A silly boss with two learnable moves, a visible warning before attacks, and a clear final win condition."
+        },
+        {
+          "id": "friendly-race",
+          "title": "Race the clock",
+          "description": "Race through obstacles with a fair retry.",
+          "category": "challenge",
+          "idea": "A timed obstacle challenge with readable hazards, a finish line and immediate retry; keep the first attempt forgiving."
+        }
+      ],
+      "coachingGuide": "/usr/share/codex-desktop/tutorials/coaching/tutorial-4.txt",
+      "model": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "experience": "legacy",
+      "legacyOptional": true
+    },
+    {
+      "id": 5,
+      "title": "Create your own",
+      "defaultTitle": "My Creation",
+      "description": "Invent a game or app of your own for your handheld.",
+      "objectives": [
+        "Shape an original usable idea",
+        "Build the main experience",
+        "Create appropriate art and animation",
+        "Test and polish with feedback"
+      ],
+      "starterMode": "open",
+      "examples": [
+        {
+          "id": "pet-studio",
+          "title": "Pocket creature",
+          "description": "Make a creature you can care for and play with.",
+          "category": "app",
+          "idea": "A handheld creature-care app with one creature, a simple interaction and visible needs; choose the creature and first interaction together."
+        },
+        {
+          "id": "music-studio",
+          "title": "Sound playground",
+          "description": "Make a touch instrument with your own look.",
+          "category": "app",
+          "idea": "A little music app where I can play a few sounds with my device’s controls and see which sound I picked."
+        },
+        {
+          "id": "my-game",
+          "title": "My own game",
+          "description": "Invent your own rules, characters and goal.",
+          "category": "game",
+          "idea": "Help me design a game for my handheld. Start with my idea and agree on one playable slice; do not require a treasure-catching game."
+        }
+      ],
+      "coachingGuide": "/usr/share/codex-desktop/tutorials/coaching/tutorial-5.txt",
+      "model": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "experience": "creator",
+      "legacyOptional": false
+    }
+  ],
+  "modelDefaultsStatus": "Use GPT-6.2 Sol at xhigh effort for game design, implementation, integration and repair. Up to four Sol workers use the same effort for gameplay, graphics, sound and verification. If Sol is unavailable, keep the project and tell the instructor.",
+  "experiences": [
+    {
+      "id": "guided",
+      "tutorialId": 1,
+      "title": "Make your first game",
+      "description": "Pitch your game, play a round, make it react, tune one rule, then test and show what changed."
+    },
+    {
+      "id": "creator",
+      "tutorialId": 5,
+      "title": "Create your own",
+      "description": "Make your own game or app. Tell your helper what you want to try."
+    }
+  ],
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Pitch and play",
+      "description": "Tell your instructor what the player does and how a round ends. Listen to the plan and say what to keep or change.",
+      "objectives": [
+        "Show the move that matters in your game.",
+        "Tell a partner how a round ends and how to try again.",
+        "Play a short round. Pick one thing you want to make easier to see or hear."
+      ],
+      "guidePath": "tutorials/coaching/chapter-1.txt",
+      "model": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "examples": [
+        {
+          "id": "first-own",
+          "title": "My own idea",
+          "description": "Start with the game you are imagining.",
+          "category": "custom",
+          "idea": "Help me make a small first version of my own game idea. Ask what the player does and agree on simple controls and a goal; do not replace my idea with a catcher."
+        },
+        {
+          "id": "first-catcher",
+          "title": "Catch and dodge",
+          "description": "A small arcade game you can make your own.",
+          "category": "game",
+          "idea": "Make a short catch-and-dodge game in a world I choose. Show which objects earn points, what a hit does, how to finish the round and how to retry. Let me practice the first move before anything can hurt me."
+        }
+      ],
+      "sessionSteps": [
+        {
+          "id": 1,
+          "title": "Pitch your game",
+          "minutes": [
+            5,
+            10
+          ],
+          "description": "Tell your instructor what the player does and how a round ends. Listen to the plan and say what to keep or change.",
+          "voicePrompt": "What does the player do that makes your game fun?"
+        },
+        {
+          "id": 2,
+          "title": "Play the first round",
+          "minutes": [
+            15,
+            20
+          ],
+          "description": "Try the controls. Finish a short round and try again. What made sense? What surprised you?",
+          "voicePrompt": "After you play a round and retry, tell me one thing you noticed."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Make it react",
+      "description": "Pick one moment, like scoring a point. Give it a movement you can see. Add a sound if you like. Play until you spot the change.",
+      "objectives": [
+        "Pick one moment you want the player to notice.",
+        "Choose a flash, bounce or other movement. A sound is up to you.",
+        "Make that moment happen and show your partner how you can tell."
+      ],
+      "guidePath": "tutorials/coaching/chapter-2.txt",
+      "model": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "examples": [
+        {
+          "id": "art-character",
+          "title": "Celebrate a point",
+          "description": "Make one good moment easy to spot.",
+          "category": "art",
+          "idea": "Keep my game and its rules. Help me choose one scoring or success event. Give it one short, visible reaction that uses the art already in my game. Ask if I want a sound. Keep points and hazards easy to tell apart."
+        },
+        {
+          "id": "art-world",
+          "title": "Make a hit easy to see",
+          "description": "Help the player notice a bump and try again.",
+          "category": "art",
+          "idea": "Keep my game and its rules. Pick one hit, miss or mistake with me. Give the player a clear visual signal when it happens, with an optional short sound. I want to try the same move to see it."
+        },
+        {
+          "id": "art-own",
+          "title": "My look, my movement",
+          "description": "Describe your own character, style or animation.",
+          "category": "custom",
+          "idea": "Keep my current game. Follow my artwork and animation idea, clarify only the visual choices needed, and show me a version I can try."
+        }
+      ],
+      "sessionSteps": [
+        {
+          "id": 3,
+          "title": "Make it react",
+          "minutes": [
+            15,
+            25
+          ],
+          "description": "Pick one moment, like scoring a point. Give it a movement you can see. Add a sound if you like. Play until you spot the change.",
+          "voicePrompt": "When that happens, what should the player see?"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Tune one rule",
+      "description": "Pick one rule to change. Predict what will happen, then give your plan to the instructor.",
+      "objectives": [
+        "Pick one rule and guess what changing it will do.",
+        "Try one move now so you can compare it later.",
+        "Play the same move in the new version. Show or tell a partner what feels different."
+      ],
+      "guidePath": "tutorials/coaching/chapter-3.txt",
+      "model": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "examples": [
+        {
+          "id": "tune-and-try",
+          "title": "Tune and try",
+          "description": "Change one number. Play again. What feels different?",
+          "category": "mechanic",
+          "idea": "Keep my controls, art and sound. Help me change one number, such as the speed of a falling object. Ask what I expect to happen. Keep the round short so I can try the same move before and after."
+        },
+        {
+          "id": "adventure-power",
+          "title": "A clever new challenge",
+          "description": "Give the player one new decision to make.",
+          "category": "mechanic",
+          "idea": "Keep my current game, graphics and animations. Help me choose one fair challenge or power, show when it matters, and polish the rules after a playtest."
+        },
+        {
+          "id": "adventure-own",
+          "title": "My next twist",
+          "description": "Follow the change you wish your game had.",
+          "category": "custom",
+          "idea": "Keep what I already made. Follow my idea for the next change, help make it one playable improvement, and check and polish the finished game."
+        }
+      ],
+      "sessionSteps": [
+        {
+          "id": 4,
+          "title": "Tune one rule",
+          "minutes": [
+            15,
+            20
+          ],
+          "description": "Pick one rule to change. Predict what will happen, then give your plan to the instructor.",
+          "voicePrompt": "If we change that one rule, what do you think will happen on the next try?"
+        },
+        {
+          "id": 5,
+          "title": "Test and show",
+          "minutes": [
+            10,
+            15
+          ],
+          "description": "Try your move again. Show your partner what changed on the laptop or your handheld. Did it match your guess?",
+          "voicePrompt": "Try the same move again. What changed compared with your guess?"
+        }
+      ]
+    }
+  ]
+}

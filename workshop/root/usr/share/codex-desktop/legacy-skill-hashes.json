@@ -1,0 +1,180 @@
+{
+  "project-skills/core2-faces-game/SKILL.md": [
+    "6e66f423f3cdd9ea0881cf42cda9cb764e36f46d372a629d477ff28075dc3c61"
+  ],
+  "skills/webserial-esp32/SKILL.md": [
+    "7803cf57f837700453930bd2d37a8ff801d003e4cda21578092d7440b04fdafb",
+    "12427eeb260983238d5aaef1fa11dde27ca86e6b7cb098a4203eb8868203e55f",
+    "eb1c8706819000eae686655619e4a1746785799e3af6126e91346eb2a24dc180"
+  ],
+  "project-skills/esp32-add-game/SKILL.md": [
+    "be15a7969f01cb18fea010d3b267c90e5b3398a474afe96bc657cc99c1f9d465",
+    "0fb24eba9e5458ea9e5932ce215c07baa23d54c71384c01e52f4824b3a8b6f7a",
+    "1a3022e6f9c9cf77b201c0ee3b631bd35886d987e2a60ec065ebe7ea464768ee"
+  ],
+  "project-skills/esp32-add-game/references/bundles-and-resources.md": [
+    "6fc9536a8745913fedc308c0a4cfbf33c9ccc4c8065e98c31e122da9b501bfae"
+  ],
+  "project-skills/esp32-add-game/references/cartridge-preparation.md": [
+    "7925936fc9914502c6d427ae457c149e6b765ca6078f37ac19aad75a07ad09cf",
+    "33babbeb1ff801cbeddd049d51cace86fa94ed61ccfd9b415acb6a18b4750c12"
+  ],
+  "project-skills/esp32-add-game/references/legacy-installation.md": [
+    "e0df06af0e0437fb613777b0f1f9c703c8c61ff03befa42936a33cfd264056bb"
+  ],
+  "project-skills/esp32-controllers/SKILL.md": [
+    "73aff17d90f76c4952f39540b6ae33b0d517c0f27143437fe251b38c48be4768",
+    "5abc188a3c0ec9351918cdd26b91b0143416f1de66b791840eafd6f2505aabf5"
+  ],
+  "project-skills/esp32-controllers/references/acceptance.md": [
+    "7c289def23ff592bfce02e53644693ea820d2e198d5dff917e8319876f516cc0"
+  ],
+  "project-skills/esp32-controllers/references/architecture.md": [
+    "93fd47e7017ea2ed787fea6fc57c81aca70108bc7511b9af7ab05eed15cd7f3e"
+  ],
+  "project-skills/esp32-elecrow-screen/SKILL.md": [
+    "1471affeb7c2f8583ce8441b86be3b821e085d7dac6d577e71040c70b13d4441",
+    "17dd2bda38e0efcdad74fe2006d4ef863d7e2c9224dde2fd11f03bb9c165083d"
+  ],
+  "project-skills/esp32-elecrow-screen/references/display-contract.md": [
+    "5233df99d0882a1d6809898f2aa0f920d9f0bd3d6a17726a36255f941c9fb35e"
+  ],
+  "project-skills/esp32-elecrow-sound/SKILL.md": [
+    "19338fa789e22b543c29b24c24d76ffaf1ce204657f67da066bc1ada1e9172d2",
+    "2d5e9b604456859268c6e5983cf32b3c3e580fb682d460fcae7fbc1fbc1ab7d6"
+  ],
+  "project-skills/esp32-elecrow-sound/references/factory-audio-contract.md": [
+    "a3ac91f2724ba7e6875ec5bc55a5f946745f227f2b59d0e3b2aa4aec392540ae"
+  ],
+  "project-skills/esp32-elecrow-test/SKILL.md": [
+    "ec4afff77061a10896be04075731aaa75c934b7f43b264d996f1e7ad6f9f944f",
+    "814e8d37af1e617a06d333ae6e542d08558e20978d30e49413da5f4ed1a7d1a5"
+  ],
+  "project-skills/esp32-elecrow-test/references/current-unit.md": [
+    "309367faf9075d6fcc0a198a642ed5b9355a4cb348feba212b9b9cf884f2d893"
+  ],
+  "project-skills/esp32-fix-console/SKILL.md": [
+    "c1c6456d48c3584c0aed916716be905361cbe718e158c5d5573273eaf26a4370",
+    "3f42336c6020063bdebde089c7249bae5f9060cea7857b73372cb78ceeb7f5c8"
+  ],
+  "project-skills/esp32-fix-console/references/core-successors.md": [
+    "49c3a4c632c9f6d2e6c481379a99fd509496009e25de5d7e255559452ef08b29"
+  ],
+  "project-skills/esp32-fix-console/references/elecrow-10-in-variant.md": [
+    "a75cece45f082ba5d2bda9c68ceeb5ba10f29f0c229127de6869b207affa2e2a"
+  ],
+  "project-skills/esp32-fix-console/references/hardware-safety.md": [
+    "7efc93441bec6cc894263bc87faad2e165a28ec3aeeb9f73098adde0fa3329e9"
+  ],
+  "project-skills/esp32-fix-console/references/legacy-boards.md": [
+    "ab415245484b63e85cb161059409c4d5bc8399a41d660f4e51ef2846b41b270e"
+  ],
+  "project-skills/esp32-fix-console/references/workflow.md": [
+    "0ba4341e67e0092e8a9b40b167d5de2b1c35f1f37c31f3ab214ef30876f01df1"
+  ],
+  "project-skills/esp32-game-art/SKILL.md": [
+    "08ad2496dd05b3247c23c2808902c866627ec4dd9d8d8e145821e90a5fb9c0bc",
+    "918537210d2199d792ec477732c8ccba8ffecfcfd31f2b9b4759bbea208c9b38",
+    "f593779d3909375acf5a957ce427df5edad949749fce6d85795c77095ab3f99a"
+  ],
+  "project-skills/esp32-make-game/SKILL.md": [
+    "bfb0a50c51e6bf17c3867e4e1831b3874c82d8fa67e8fcb00e2565c7a3d899aa",
+    "dd5ea89bf72c549e202d25b5760a1599cbc226881613d45c6ef477b02c6eb00a",
+    "b748eb2f7ac5faf93803a19638a0a59a8225499e7677e83573d13b9e00601613",
+    "c6f90364d193dc6e6d8cf8551cebcc88ffe084c3b2c8aa066bfc48516c3e1508"
+  ],
+  "project-skills/esp32-make-game/references/art-and-spatial-rendering.md": [
+    "5d945924134caefe76ba5fa003b9ad5af765c4cad740268e5d6070f34d6d412e"
+  ],
+  "project-skills/esp32-make-game/references/audio-and-services.md": [
+    "9a7f679a04bbb4454bcb9e93a0706d6ba7ee93931e92c972b48b3461e8c094f2",
+    "cd961a71791f294b1199db86cf84677925a7a88e95a0b9c4ae41949ffdfadb53"
+  ],
+  "project-skills/esp32-multiplayer/SKILL.md": [
+    "2e4a7bdcfc8ab08642d14d049c522f6abab295da8eea5a9a0eacc6a00b7bb5e0",
+    "3fca35bd4e7bba2054d3b361447f07c7cc1f707f1d5ba1d95f4cff9485a27bc1"
+  ],
+  "project-skills/esp32-setup/SKILL.md": [
+    "287bef27197948517eca404c67a990eab83577ba51ad2def557a8030b0ae1e49",
+    "a35e9553074745bc794afc115895805550f238d14c029ae31276323c79fb8636",
+    "d1e4dde8403e7dfb96a5dfa507552ba40377cba7b4a65004e587cd681f5821fb",
+    "052e6ba7a05fa7bbdbeada4e6415eb843cb6bd2dcb81a61e58eadb993a03a271",
+    "aa3ceacd1ce0d1e8bd12d5a55a2873a7443c2cf69888725b0bf9cb64c7c59ec7",
+    "2b971cdf6cc9c9c4b4b366c591a17b6f06a477e1ae0022899517ba02f290daa7"
+  ],
+  "project-skills/esp32-setup/references/tab5-storage.md": [
+    "d1db885392bf811822fdf5764c4cba2122dd63cc29c7c12475819313b679d751"
+  ],
+  "project-skills/esp32-start/SKILL.md": [
+    "b842f74a96fc6a230bed329f2217b58da09365760033d35afeabcb307172d7e3",
+    "0a4be90f9ddf451a19d949293e25fc8344e1485b8c4a841f6620a8450289c8cf"
+  ],
+  "project-skills/esp32-test-game/SKILL.md": [
+    "7d0df02b5649264c5b643fce32c4e4075ccb9cda065c2551018afbf35972c589",
+    "7550943835ff35b7cf9592654ade5370f2d7f1f2ad9e3c3e2b495c0b1c3f531f",
+    "666b085c619084a6d65684660dc5e21508e481e8d98bee288527b76321c40302",
+    "d686eb49903dfdfde9c7ab25c90797c474e77b9ed17654b1d8400c1f687440f2",
+    "da056ef1e0505a9daa859594b4fac6acb91b2140f3483f8f3604e439604b5dba"
+  ],
+  "project-skills/esp32-waveshare-screen/SKILL.md": [
+    "515776ca096e1a1a119ceb130b8156a89b3077d7a27f7561fd453c660a53ecca",
+    "8e4743484220dbeb22e54e9d0efb11dd11d7c33ede11121c2cf157c2cadbdf0d"
+  ],
+  "project-skills/esp32-waveshare-sound/SKILL.md": [
+    "7ef2258a0a060076667252aeae2b1dc7ca979a794c397cb4256b9b21a86074ad",
+    "27a9b6645f4e59db43872dd610944e0fd32eb2c11e7819f02dc9f3dac25963b2"
+  ],
+  "project-skills/esp32-waveshare/SKILL.md": [
+    "71cb7557eff5429b0416bd1814fcb77cbefac521b77f4edac709d610c36a3738",
+    "693d5f117e3e22dd448b6563a8a4c24482cb891b5a94b5e1b68b0ddc7fc38491"
+  ],
+  "project-skills/esp32-preview/SKILL.md": [
+    "5293fae489da384e352d204806ad6a15a723929ac26a3880ff0469139b55011f"
+  ],
+  "project-skills/esp32-preview/references/visual-review.md": [
+    "1773c6ee04085cb7a227e7f1b9d252b441731ab19e86c264ea5c430fb1252296"
+  ],
+  "project-skills/esp32-webserial/SKILL.md": [
+    "e3c1a648d54551db04b58788d1de377cf46ae6614b4e59368b73a3cb9946b68c",
+    "3ac599cb37e9f77804feb73a057234e31a1040c778c87c5eff71c0225bab08bb",
+    "c04e474247ce7a2d7a4db98342de988e93d07c3a61fbb8b92d8b1395b2a7ec08"
+  ],
+  "project-skills/mission-one/SKILL.md": [
+    "c8d3b5cac856d9546349e85c0bb5d9e3fc63ca4c0849e1784548a4a0bb523201",
+    "fabf52df13041617716d24e117613b9324bbcd5254a3251b4d5b08e9adae8758",
+    "0978a1e2490912f627e60b504039fb0612c50304a31c1ce0bbc8e1b07dc06cca"
+  ],
+  "project-skills/tutorial-studio/SKILL.md": [
+    "9affdecfc1b2cece51cdd2d9c95ce7c93ac2dd989178820a6fb7248a8d1e9927",
+    "766da1b2e2d1e2c5ee767d0b374e49689ec812e3c51f60af5db89b220c47a82d",
+    "e85180f096e295833e53aaf14cd71398960353c44c21ad913bc2be6f58e8f0a1",
+    "74eaae161b5d0974788c6a0c5f233125e26d888cf1c456a2404d06d5e46bc54f",
+    "9b18b25709ce1828d495e29be02ccf0d6c1b90e409f9b1bf6fc46f4b60633ba4",
+    "b1470210625f1a12e716bae45ff89afc1b747d94bdb793569327047c69fe85ea",
+    "de2083d0ef86097e55152696f309601966c70cba6b0d5e3ca18d2e98cdca2d2c"
+  ],
+  "project-skills/tutorial-studio/references/production-plan.md": [
+    "8fdb83a69c977db39b3d37021d8fc36abf0d78aef6221182f4b734b38ac54841",
+    "ba2299afaba3d9dcce263b91edf9a990ffbab707ea1bffa852313db0e92ce9c1",
+    "1540e8d0951a1606f3615da49a16c0169700905fb246b11dc22cc9066fa97e7e"
+  ],
+  "project-skills/tutorial-studio/references/workflow.md": [
+    "a70d4761591a245467a903ce65090b9f41fe1b20caf8f32f0f060e7a5aee1b41",
+    "f382ae2f69d5e6230aa830374bcbaa1167989516cc76d66395f3aee82f86624a",
+    "4ddeaccfbb1089c47cd131ad178f4cb58a0b44853141031759c76923ef05176d",
+    "cfab920cd373d3272f646dd3b666f8add59ec7b3ef536f0862b40a170936271d",
+    "3f817e867776b1d31f52cf7483355cc33caf31a4028da8e8f6db8d4404979f22",
+    "ad77faa8e8e1cd830e8ce5918f3787b54687fa328b8fe64433364f1d3749c42a",
+    "8bcde09745088baa24cfc4eb8de2c4d2808aecb48a6507802171e8ef02c5863c",
+    "1261ff0303aef619038d77827d3fbae424611663b7fe10939866af2fd98585d7"
+  ],
+  "project-skills/tutorial-studio/references/foundations.md": [
+    "3b904ec87b0bd488f0424086f8152bed58f7b7696ecb7d020b6a5a95383866a0"
+  ],
+  "project-skills/tab5-arcade-design/SKILL.md": [
+    "0de58501adcdc7f04836442e4bc61042e1c203584db792f43f0ddbc551ffa23c"
+  ],
+  "project-skills/tab5-arcade-design/references/restricted-workshop.md": [
+    "bb41255e41f38080cdd548e309cda3db7d69115b78ab02db584b924a1b9c42fb"
+  ]
+}

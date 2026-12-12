@@ -1,0 +1,33 @@
+# Installer and Docker service directories are source, even though they end in .d.
+!root/custom-cont-init.d/
+!root/etc/s6-overlay/s6-rc.d/
+!root/etc/s6-overlay/s6-rc.d/*/dependencies.d/
+!root/etc/s6-overlay/s6-rc.d/*/contents.d/
+
+# All generated profiles and classroom state stay on the operator's machine.
+.env
+.env.*
+data/
+artifacts/
+deployments/
+.codex/
+.config/
+.cache/
+.gamechangers/
+.ssh/
+auth.json
+credentials.json
+*.nmconnection
+*.key
+*.pem
+*.p12
+*.pfx
+*.pub
+*.sqlite*
+*.db
+*.deb
+*.tar
+*.tar.gz
+*.wav.tmp
+node_modules/
+.venv/

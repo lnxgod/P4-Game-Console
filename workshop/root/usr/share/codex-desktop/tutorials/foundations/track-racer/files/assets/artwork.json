@@ -1,0 +1,63 @@
+{
+  "driver": {
+    "tool": "Built-in ImageGen",
+    "source": "ember.png",
+    "sha256": "f3ea51ad2ede13c6ad5e485331a3406d5ab4421cec397fb1a5666f4931baa8b0",
+    "prompt": "Use case: stylized-concept. Produce a single original playable sprite for a premium colorful arcade racing game, a fully isolated rear chase-camera view of Ember, a little red fox driver, at the wheel of a squat turquoise and coral go-kart. Seen directly from BEHIND with mild elevation so both rear tires, cockpit shoulders and front wheels read, symmetrical direction STRAIGHT AWAY from camera. Fox seen from behind with two big orange pointy ears with dark tips, warm cream cheeks seen at sides and a flowing small coral scarf. Striking custom vehicle silhouette, oversized rubber racing tires, wide teal rear fenders, coral accents, small brass mechanical details and twin silver exhausts, dark charcoal undercarriage, enamel highlights. Arcade cabinet illustration, hand-painted pixel-compatible sprite, saturated with crisp outer contour, restrained color ramps, strong graphic shadow shapes. Sunset light from upper left. Main mass fills 88% of canvas width, compact width/height approx 1.45. Both tires entirely in view. True transparent background, zero ground plane or cast shadow, no lettering, no logo, no text, no border, no gauges, no other objects. This is game artwork to draw at 164 pixels wide, favor decisive shapes over micro-detail."
+  },
+  "star": {
+    "source": "GameChangers AI Mission One, upper right star from sprites.png",
+    "originalAtlasSha256": "f36f7e790871657ef1f66d8321117ba07379bc247988450ef6b21a5c2bc10ffb",
+    "originalArtwork": {
+      "generator": "built-in ImageGen",
+      "date": "2026-10-10",
+      "source": "sprites.png",
+      "sha256": "f36f7e790871657ef1f66d8321117ba07379bc247988450ef6b21a5c2bc10ffb",
+      "conversion": "scripts/pack-mission-art.py; 112px cart, 64px drops; alpha >=128, RGB565 colorkey 0xf81f",
+      "prompt": "Use case: stylized-concept. Asset type: sprite atlas for a cheerful beginner's treasure-catching arcade game on a Tab5 tablet. Create ONE transparent PNG, square 1024x1024, exactly four equal 512x512 cells in a 2x2 grid. In each cell, one large isolated readable flat colorful cartoon game sprite centered with at least 64px transparent padding. Top-left: a friendly turquoise little hover-cart/basket, open gold rim at top, two rounded hover pods at bottom, facing viewer, able to catch treasures. Top-right: bright golden five pointed star treasure, expressive tiny happy eyes, crisp silhouette. Bottom-left: luminous pink faceted diamond gem treasure, crisp silhouette. Bottom-right: chunky dark purple meteor rock hazard with a bright coral warning outline, harmless cartoon appearance. Consistent clean vector-like painted illustration, bold silhouettes, minimal highlights, no shadows beyond silhouettes. Truly transparent background. No text, no numbers, no grid lines, no extra objects, no watermark. Sprites must each be wholly contained in their own cell for deterministic slicing.",
+      "packedSpriteBytes": 49664,
+      "actualSourceSize": "1280x1280",
+      "regenerate": "python3 tools/convert_art.py --assets assets; copy assets/sprites.h to src/sprites.h; run scripts/pack-game-icon.py for assets/launcher.png"
+    },
+    "crop": "boost-star.png",
+    "sha256": "bc53ce92a85ad2b1471d87747c048de6155c2a42b1c13dbf523d24b09abb2cf0"
+  },
+  "conversion": "python3 tools/pack_rally_art.py (Pillow 12.2.0)",
+  "harbor": {
+    "tool": "Built-in ImageGen",
+    "source": "harbor.png",
+    "sha256": "2104296183ba1a815f58b4d48f667d1d86a98a3995611af3d5a4fca8f00c96eb",
+    "prompt": "Use case: illustration-story. Create a polished ORIGINAL cinematic ultrawide arcade racing game painted background texture, a distant view of a cheerful coastal harbor at sunset. Wide horizontal 3:1 or wider panorama, panoramic vista from track level toward sea with dramatic coastal headlands, peach and amber sun low over distant lavender-blue islands, pink-amber sunlit cloud banks, turquoise water reflections, small art-deco harbor and a distinctive tiny ivory lighthouse with coral trim on a headland at the far right. Painterly colorful 1990s Japanese arcade environmental art, softened atmospheric perspective, sophisticated limited color ramps and calm broad silhouettes, readable when shrunk. Use a panoramic band through the middle of the image: place horizon approximately 58% down with dramatic headlands extending from 37% to 66%, graphic sun upper edge at 39%, ocean from 60% to lower edge. This panorama scrolls behind a coastal road generated separately. Keep distant landscape consistent scale across entire frame, deep but lighter low contrast atmospheric distance, light coming from upper left; a quiet center so traffic and racing line will pop in front. No roadway, no road, no ground in the foreground, no vehicles, no people, no karts, no text or labels, no HUD, no frame, no lettering, no visible pixel grid. Full bleed, opaque landscape image."
+  },
+  "rivals": {
+    "tool": "Built-in ImageGen",
+    "source": "rivals.png",
+    "layout": "equal horizontal cells, hare left and frog right",
+    "sha256": "ac392f2b2cdef4a60fbef5e52095e39a24d1b53ad5a627bc507ee78923809f55",
+    "prompt": "Use case: stylized-concept. Create a single wide transparent PNG sprite sheet, exactly TWO separate fully-silhouetted sprites side by side, centered in equal left and right half cells with padding. Each sprite is a different original racing kart with an animal driver at the wheel. Rear chase-camera view from directly BEHIND and slightly above, driving STRAIGHT AWAY from viewer, wide rear tires, squat polished vehicles. Left half only: a small sky-blue racing hare, distinct tall upright ears, short off-white scarf, in an indigo-blue and cream streamliner kart with a little fin, amber tail lamps. Right half only: a little green tree frog driver, wide head with two raised eye bumps, purple scarf, driving a sunflower yellow and orange buggy with exposed thick wheels and chrome pipes. The characters are each seen exclusively from behind with backs of head visible. Compact width/height about 1.35, intact entire wheels. Premium hand-painted arcade racing sprite art with bold graphic contour, dark undercarriage, rounded enamel highlights and sunset rim light from top left, simplified detail suitable for downsampling to 90px wide. Identical scale and camera angle for both sprites, same tire baseline, readable unique silhouettes. Plenty of transparent gutter between sprites; keep LEFT illustration completely within LEFT half, and RIGHT illustration completely within RIGHT half. Genuine transparent background. No text no numbers, no logo, no borders, no cast shadows, no platform or ground."
+  },
+  "raccoon": {
+    "tool": "Built-in ImageGen",
+    "source": "raccoon.png",
+    "sha256": "71a42a87eb95f7c49dd4d383186e006b7ab5adb3f7083b1c42f9c2ca572f647d",
+    "prompt": "Use case: stylized-concept. Game asset, isolated transparent sprite of a single original little raccoon race driver in a raspberry-magenta and ivory compact rally kart. Rear view from directly BEHIND, mildly elevated as in a classic colorful arcade chase camera, looking at back of the raccoon's round ears and gray head with distinctive dark ear tips and a little ringed tail curling onto the left rim, small chartreuse scarf. Bold magenta rear fenders with a single broad ivory stripe, warm gold wheel hubs, charcoal wide rubber racing tires, shiny twin chrome tailpipes, low stable body. Both wheels and entire driver inside the frame. Exquisite hand-painted cel-shaded game art, bold contour and soft enamel highlights; high-end original family friendly arcade racer, clearly readable at 96 pixels. Sunset light from upper left. Subject centered straight ahead, shape compact, width:height 1.15:1. Genuine transparent background, no road, no scenery, no shadows outside object, no text, numbers, flags, labels, frame or other objects."
+  },
+  "crate": {
+    "tool": "Built-in ImageGen",
+    "source": "crate.png",
+    "sha256": "df2133e9ecddd7bfbb31ef38b687a25076a7fb44b1d1fd07ef5170f2d9925705",
+    "prompt": "A little closed ocean-salvage powerup crate, squat three-quarter cube slightly above, with saturated turquoise enamel side panels, gold chunky corner guards, a coral-orange lid, and a single bold vanilla-white four-point diamond symbol in the center of the front face. Broad simple color shapes, symmetrical and balanced silhouette."
+  },
+  "bubble": {
+    "tool": "Built-in ImageGen",
+    "source": "bubble.png",
+    "sha256": "0d7705594862c7ba7b50c70c9c20ebc53fd6aeaba1e1087675e2efee70311571",
+    "prompt": "An iridescent glowing blue bubble orb launched by a toy kart. Single large nearly-round closed sphere, smooth deep cyan blue body, thick rim with a little violet and pale teal, bold offset ivory crescent reflection upper left and one tiny secondary glint. Own inner surface is colorful and mostly opaque for readability against a moving road, fully alpha-transparent outside. No trail."
+  },
+  "jelly": {
+    "tool": "Built-in ImageGen",
+    "source": "jelly.png",
+    "sha256": "22fb97b7b83368f84a7b88ef7c6946d75c8eca09b6206901d2d456109eb9f057",
+    "prompt": "An original squat wobbly raspberry-purple jelly splat, a little rounded gelatin mound spread into four soft puddle lobes, shown in three-quarter road-chase view just above ground. Glossy lavender and pink reflections and a deep grape base. Puddle is wider than tall, plump with thick cel-shaded contour."
+  }
+}

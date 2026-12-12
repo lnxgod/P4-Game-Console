@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Prepare Core2 game console
+Comment=Back up an original Core2 and install the offline GameChangers Games menu
+Exec=/usr/bin/gamechangers-prepare-core2 --interactive
+Icon=applications-games
+Terminal=true
+Categories=Education;Utility;

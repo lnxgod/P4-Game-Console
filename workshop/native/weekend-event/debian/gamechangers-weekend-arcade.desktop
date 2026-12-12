@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Weekend Arcade
+GenericName=Five-minute game workshop
+Comment=Pick a world and a power, then play on the laptop or send your game to a console.
+Exec=/usr/bin/gamechangers-weekend-arcade
+Icon=applications-games
+Terminal=false
+Categories=Education;Game;
+StartupNotify=true

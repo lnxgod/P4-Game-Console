@@ -1,0 +1,26 @@
+#kid-arcade-lessons {
+  border-top: 1px solid var(--kid-line);
+}
+#kid-arcade-lessons .lesson-selectors,
+#kid-arcade-lessons .lesson-choices,
+#kid-arcade-lessons form {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+#kid-arcade-lessons label {
+  display: grid;
+  gap: 5px;
+}
+#kid-arcade-lessons form label {
+  flex: 1 1 220px;
+  max-width: 600px;
+}
+#kid-arcade-lessons textarea {
+  width: 100%;
+  max-width: 760px;
+  box-sizing: border-box;
+}
+#kid-arcade-lessons [role=status]:empty {display: none;}

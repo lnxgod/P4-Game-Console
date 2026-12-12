@@ -1,0 +1,4 @@
+#!/usr/bin/with-contenv bash
+set -e
+s6-setuidgid abc /usr/bin/python3 -c 'import sys; sys.path.insert(0, "/usr/local/lib/codex-tools"); from missions import migrate_progress; migrate_progress()'
+s6-setuidgid abc /usr/bin/python3 /usr/local/lib/codex-tools/quick_build.py

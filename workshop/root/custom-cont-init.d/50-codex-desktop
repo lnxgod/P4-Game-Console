@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+install -d -o abc -g abc /config/Desktop /config/.cache /config/.config /config/.local /config/.local/state /config/.local/state/codex-desktop /workspace
+install -d -m 700 -o abc -g abc /config/.codex /config/.codex/ipc
+install -m 755 -o abc -g abc /usr/share/applications/codex-desktop.desktop /config/Desktop/Codex.desktop
+if [[ ! -e /config/Desktop/Workspace && ! -L /config/Desktop/Workspace ]]; then
+  ln -s /workspace /config/Desktop/Workspace
+  chown -h abc:abc /config/Desktop/Workspace
+fi

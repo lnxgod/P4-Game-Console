@@ -1,0 +1,167 @@
+--- starter.c
++++ starter.c
+@@ -6,6 +6,7 @@
+ #include "p4/draw.h"
+ #include "p4/presentation.h"
+ #include "choices.h"
++#include "rally_audio.h"
+ #include "patrol_sprites.h"
+ #include "patrol_backdrop.h"
+ 
+@@ -13,11 +14,11 @@
+ #define ENEMY_COUNT 6U
+ #define PLAYER_SHOT_COUNT 8U
+ #define ENEMY_SHOT_COUNT 4U
+-#define PLAYER_SPEED 440U
++#define PLAYER_SPEED (WEEKEND_BOOST ? 568U : 440U)
+ #define PLAYER_SHOT_SPEED 620U
+ #define ENEMY_SHOT_SPEED 135U
+ #define ENEMY_SPEED 28U
+-#define FIRE_INTERVAL_MS 240U
++#define FIRE_INTERVAL_MS (WEEKEND_BOOST ? 155U : 240U)
+ #define ENEMY_FIRE_INTERVAL_MS 1100U
+ #define HIT_GRACE_MS 1100U
+ #define PLAYER_HEARTS 3U
+@@ -31,13 +32,14 @@
+ typedef struct { int32_t x, y, drift; bool active; } shot_t;
+ typedef struct {
+     phase_t phase;
++    rally_audio_t audio;
+     int32_t player_x, enemy_offset;
+     int32_t enemy_direction;
+     unsigned score, hearts, enemy_cursor, sector, badges, previous_badges;
+     int burst_x, burst_y;
+     uint32_t burst_ms, badge_flash;
+     uint32_t clock, fire_wait, enemy_fire_wait, hit_grace;
+-    bool touching, aimed, enemies[ENEMY_COUNT];
++    bool touching, aimed, shield, enemies[ENEMY_COUNT];
+     int aim_x;
+     shot_t shots[PLAYER_SHOT_COUNT], enemy_shots[ENEMY_SHOT_COUNT];
+ } shooter_state_t;
+@@ -95,24 +97,24 @@
+     memset(s, 0, sizeof(*s));
+     s->phase = READY;
+     s->player_x = 384 * 256;
+-    s->enemy_direction = 1;
++    s->enemy_direction = (weekend_profile.seed & 1U) ? 1 : -1;
++    s->enemy_offset = ((int)((weekend_profile.seed >> 3) % 33U)-16) * 256;
++    s->shield = !WEEKEND_BOOST;
+     s->hearts = PLAYER_HEARTS;
+     s->enemy_fire_wait = ENEMY_FIRE_INTERVAL_MS;
+     for (unsigned i = 0U; i < ENEMY_COUNT; i++) s->enemies[i] = true;
+-}
+-static void tone(p4_game_context_t *ctx, uint16_t note) {
+-    (void)p4_game_play_tone(ctx, note, 70U, 3U, P4_WAVE_TRIANGLE);
+ }
+ static bool game_start(p4_game_context_t *ctx) {
+     if (ctx == NULL || ctx->state == NULL || ctx->state_bytes < sizeof(shooter_state_t)) return false;
+     reset(ctx->state);
+     return true;
+ }
+-static void fire(shooter_state_t *s) {
++static void fire(p4_game_context_t *ctx, shooter_state_t *s) {
+     for (unsigned i = 0U; i < PLAYER_SHOT_COUNT; i++) {
+         if (!s->shots[i].active) {
+             s->shots[i] = (shot_t){ .x = s->player_x, .y = (PLAYER_Y - 22) * 256, .active = true };
+             s->fire_wait = FIRE_INTERVAL_MS;
++            event_note(ctx, WEEKEND_BOOST ? 880U : 659U, 25U, 0U, 2U, P4_WAVE_TRIANGLE);
+             return;
+         }
+     }
+@@ -135,6 +137,7 @@
+ static p4_game_result_t game_update(p4_game_context_t *ctx, const p4_game_input_t *in, uint32_t elapsed) {
+     if (ctx == NULL || ctx->state == NULL || in == NULL) return P4_GAME_ERROR;
+     shooter_state_t *s = ctx->state;
++    rally_audio_frame(ctx, &s->audio, elapsed, 0);
+     bool touching = in->touch_valid && in->touch_count > 0U;
+     /* Direct aiming owns each touch gesture through release, including the
+        SDK's synthesized controller buttons from every simultaneous touch. */
+@@ -159,7 +162,7 @@
+             reset(s);
+             s->sector = sector; s->previous_badges = banked;
+             s->phase = PLAY; s->touching = touching;
+-            tone(ctx, next ? 784U : 523U);
++            rally_audio_play(ctx, &s->audio, next ? SFX_BOOST : SFX_START);
+         }
+         return P4_GAME_CONTINUE;
+     }
+@@ -193,7 +196,7 @@
+     s->enemy_offset += s->enemy_direction * step_q8(ENEMY_SPEED + 9U * s->sector, dt);
+     if (s->enemy_offset >= 42 * 256) { s->enemy_offset = 42 * 256; s->enemy_direction = -1; }
+     if (s->enemy_offset <= -42 * 256) { s->enemy_offset = -42 * 256; s->enemy_direction = 1; }
+-    if (s->fire_wait == 0U && (((in->held | in->pressed) & P4_BUTTON_A) != 0U || touch_move)) fire(s);
++    if (s->fire_wait == 0U && (((in->held | in->pressed) & P4_BUTTON_A) != 0U || touch_move)) fire(ctx, s);
+     for (unsigned i = 0U; i < PLAYER_SHOT_COUNT; i++) {
+         shot_t *shot = &s->shots[i];
+         if (!shot->active) continue;
+@@ -207,7 +210,8 @@
+                 s->enemies[j] = false; shot->active = false; s->score++;
+                 s->burst_x = enemy_x(s, j); s->burst_y = y; s->burst_ms = 240U;
+                 if (tagged_dive) { s->badges++; s->badge_flash = 900U; }
+-                tone(ctx, tagged_dive ? 1175U : (uint16_t)(600U + s->score * 40U));
++                rally_audio_play(ctx, &s->audio, s->score == ENEMY_COUNT ? SFX_FINISH :
++                                 tagged_dive ? SFX_PICKUP : SFX_GATE);
+                 if (s->score == ENEMY_COUNT) s->phase = WON;
+                 break;
+             }
+@@ -238,8 +242,11 @@
+         if (close_x(shot->x, s->player_x, 25 * 256) && old_y <= (PLAYER_Y + 15) * 256 && shot->y >= (PLAYER_Y - 15) * 256) {
+             shot->active = false;
+             if (s->hit_grace == 0U) {
++                if (s->shield) {
++                    s->shield = false; s->hit_grace = HIT_GRACE_MS; rally_audio_play(ctx, &s->audio, SFX_BUBBLE); continue;
++                }
+                 if (s->hearts > 0U) s->hearts--;
+-                s->hit_grace = HIT_GRACE_MS; tone(ctx, 165U);
++                s->hit_grace = HIT_GRACE_MS; rally_audio_play(ctx, &s->audio, SFX_HIT);
+                 if (s->hearts == 0U) { s->phase = LOST; break; }
+             }
+         }
+@@ -263,7 +270,7 @@
+     *output = '\0'; return output;
+ }
+ static const char *sector_name(unsigned sector) {
+-    static const char *const names[SECTOR_COUNT] = {"EMBER REEF", "TWIN MOONS", "VIOLET GATE"};
++    static const char *const names[SECTOR_COUNT] = WEEKEND_SECTORS;
+     return names[sector];
+ }
+ static void art(p4_game_surface_t *surface, int x, int y, unsigned frame) {
+@@ -289,8 +296,8 @@
+     }
+     for (unsigned i = 0; i < 20U; ++i) {
+         int y = 64 + (int)((i * 71U + clock / (25U + 8U * (i % 3U))) % 374U);
+-        int x = 14 + (int)((i * 137U) % 738U);
+-        p4_draw_fill_rect(surface, x, y, 2, i % 3U == 0U ? 4 : 2, 0x6bb1U);
++        int x = 14 + (int)((i * 137U + (weekend_profile.seed & 127U)) % 738U);
++        p4_draw_fill_rect(surface, x, y, 2, i % 3U == 0U ? 4 : 2, WEEKEND_INK);
+     }
+ }
+ static void cockpit(p4_game_surface_t *surface, const shooter_state_t *s) {
+@@ -299,7 +306,7 @@
+     p4_ui_round_rect(surface, 650, 8, 110, 45, 10, 0x214bU);
+     text(surface, 668, 17, "Pause", 23U, 0xffffU);
+     text(surface, 141, 6, sector_name(s->sector), 23U, 0xffffU);
+-    text(surface, 141, 33, "SIGNAL PATROL", 14U, 0x86fbU);
++    text(surface, 141, 33, WEEKEND_LOCATION, 14U, 0x86fbU);
+     char count[32] = "ROBOTS ";
+     char *end = append_number(count + (sizeof("ROBOTS ") - 1U), s->score);
+     *end++ = '/'; (void)append_number(end, ENEMY_COUNT);
+@@ -362,6 +369,9 @@
+     int x = (int)(s->player_x / 256);
+     if (!s->hit_grace || (s->clock / 90U) % 3U != 0U)
+         art(surface, x, PLAYER_Y, 8U + (s->clock / 100U) % 4U);
++    if (s->shield) {
++        weekend_shield(surface, x, PLAYER_Y + 5, 34);
++    }
+     if (s->hit_grace) {
+         p4_draw_fill_rect(surface, x - 30, PLAYER_Y + 23, 60, 2, 0xffcfU);
+         p4_draw_fill_rect(surface, x - 30, PLAYER_Y + 19, 2, 4, 0xffcfU);
+@@ -383,7 +393,7 @@
+         centered(surface, 206, total, 24U, 0xff8aU);
+         centered(surface, 249, next ? "Try this sector again or fly on." : "Earn two medals in each sector for a perfect patrol.", 18U, 0xb6bbU);
+     } else {
+-        centered(surface, 205, s->phase == READY ? "Six robots. Dodge the orange sparks." :
++        centered(surface, 205, s->phase == READY ? (WEEKEND_BOOST ? "Boost jets and a quicker blaster!" : "Your shield catches the first spark!") :
+             s->phase == PAUSED ? "Your flight is waiting." : "The glowing lane shows where the next spark goes.", 21U, 0xe71dU);
+         centered(surface, 245, s->phase == READY ? "Tag a gold scout on its dive for a medal." :
+             s->phase == PAUSED ? "Slide into the gap before the next spark." : "Try a clear lane, then move back to fire.", 19U, 0xff8aU);
